@@ -27,7 +27,8 @@
   --color-surface-inverse: var(--color-navy-900);
   --color-text: #0F1B2D;
   --color-text-2: #4A5568;      /* 7.2:1 on white */
-  --color-text-3: #66707F;      /* 4.7:1 on white, use for meta only */
+  --color-text-3: #5B6573;      /* 5.3:1 on bg, 4.9:1 on surface-2; meta only */
+  --color-text-inverse-2: #B9C2D0; /* 9.6:1 on navy-900 */
   --color-text-inverse: #F6F1E9;
   --color-line: var(--color-sand-300);
   --color-line-strong: #C9BDA8;
@@ -35,6 +36,7 @@
   --color-accent-hover: var(--color-orange-600);
   --color-on-accent: var(--color-navy-900);
   --color-focus: #1F5FAD;
+  --color-focus-inverse: #F6F1E9; /* focus ring on navy surfaces */
 
   /* Color: semantic, also used for review-rule severity */
   --color-info: #1F5FAD;        --color-info-bg: #E6EEF8;      /* severity: info */

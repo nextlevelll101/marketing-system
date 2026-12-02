@@ -19,11 +19,16 @@ Source of truth for the plan: ContentOS master prompt (Desktop/ContentOS_master_
 - [ ] Skills and plugins (user types the commands; claude CLI is blocked by lean-ctx for me)
 - [x] Six reviewer subagents
 - [x] Eval run 1 on branch eval/agents (evals/agents/RESULTS.md): 6 of 6 caught
-- [ ] Re-run evals with the real subagents after a session restart
+- [x] Eval run 2 with the real subagents (2 Dec 2026): 6 of 6 caught at the right lines and severity. product-strategist now merges one root cause into one finding (the run 1 fix worked). backend-reviewer and niche-compliance-reviewer again added valid extra findings in their own lens. Record in evals/agents/RESULTS.md on eval/agents at the next commit there.
 - [ ] Gate 2
 
 ## Stage 3: Design
-- [ ] Design system (two brand directions), design/brief.md, prototype S1-S12, design review
+- [x] design/brief.md, two directions (design-system/directions.html), user picked A "Night shift"
+- [x] Design system: tokens.css/json, components.css, preview.html (commit d09260a and f1d724b)
+- [x] Prototype S1-S12 in prototype/ (f1d724b). Checked in browser: 12 routes × 2 languages, no JS errors, no overflow at 1280 and 375 px
+- [x] design/handoff.md, .claude/agents/customer-usability-tester.md
+- [ ] Screenshots in design/screens/ (not saved: the browser tool keeps screenshots in the session; see handoff section 8)
+- [x] Design review: ui-ux-designer, customer-usability-tester, arabic-content-reviewer, product-strategist -> tasks/review.md. 4 blockers and 21 majors fixed. The blind A/B view is deferred to Stage 4
 - [ ] Gate 3
 
 ## Stage 4: Validation

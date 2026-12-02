@@ -7,7 +7,9 @@
     lang: localStorage.getItem("cos-lang") || "ar",
     segment: "beginners", compare: "busy", dialect: "egyptian", fixed: {},
     wizardStep: 1, wizardNiche: "fitness", packTab: "pillars", reviewDecision: null, selectedLine: null,
-    stateScreen: "S5", stateKind: "empty", sentToNext: false
+    stateScreen: "S5", stateKind: "empty", sentToNext: false,
+    consent: false, edits: {}, notes: {}, sent: { segment: "beginners", dialect: "egyptian" }, approved: false, exported: false,
+    platforms: { "Instagram Reels": true, "TikTok": true, "YouTube Shorts": true, "Facebook": false, "LinkedIn": false }
   };
 
   /* ---------- helpers ---------- */
@@ -19,6 +21,17 @@
   function niche(id) { return byId(D.niches, id); }
   function genderLabel(g) { return g === "fem" ? T("مؤنث", "fem.") : T("مذكر", "masc."); }
   function dialectLabel(d) { return { egyptian: T("مصري", "Egyptian"), gulf: T("خليجي", "Gulf"), msa: T("فصحى مبسطة", "Simple MSA"), english: T("إنجليزي", "English") }[d]; }
+  /* Arabic counted nouns: 1, 2, 3-10 (and 0), 11+ */
+  function count(n, ar, en) {
+    if (S.lang !== "ar") return n + " " + (n === 1 ? en[0] : en[1]);
+    return n === 1 ? ar[0] : n === 2 ? ar[1] : n + " " + (n <= 10 ? ar[2] : ar[3]);
+  }
+  var N_IDEA = [["فكرة واحدة", "فكرتين", "أفكار", "فكرة"], ["idea", "ideas"]];
+  var N_SCRIPT = [["سكريبت واحد", "سكريبتين", "سكريبتات", "سكريبت"], ["script", "scripts"]];
+  var N_WARN = [["تنبيه واحد", "تنبيهين", "تنبيهات", "تنبيه"], ["warning", "warnings"]];
+  /* current text of one part of a variant, after edits */
+  function part(segId, dialect, name) { var e = S.edits[segId + "-" + dialect + "-" + name]; return e != null ? e : D.script.variants[segId][dialect][name]; }
+  function variantName(segId, dialect) { return L(seg(segId).name) + " · " + dialectLabel(dialect); }
   var ICON_NEXT = '<svg class="icon icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   var ICON_BACK = '<svg class="icon icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   var ICON_PLAY = '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
@@ -41,20 +54,21 @@
       '<div class="credits-bar" role="meter" aria-valuemin="0" aria-valuemax="' + c.total + '" aria-valuenow="' + left + '" aria-label="' + T("الرصيد", "Credits") + '"><span style="inline-size:' + pct + '%"></span></div></div>';
   }
   function langSwitch() {
-    return '<div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="ar" aria-pressed="' + (S.lang === "ar") + '">عربي</button><button type="button" data-lang="en" aria-pressed="' + (S.lang === "en") + '">English</button></div>';
+    return '<div class="lang-switch" role="group" aria-label="' + T("اللغة", "Language") + '"><button type="button" data-lang="ar" aria-pressed="' + (S.lang === "ar") + '">عربي</button><button type="button" data-lang="en" aria-pressed="' + (S.lang === "en") + '">English</button></div>';
   }
   function notLegal() { return '<p class="not-legal">' + T("التنبيهات دي للمساعدة ومش استشارة قانونية.", "Warnings help you review. They are not legal advice.") + '</p>'; }
 
   /* ---------- shell ---------- */
   var NAV = [
     ["home", "S1", "الرئيسية", "Home"], ["new-client", "S2", "عميل جديد", "New client"], ["pack", "S3", "باكدج الفيتنس", "Fitness pack"],
-    ["plan", "S4", "خطة الشهر", "Month plan"], ["studio", "S5", "استوديو السكريبت", "Script Studio"], ["approval", "S6", "مسار الموافقة", "Approval path"],
-    ["review", "S7", "مراجعة بالرابط (موبايل)", "Review by link (phone)"], ["video", "S8", "مراجعة الفيديو", "Video review"], ["portal", "S9", "بوابة العميل", "Client portal"],
-    ["report", "S10", "تقرير الشهر", "Month report"], ["settings", "S11", "الإعدادات", "Settings"], ["states", "S12", "الحالات", "States"]
+    ["plan", "S4", "خطة الشهر", "Month plan"], ["studio", "S5", "استوديو السكريبت", "Script Studio"], ["approval", "S6", "مسار الموافقات", "Approval path"],
+    ["review", "S7", "مراجعة بالرابط (موبايل)", "Review by link (phone)"], ["settings", "S11", "الإعدادات", "Settings"], ["states", "S12", "الحالات", "States"],
+    ["video", "S8", "مراجعة الفيديو (بعدين)", "Video review (later)", "out"], ["portal", "S9", "بوابة العميل (مش مخططة)", "Client portal (not planned)", "out"],
+    ["report", "S10", "تقرير الشهر (بعدين)", "Month report (later)", "out"]
   ];
   function shell(route, body) {
-    var nav = NAV.map(function (n) {
-      return '<a class="nav-link" href="#/' + n[0] + '"' + (n[0] === route ? ' aria-current="page"' : "") + '><span class="screen-tag">' + n[1] + '</span> ' + T(n[2], n[3]) + '</a>';
+    var nav = NAV.map(function (n, i) {
+      return (n[4] && !NAV[i - 1][4] ? '<div class="nav-section">' + T("مش في الـMVP", "Not in the MVP") + '</div>' : "") + '<a class="nav-link" href="#/' + n[0] + '"' + (n[0] === route ? ' aria-current="page"' : "") + '><span class="screen-tag">' + n[1] + '</span> ' + T(n[2], n[3]) + '</a>';
     }).join("");
     return '<div class="app"><nav class="sidebar" aria-label="' + T("التنقل", "Navigation") + '"><div class="brand"><span class="brand-mark">C</span>ContentOS</div>' +
       '<div class="nav-section">' + L(D.agency.name) + '</div>' + nav + '</nav>' +
@@ -76,16 +90,17 @@
       return '<div class="card client-row"><div class="row"><span class="avatar avatar-lg" aria-hidden="true">' + esc(c.name[S.lang].charAt(0)) + '</span><div><b>' + L(c.name) + '</b><div class="meta"><bdi>' + esc(c.handle) + '</bdi> · ' + T("باكدج ", "pack ") + esc(c.pack) + '</div></div></div>' +
         '<div><span class="badge badge-niche">' + L(n.name) + '</span></div>' +
         '<div><div class="progress" aria-hidden="true"><span style="inline-size:' + (m.approved / tot * 100) + '%;background:var(--color-ok)"></span><span style="inline-size:' + (m.waiting / tot * 100) + '%;background:var(--color-warn)"></span><span style="inline-size:' + ((m.scripts - m.approved - m.waiting) / tot * 100) + '%;background:var(--color-navy-500)"></span></div>' +
-        '<div class="meta">' + m.ideas + T(" فكرة · ", " ideas · ") + m.scripts + T(" سكريبت · ", " scripts · ") + m.waiting + T(" مستني موافقة · ", " waiting · ") + m.approved + T(" اتوافق عليه", " approved") + '</div></div>' +
-        '<div>' + (c.warnings ? '<span class="badge badge-warn">' + c.warnings + T(" تنبيه", " warnings") + '</span>' : '<span class="badge badge-ok">' + T("مفيش تنبيهات", "No warnings") + '</span>') + '</div>' +
+        '<div class="meta">' + count(m.ideas, N_IDEA[0], N_IDEA[1]) + ' · ' + count(m.scripts, N_SCRIPT[0], N_SCRIPT[1]) + ' · ' + m.waiting + T(m.waiting === 1 ? " مستني موافقة" : " مستنيين موافقة", " waiting") + ' · ' + m.approved + T(m.approved === 1 ? " اتوافق عليه" : " اتوافق عليهم", " approved") + '</div></div>' +
+        '<div>' + (c.warnings ? '<span class="badge badge-warn">' + count(c.warnings, N_WARN[0], N_WARN[1]) + '</span>' : '<span class="badge badge-ok">' + T("مفيش تنبيهات", "No warnings") + '</span>') + '</div>' +
         '<a class="btn btn-secondary btn-sm" href="#/plan">' + T("افتح", "Open") + ICON_NEXT + '</a></div>';
     }).join("");
     return header(T("صباح الخير يا سارة", "Good morning, Sara"), T("4 عملاء · 3 حاجات محتاجة انتباهك النهارده.", "4 clients · 3 things need your attention today."), '<a class="btn btn-primary" href="#/new-client">' + T("عميل جديد", "New client") + '</a>') +
-      '<div class="grid grid-3 section">' +
+      '<div class="grid grid-4 section">' +
+      '<div class="card stat"><span class="muted">' + T("اتوافق عليها ومستنية تتصدّر", "Approved, not exported yet") + '</span><b>' + (S.approved && !S.exported ? 4 : 3) + '</b><a href="#/approval" class="meta">' + T("صدّرها لأداتكم", "Export to your tool") + '</a></div>' +
       '<div class="card stat"><span class="muted">' + T("مستني الكوتش أو العميل", "Waiting on coach or client") + '</span><b>6</b><span class="meta">' + T("أقدمهم من يومين", "oldest 2 days") + '</span></div>' +
       '<div class="card stat"><span class="muted">' + T("سكريبتات فيها تنبيهات", "Scripts with warnings") + '</span><b>4</b><a href="#/studio" class="meta">' + T("افتح أول واحد", "Open the first one") + '</a></div>' +
       '<div class="card stat"><span class="muted">' + T("الرصيد الفاضل", "Credits left") + '</span><b>310</b><span class="meta">' + T("بيتجدد 1 يناير", "renews 1 January") + '</span></div></div>' +
-      '<div class="banner banner-warn section" role="status"><p>' + T("عيادة سمايل: سكريبت طبي مستني موافقة الدكتور من 3 أيام. مينفعش يتوافق عليه من غيره.", "Smile Dental: a medical script has waited 3 days for the doctor. It cannot be approved without them.") + '</p></div>' +
+      '<div class="banner banner-warn section" role="status"><p>' + T("باور زون: سكريبت فيه صورة قبل وبعد، ومفيش موافقة مكتوبة مسجلة للشخص اللي فيها. مينفعش يتوافق عليه لحد ما الموافقة تتسجل.", "Power Zone: a script uses a before-and-after photo with no written consent on record. It cannot be approved until consent is recorded.") + '</p></div>' +
       '<section class="section"><div class="spread"><h2>' + T("العملاء · ديسمبر", "Clients · December") + '</h2><div class="legend"><span><i class="dot" style="background:var(--color-ok)"></i> ' + T("اتوافق عليه", "approved") + '</span><span><i class="dot" style="background:var(--color-warn)"></i> ' + T("مستني", "waiting") + '</span><span><i class="dot" style="background:var(--color-navy-500)"></i> ' + T("مسودة", "draft") + '</span></div></div><div class="stack" style="margin-block-start:12px">' + rows + '</div></section>';
   }
 
@@ -108,21 +123,22 @@
         return '<div class="card"><div class="spread"><b>' + L(s.name) + '</b><span class="badge">' + dialectLabel(s.dialect) + ' · ' + genderLabel(s.gender) + '</span></div><dl class="dims" style="margin-block:12px 0">' +
           '<div><dt>' + T("السن والمرحلة", "Age and life stage") + '</dt><dd>' + L(s.life) + '</dd></div>' +
           '<div><dt>' + T("اللهجة", "Dialect") + '</dt><dd>' + dialectLabel(s.dialect) + '</dd></div>' +
-          '<div><dt>' + T("مرحلة الوعي", "Awareness stage") + '</dt><dd>' + ({ discovering: T("لسه بيكتشف", "Just discovering"), comparing: T("بيقارن", "Comparing"), ready: T("جاهز يشتري", "Ready to buy") })[s.awareness] + '</dd></div>' +
+          '<div><dt>' + T("مرحلة الوعي", "Awareness stage") + '</dt><dd>' + ({ discovering: T("لسه بيكتشفوا", "Just discovering"), comparing: T("بيقارنوا", "Comparing"), ready: T("جاهزين يشتروا", "Ready to buy") })[s.awareness] + '</dd></div>' +
           '<div><dt>' + T("المنصة", "Platform") + '</dt><dd><bdi>' + esc(s.platform) + '</bdi></dd></div>' +
           '<div><dt>' + T("الدافع", "Motivation") + '</dt><dd>' + ({ looks: T("الشكل", "Looks"), health: T("الصحة", "Health"), money: T("الفلوس", "Money"), time: T("الوقت", "Time") })[s.motivation] + '</dd></div></dl></div>';
-      }).join("") + '<button class="btn btn-secondary" type="button">+ ' + T("شريحة جديدة", "New segment") + '</button></div>';
+      }).join("") + '<button class="btn btn-secondary" type="button" data-proto="1">+ ' + T("شريحة جديدة", "New segment") + '</button></div>';
     } else if (S.wizardStep === 3) {
-      body = '<div class="chips">' + ["Instagram Reels", "TikTok", "YouTube Shorts", "Facebook", "LinkedIn"].map(function (p, i) {
-        return '<button type="button" class="chip" aria-pressed="' + (i < 3) + '"><bdi>' + p + '</bdi></button>';
+      body = '<div class="chips">' + Object.keys(S.platforms).map(function (p) {
+        return '<button type="button" class="chip" data-platform="' + p + '" aria-pressed="' + S.platforms[p] + '"><bdi>' + p + '</bdi></button>';
       }).join("") + '</div><p class="meta" style="margin-block-start:12px">' + T("ContentOS مبينشرش. بيصدّر السكريبتات المتوافق عليها للأداة اللي بتستخدموها.", "ContentOS doesn't publish. It exports approved scripts to the tool you already use.") + '</p>';
     } else if (S.wizardStep === 4) {
       body = '<label class="field">' + T("روابط آخر بوستات أو كابشنز ملزوقة", "Links to recent posts, or pasted captions") + '<textarea class="input" rows="5">https://www.instagram.com/p/EXAMPLE1/\nأول يوم ليا في الجيم وأنا مش فاهم أي حاجة 😅 بس قررت أكمل...</textarea></label>' +
-        '<label class="row" style="margin-block-start:12px"><input type="checkbox" checked> ' + T("صاحب الحساب موافق إننا نستخدم بوستاته عشان نتعلم نبرته.", "The account owner agrees we use their posts to learn their tone.") + '</label>' +
-        '<div class="card" style="margin-block-start:16px"><b>' + T("نبرة الصوت (معاينة)", "Tone profile (preview)") + '</b><ul class="muted"><li>' + T("جمل قصيرة، بيكلم المتابع بـ\"إنت\"", "Short sentences, talks to the follower as \"you\"") + '</li><li>' + T("هزار خفيف على نفسه", "Light self-deprecating humor") + '</li><li>' + T("بيخلط كلمات جيم إنجليزي: reps, cardio", "Mixes English gym words: reps, cardio") + '</li></ul><span class="meta">' + T("حوالي 2 رصيد", "about 2 credits") + '</span></div>';
+        '<label class="row" style="margin-block-start:12px"><input type="checkbox" id="consent"' + (S.consent ? " checked" : "") + '> ' + T("صاحب الحساب وافق إننا نستخدم بوستاته عشان نتعلم نبرته.", "The account owner agreed we can use their posts to learn their tone.") + '</label>' +
+        (!S.consent ? '<p class="meta">' + T("من غير الموافقة دي مش هنتعلم النبرة. ممكن تكمّل وتضيفها بعدين.", "Without this consent we won't learn the tone. You can go on and add it later.") + '</p>' :
+        '<div class="card" style="margin-block-start:16px"><b>' + T("نبرة الصوت (معاينة)", "Tone profile (preview)") + '</b><ul class="muted"><li>' + T("جمل قصيرة، بيكلم المتابع بـ\"إنت\"", "Short sentences, talks to the follower as \"you\"") + '</li><li>' + T("هزار خفيف على نفسه", "Light self-deprecating humor") + '</li><li>' + T("بيخلط كلمات جيم إنجليزي: reps, cardio", "Mixes English gym words: reps, cardio") + '</li></ul><span class="meta">' + T("حوالي 2 رصيد", "about 2 credits") + '</span></div>');
     } else {
-      body = '<div class="stack"><div class="card spread"><div><b>' + T("الكوتش: أنا (صاحب القناة)", "Coach: me (channel owner)") + '</b><div class="meta">' + T("مراجع متخصص · بالرابط من غير تسجيل", "Expert reviewer · by link, no login") + '</div></div><button class="btn btn-secondary btn-sm" type="button">' + T("انسخ الرابط", "Copy link") + '</button></div>' +
-        '<div class="banner" role="status"><p>' + T("في الفيتنس، لو الكوتش هو نفسه العميل، خطوة العميل بتتدمج مع خطوة الكوتش.", "In fitness, when the coach is also the client, the client step merges into the coach step.") + '</p></div>' +
+      body = '<div class="stack"><div class="card spread"><div><b>' + T("الكوتش: أنا (صاحب القناة)", "Coach: me (channel owner)") + '</b><div class="meta">' + T("مراجع متخصص · بالرابط من غير تسجيل", "Expert reviewer · by link, no login") + '</div></div><button class="btn btn-secondary btn-sm" type="button" data-copy="1">' + T("انسخ الرابط", "Copy link") + '</button></div>' +
+        '<div class="banner" role="status"><p>' + T("مسار الموافقات في باكدج الفيتنس: لو الكوتش هو نفسه العميل، خطوة العميل بتتدمج مع خطوة الكوتش، فالكوتش بيوافق مرة واحدة بس. شيل العلامة لو العميل شخص تاني.", "The Fitness pack's approval path: when the coach is also the client, the client step merges into the coach step, so the coach approves once. Untick if the client is someone else.") + '</p></div>' +
         '<label class="row"><input type="checkbox" checked> ' + T("الكوتش هو نفسه العميل", "The coach is also the client") + '</label></div>';
     }
     var nav = '<div class="row" style="margin-block-start:24px">' + (S.wizardStep > 1 ? '<button class="btn btn-ghost" type="button" data-wiz="-1">' + ICON_BACK + T("رجوع", "Back") + '</button>' : "") +
@@ -159,7 +175,7 @@
     } else {
       c = '<div class="stack">' + D.report.metrics.map(function (m) { return '<div class="card"><b>' + L(m.name) + '</b><p class="meta">' + T("بيتقاس إزاي: ", "How it's measured: ") + L(m.how) + '</p></div>'; }).join("") + '</div>';
     }
-    return header(T("باكدج الفيتنس", "Fitness pack"), T("نسخة 0.1 · العميل مثبت على النسخة دي", "Version 0.1 · this client is pinned to this version"), '<span class="badge badge-niche">' + T("فيتنس", "Fitness") + '</span><button class="btn btn-secondary btn-sm" type="button">' + T("عدّل", "Edit") + '</button>') + tabBar + c;
+    return header(T("باكدج الفيتنس", "Fitness pack"), T("إصدار 0.1 · العميل مثبت على الإصدار ده", "Version 0.1 · this client is pinned to this version"), '<span class="badge badge-niche">' + T("فيتنس", "Fitness") + '</span><button class="btn btn-secondary btn-sm" type="button">' + T("عدّل", "Edit") + '</button>') + tabBar + c;
   }
 
   /* ---------- S4 Month plan ---------- */
@@ -190,40 +206,39 @@
 
   /* ---------- S5 Script Studio ---------- */
   function scriptBlocks(segId, dialect, opts) {
-    var v = D.script.variants[segId][dialect], flag = D.script.flag[dialect], fixedKey = segId + "-" + dialect;
+    var flag = D.script.flag[dialect], key = segId + "-" + dialect, ed = opts && opts.editable;
+    var v = { hook: part(segId, dialect, "hook"), body: part(segId, dialect, "body"), cta: part(segId, dialect, "cta") };
     var body = esc(v.body);
-    if (S.fixed[fixedKey]) body = body.replace(esc(flag), esc(D.script.rewrite[dialect]));
-    else if (v.body.indexOf(flag) >= 0) body = body.replace(esc(flag), '<mark class="flag">' + esc(flag) + '</mark>');
+    if (v.body.indexOf(flag) >= 0) body = body.replace(esc(flag), '<mark class="flag">' + esc(flag) + '</mark>');
+    function editAttr(name, label) { return ed ? ' contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="' + label + '" data-edit="' + key + "-" + name + '"' : ""; }
     if (dialect === "egyptian") body = body.replace("عدات", '<span class="dict-hint" title="' + esc(D.script.dictHint.note[S.lang]) + '">عدات</span>');
     var dirAttr = dialect === "english" ? ' dir="ltr" lang="en"' : ' dir="rtl" lang="ar"';
     return '<div class="script"' + (opts && opts.label ? ' aria-label="' + esc(opts.label) + '"' : "") + '>' +
-      '<div class="script-block"><div class="script-block-label"><span>' + T("الهوك", "Hook") + '</span><bdi dir="ltr">0-3s</bdi></div><p' + dirAttr + '>' + esc(v.hook) + '</p></div>' +
-      '<div class="script-block"><div class="script-block-label"><span>' + T("المحتوى", "Body") + '</span><bdi dir="ltr">3-25s</bdi></div><p' + dirAttr + '>' + body + '</p></div>' +
-      '<div class="script-block"><div class="script-block-label"><span>' + T("الكول تو أكشن", "CTA") + '</span><bdi dir="ltr">25-30s</bdi></div><p' + dirAttr + '>' + esc(v.cta) + '</p></div></div>';
+      '<div class="script-block"><div class="script-block-label"><span>' + T("الهوك", "Hook") + '</span><bdi dir="ltr">0-3s</bdi></div><p' + dirAttr + editAttr("hook", T("الهوك", "Hook")) + '>' + esc(v.hook) + '</p></div>' +
+      '<div class="script-block"><div class="script-block-label"><span>' + T("المحتوى", "Body") + '</span><bdi dir="ltr">3-25s</bdi></div><p' + dirAttr + editAttr("body", T("المحتوى", "Body")) + '>' + body + '</p></div>' +
+      '<div class="script-block"><div class="script-block-label"><span>' + T("الكول تو أكشن", "CTA") + '</span><bdi dir="ltr">25-30s</bdi></div><p' + dirAttr + editAttr("cta", T("الكول تو أكشن", "CTA")) + '>' + esc(v.cta) + '</p></div></div>';
   }
-  function openWarnings() {
-    var v = D.script.variants[S.segment][S.dialect];
-    return (!S.fixed[S.segment + "-" + S.dialect] && v.body.indexOf(D.script.flag[S.dialect]) >= 0) ? 1 : 0;
-  }
+  function hasFlag(segId, dialect) { return part(segId, dialect, "body").indexOf(D.script.flag[dialect]) >= 0; }
+  function openWarnings() { return hasFlag(S.segment, S.dialect) ? 1 : 0; }
   function studio(state) {
     if (state === "empty") return header(T("استوديو السكريبت", "Script Studio")) + '<div class="empty"><h3>' + T("اختار فكرة وشكل عشان تبدأ", "Pick an idea and a format to start") + '</h3><p>' + T("السكريبت بيتبني من شكل في الباكدج، وبعدين تعمل نسخة لكل شريحة.", "A script starts from a pack format; then you make a variant per segment.") + '</p><a class="btn btn-primary" href="#/plan">' + T("روح لخطة الشهر", "Go to the month plan") + '</a></div>';
-    if (state === "loading") return header(T("استوديو السكريبت", "Script Studio")) + '<div class="card stack" aria-busy="true"><span class="muted">' + T("بنكتب النسخة… حوالي 2 رصيد", "Writing the variant… about 2 credits") + '</span>' + skeletonRows(1) + '</div>';
+    if (state === "loading") return header(T("استوديو السكريبت", "Script Studio")) + '<div class="card stack" aria-busy="true"><span class="muted">' + T("بنكتب نسخة الشريحة… حوالي 2 رصيد", "Writing the variant… about 2 credits") + '</span>' + skeletonRows(1) + '</div>';
     if (state === "error") return header(T("استوديو السكريبت", "Script Studio")) + errorBox(T("التوليد وقف. مخصمناش أي رصيد.", "Generation stopped. No credits were charged."));
     var s = seg(S.segment), cmp = seg(S.compare);
     var chips = D.segments.map(function (x) { return '<button type="button" class="chip" data-seg="' + x.id + '" aria-pressed="' + (S.segment === x.id) + '">' + L(x.name) + ' <span class="chip-meta">' + dialectLabel(x.dialect) + ' · ' + genderLabel(x.gender) + '</span></button>'; }).join("");
     var dialects = ["egyptian", "gulf", "msa", "english"].map(function (d) { return '<button type="button" data-dialect="' + d + '" aria-pressed="' + (S.dialect === d) + '">' + dialectLabel(d) + '</button>'; }).join("");
     var warn = openWarnings() ? '<div class="rule" data-severity="warn" role="note"><div class="rule-head"><span>' + T("تنبيه: ", "Warning: ") + L(D.rule.title) + '</span><span class="mono">' + D.rule.id + '</span></div><p>' + L(D.rule.reason) + '</p>' +
-      '<div class="rule-rewrite"' + (S.dialect === "english" ? ' dir="ltr"' : ' dir="rtl"') + '>' + T("اقتراح: ", "Suggestion: ") + '«' + esc(D.script.rewrite[S.dialect]) + '»</div>' +
-      '<div class="rule-foot"><span>' + T("المصدر: ", "Source: ") + esc(D.rule.source) + ' · ' + D.rule.checked + '</span><button class="btn btn-secondary btn-sm" type="button" data-fix="1">' + T("استخدم الاقتراح", "Use suggestion") + '</button></div></div>' :
-      '<div class="banner banner-ok" role="status"><p>' + T("مفيش تنبيهات مفتوحة في النسخة دي.", "No open warnings in this variant.") + '</p></div>';
+      '<div class="rule-rewrite">' + T("اقتراح: ", "Suggestion: ") + '<bdi dir="' + (S.dialect === "english" ? "ltr" : "rtl") + '">«' + esc(D.script.rewrite[S.dialect]) + '»</bdi></div>' +
+      '<div class="rule-foot"><span>' + T("المصدر: ", "Source: ") + L(D.rule.source) + ' · ' + D.rule.checked + '</span><button class="btn btn-secondary btn-sm" type="button" data-fix="1">' + T("استخدم الاقتراح", "Use suggestion") + '</button></div></div>' :
+      '<div class="banner banner-ok" role="status"><p>' + T("مفيش تنبيهات مفتوحة في نسخة الشريحة دي.", "No open warnings in this variant.") + '</p></div>';
     var side = '<aside class="stack"><div class="card stack"><b>' + T("الشكل", "Format") + '</b><span>' + L(D.script.format) + '</span><span class="meta">' + T("من باكدج الفيتنس 0.1", "From the Fitness pack 0.1") + '</span></div>' +
       '<div class="card stack"><b>' + T("الشريحة", "Segment") + '</b><span>' + L(s.name) + '</span><span class="meta">' + L(s.life) + '</span><span class="meta">' + dialectLabel(s.dialect) + ' · ' + genderLabel(s.gender) + '</span></div>' +
-      '<div class="card stack"><b>' + T("النسخ", "Version history") + '</b>' + D.script.history.map(function (h) { return '<div><b>v' + h.v + '</b> · ' + L(h.who) + ' <span class="meta"><bdi>' + esc(h.when) + '</bdi></span><div class="meta">' + L(h.note) + '</div></div>'; }).join("") + '</div></aside>';
-    return header(L(byId(D.ideas, "i1").title), L(D.clients[0].name) + ' · ' + T("ريل · نسخة ", "Reel · version ") + D.script.version, '<a class="btn btn-ghost" href="#/plan">' + ICON_BACK + T("خطة الشهر", "Month plan") + '</a>') +
+      '<div class="card stack"><b>' + T("الإصدارات", "Version history") + '</b>' + D.script.history.map(function (h) { return '<div><b>v' + h.v + '</b> · ' + L(h.who) + ' <span class="meta"><bdi>' + esc(h.when) + '</bdi></span><div class="meta">' + L(h.note) + '</div></div>'; }).join("") + '</div></aside>';
+    return header(L(byId(D.ideas, "i1").title), L(D.clients[0].name) + ' · ' + T("ريل · إصدار ", "Reel · version ") + D.script.version, '<a class="btn btn-ghost" href="#/plan">' + ICON_BACK + T("خطة الشهر", "Month plan") + '</a>') +
       '<div class="stack section"><div class="chips" role="group" aria-label="' + T("الشرايح", "Segments") + '">' + chips + '</div>' +
       '<div class="row"><span class="meta">' + T("اللهجة", "Dialect") + '</span><div class="lang-switch" role="group" aria-label="' + T("اللهجة", "Dialect") + '" id="dialects">' + dialects + '</div></div></div>' +
-      '<div class="studio"><div class="stack">' + scriptBlocks(S.segment, S.dialect) + warn + notLegal() +
-      '<div class="row"><button class="btn btn-primary" type="button" id="send-review">' + T("ابعت للمراجعة", "Send for review") + '</button><button class="btn btn-secondary" type="button" id="regen">' + T("اكتب نسخة جديدة", "Write a new variant") + '</button><span class="meta">' + T("حوالي 2 رصيد، بحد أقصى 6. لو وقف، مش هيتخصم.", "About 2 credits, at most 6. Free if it fails.") + '</span></div>' +
+      '<p class="meta">' + T("دوس على أي جزء عشان تعدّله. التعديل بيتحفظ لما تخرج منه.", "Click any part to edit it. Changes save when you leave it.") + '</p><div class="studio"><div class="stack">' + scriptBlocks(S.segment, S.dialect, { editable: true }) + warn + notLegal() +
+      '<div class="row"><button class="btn btn-primary" type="button" id="send-review">' + T("ابعت للمراجعة", "Send for review") + '</button><button class="btn btn-secondary" type="button" id="regen">' + T("اكتب نسخة تانية للشريحة دي", "Write another variant for this segment") + '</button><span class="meta">' + T("بتكلف حوالي 2 رصيد، وبحد أقصى 6. لو التوليد وقف، مش هنخصم حاجة.", "About 2 credits, at most 6. Nothing is charged if generation fails.") + '</span></div>' +
       '<h2 style="margin-block-start:24px">' + T("نفس الفكرة لشريحتين", "Same idea, two segments") + '</h2><div class="side-by-side"><div><div class="spread"><b>' + L(s.name) + '</b><span class="meta">' + dialectLabel(S.dialect) + '</span></div>' + scriptBlocks(S.segment, S.dialect) + '</div>' +
       '<div><div class="spread"><b>' + L(cmp.name) + '</b><select class="select" id="compare" aria-label="' + T("قارن مع", "Compare with") + '">' + D.segments.filter(function (x) { return x.id !== S.segment; }).map(function (x) { return '<option value="' + x.id + '"' + (x.id === S.compare ? " selected" : "") + '>' + L(x.name) + '</option>'; }).join("") + '</select></div>' + scriptBlocks(S.compare, S.dialect) + '</div></div></div>' + side + '</div>';
   }
@@ -232,14 +247,22 @@
   function approval() {
     var steps = D.approvals.map(function (a) {
       var st = a.state === "skipped" ? "pending" : a.state;
-      return '<li data-state="' + st + '"' + (a.state === "current" ? ' aria-current="step"' : "") + '>' + L(a.name) + ' · ' + L(a.who) + (a.when ? ' · <bdi>' + esc(a.when) + '</bdi>' : "") + '</li>';
+      if (S.approved && a.state === "current") st = "done";
+      return '<li data-state="' + st + '"' + (a.state === "current" && !S.approved ? ' aria-current="step"' : "") + '>' + L(a.name) + ' · ' + L(a.who) + (a.when ? ' · <bdi>' + esc(a.when) + '</bdi>' : "") + (a.state === "current" && S.approved ? ' · ' + T("وافق دلوقتي", "approved just now") : "") + '</li>';
     }).join("");
-    return header(T("مسار الموافقة", "Approval path"), L(byId(D.ideas, "i1").title) + ' · v' + D.script.version) +
-      '<div class="grid grid-2"><div class="stack"><div class="card"><ol class="stepper stepper-vertical">' + steps + '</ol></div>' +
+    var s = S.sent, code = "BACK-12";
+    var exportText = L(byId(D.ideas, "i1").title) + "\n[" + variantName(s.segment, s.dialect) + "]\n\n" + esc(part(s.segment, s.dialect, "hook")) + "\n" + esc(part(s.segment, s.dialect, "body")) + "\n" + esc(part(s.segment, s.dialect, "cta")) + "\n\n" + T("كود التتبع: ", "Tracking code: ") + code;
+    var exportCard = '<div class="card stack"><div class="spread"><b>' + T("صدّر للأداة بتاعتكم", "Export to your tool") + '</b>' + (S.exported ? '<span class="badge badge-ok">' + T("اتصدّر", "Exported") + '</span>' : "") + '</div>' +
+      (S.approved ? '<p class="meta">' + T("السكريبت اتوافق عليه. انسخه أو نزّله وحطه في الأداة اللي بتنشروا منها. ContentOS مبينشرش.", "The script is approved. Copy or download it into the tool you publish from. ContentOS doesn't publish.") + '</p>' +
+        '<pre class="export-text"' + (s.dialect === "english" ? ' dir="ltr"' : ' dir="rtl"') + '>' + exportText + '</pre>' +
+        '<div class="row"><button class="btn btn-primary btn-sm" type="button" data-export="copy">' + T("انسخ النص", "Copy text") + '</button><button class="btn btn-secondary btn-sm" type="button" data-export="whatsapp">' + T("نص للواتساب", "WhatsApp text") + '</button><button class="btn btn-secondary btn-sm" type="button" data-export="csv">CSV</button><button class="btn btn-secondary btn-sm" type="button" data-export="pdf">PDF</button></div>'
+        : '<p class="meta">' + T("التصدير بيتفتح بعد آخر موافقة في المسار.", "Export opens after the last approval in the path.") + '</p><div class="row"><button class="btn btn-secondary btn-sm" type="button" disabled>' + T("انسخ النص", "Copy text") + '</button></div>') + '</div>';
+    return header(T("مسار الموافقات", "Approval path"), L(byId(D.ideas, "i1").title) + ' · ' + variantName(s.segment, s.dialect) + ' · v' + D.script.version) +
+      '<div class="grid grid-2"><div class="stack"><div class="card"><ol class="stepper stepper-vertical">' + steps + '</ol></div>' + exportCard +
       '<div class="card"><b>' + T("التنبيهات اللي اتشافت", "Warnings seen") + '</b><div class="table-wrap" style="margin-block-start:8px"><table class="index"><thead><tr><th>' + T("التنبيه", "Warning") + '</th><th>' + T("شافه", "Seen by") + '</th><th>' + T("القرار", "Decision") + '</th></tr></thead><tbody>' +
       '<tr><td class="mono">fit-promise-weight-001</td><td>' + T("سارة · 11:22", "Sara · 11:22") + '</td><td><span class="badge badge-warn">' + T("اتبعت مفتوح", "Sent open") + '</span></td></tr>' +
       '<tr><td class="mono">fit-promise-weight-001</td><td>' + T("الكوتش · لسه", "Coach · not yet") + '</td><td>—</td></tr></tbody></table></div>' + notLegal() + '</div>' +
-      '<div class="card"><b>' + T("رابط المراجعة", "Review link") + '</b><p class="meta">' + T("للسكريبت ده بس · بينتهي بعد 7 أيام · ممكن تلغيه", "This script only · expires in 7 days · can be revoked") + '</p><div class="row"><code class="mono"><bdi>contentos.app/r/k7Qm2xP9</bdi></code><button class="btn btn-secondary btn-sm" type="button">' + T("انسخ", "Copy") + '</button><button class="btn btn-danger btn-sm" type="button">' + T("الغي الرابط", "Revoke") + '</button><a class="btn btn-ghost btn-sm" href="#/review">' + T("شوفه زي الكوتش", "Preview as coach") + '</a></div></div></div>' +
+      '<div class="card"><b>' + T("رابط المراجعة", "Review link") + '</b><p class="meta">' + T("للسكريبت ده بس · بينتهي بعد 7 أيام · ممكن تلغيه", "This script only · expires in 7 days · can be revoked") + '</p><div class="row"><code class="mono"><bdi>contentos.app/r/k7Qm2xP9</bdi></code><button class="btn btn-secondary btn-sm" type="button" data-copy="1">' + T("انسخ", "Copy") + '</button><button class="btn btn-danger btn-sm" type="button" data-proto="1">' + T("الغي الرابط", "Revoke") + '</button><a class="btn btn-ghost btn-sm" href="#/review">' + T("شوفه زي الكوتش", "Preview as coach") + '</a></div></div></div>' +
       '<div class="stack"><div class="card"><b>' + T("التعليقات", "Comments") + '</b><div class="thread" style="margin-block-start:8px">' + D.comments.map(function (c) { return '<div class="comment"><span class="avatar">' + esc(c.initial) + '</span><div class="comment-body"><div class="comment-head"><b>' + L(c.who) + '</b><span class="meta">' + T("على المحتوى · ", "on the body · ") + esc(c.when) + '</span></div><p>' + L(c.text) + '</p></div></div>'; }).join("") + '</div></div>' +
       '<div class="card"><b>' + T("سجل التغييرات", "Audit trail") + '</b><ul class="stack" style="padding-inline-start:18px;margin-block:8px 0">' + D.audit.map(function (a) { return '<li><span class="meta"><bdi>' + esc(a.when) + '</bdi></span><br>' + L(a.text) + '</li>'; }).join("") + '</ul></div></div></div>';
   }
@@ -249,22 +272,27 @@
     var inner;
     if (state === "error") inner = '<div class="error-box"><h3>' + T("الرابط ده انتهى", "This link has expired") + '</h3><p class="muted">' + T("اطلب من الإيجنسي رابط جديد. مفيش حاجة اتغيرت في السكريبت.", "Ask the agency for a new link. Nothing in the script changed.") + '</p></div>';
     else if (state === "loading") inner = skeletonRows(2);
-    else if (state === "empty") inner = '<div class="empty"><h3>' + T("مفيش حاجة مستنياك", "Nothing waiting for you") + '</h3><p>' + T("كل السكريبتات اللي اتبعتتلك اتراجعت. شكرًا!", "Every script sent to you has been reviewed. Thank you!") + '</p></div>';
-    else if (S.reviewDecision) inner = '<div class="banner banner-ok" role="status"><p>' + (S.reviewDecision === "approve" ? T("اتوافق عليه. الإيجنسي هتعرف دلوقتي.", "Approved. The agency will know now.") : T("اتبعت طلب التعديل للإيجنسي.", "Your change request was sent to the agency.")) + '</p></div><button class="btn btn-ghost btn-block" type="button" data-undo="1">' + T("غيّر رأيك", "Change your decision") + '</button>';
-    else {
-      var v = D.script.variants.beginners.egyptian, lines = [["hook", T("الهوك", "Hook"), v.hook], ["body", T("المحتوى", "Body"), v.body], ["cta", T("الكول تو أكشن", "CTA"), v.cta]];
-      inner = '<p class="meta">' + T("سارة من استوديو الحركة بعتتلك سكريبت تراجعه كـكوتش. مش محتاج تسجيل.", "Sara from Haraka Studio sent you a script to review as the coach. No sign-up needed.") + '</p>' +
-        '<h2 style="font-size:var(--text-lg)">' + L(byId(D.ideas, "i1").title) + '</h2><p class="meta">' + T("لشريحة: مبتدئين في الجيم · مصري", "For: gym beginners · Egyptian") + '</p>' +
+    else if (state === "empty") inner = '<div class="empty"><h3>' + T("مفيش حاجة مستنية مراجعتك", "Nothing waiting for you") + '</h3><p>' + T("كل السكريبتات اللي اتبعتتلك اتراجعت. شكرًا!", "Every script sent to you has been reviewed. Thank you!") + '</p></div>';
+    else if (S.reviewDecision) {
+      var sentNotes = Object.keys(S.notes).filter(function (k) { return S.notes[k]; });
+      inner = '<div class="banner banner-ok" role="status" tabindex="-1" id="decision"><p>' + (S.reviewDecision === "approve" ? T("اتسجلت الموافقة. الخطوة الجاية: الإيجنسي بتصدّر السكريبت للأداة بتاعتها وبتبدأ التصوير.", "Approval recorded. Next, the agency exports the script to its tool and starts filming.") : T("اتبعت طلب التعديل للإيجنسي، ومعاه ", "Your change request was sent to the agency with ") + count(sentNotes.length, [["ملاحظة واحدة", "ملاحظتين", "ملاحظات", "ملاحظة"]][0], ["note", "notes"]) + ".") + '</p>' +
+        (sentNotes.length ? '<ul class="notes-sent">' + sentNotes.map(function (k) { return '<li>' + esc(S.notes[k]) + '</li>'; }).join("") + '</ul>' : "") + '</div><button class="btn btn-ghost btn-block" type="button" data-undo="1">' + T("تغيير القرار", "Change the decision") + '</button>';
+    } else {
+      var sv = S.sent, lines = [["hook", T("أول جملة (الهوك)", "Opening line (hook)")], ["body", T("الكلام", "Main part")], ["cta", T("آخر جملة: المطلوب من المتابع", "Last line: what the viewer should do")]];
+      var ltr = sv.dialect === "english";
+      inner = '<p class="meta">' + T("سارة من استوديو الحركة بعتت سكريبت للمراجعة. من غير تسجيل. خطوتك في المسار: الكوتش (صاحب القناة).", "Sara from Haraka Studio sent a script for review. No sign-up needed. Your step in the path: the coach (channel owner).") + '</p>' +
+        '<h2 style="font-size:var(--text-lg)">' + L(byId(D.ideas, "i1").title) + '</h2><p class="meta">' + T("لشريحة: ", "For: ") + variantName(sv.segment, sv.dialect) + '</p>' +
         '<div class="script">' + lines.map(function (l) {
-          var txt = esc(l[2]); if (l[0] === "body" && !S.fixed["beginners-egyptian"]) txt = txt.replace(esc(D.script.flag.egyptian), '<mark class="flag">' + esc(D.script.flag.egyptian) + '</mark>');
-          return '<div class="script-block"><div class="script-block-label"><span>' + l[1] + '</span><button class="line-comment-btn" type="button" data-line="' + l[0] + '">' + T("علّق على السطر ده", "Comment on this line") + '</button></div><p class="script-line' + (S.selectedLine === l[0] ? " selected" : "") + '" dir="rtl" lang="ar">' + txt + '</p>' +
-            (S.selectedLine === l[0] ? '<label class="field" style="margin-block-start:8px"><span class="visually-hidden">' + T("تعليقك", "Your comment") + '</span><textarea class="input" rows="2" placeholder="' + T("اكتب ملاحظتك…", "Write your note…") + '"></textarea></label>' : "") + '</div>';
+          var raw = part(sv.segment, sv.dialect, l[0]), txt = esc(raw), fl = D.script.flag[sv.dialect];
+          if (l[0] === "body" && raw.indexOf(fl) >= 0) txt = txt.replace(esc(fl), '<mark class="flag">' + esc(fl) + '</mark>');
+          return '<div class="script-block"><div class="script-block-label"><span>' + l[1] + '</span><button class="line-comment-btn" type="button" data-line="' + l[0] + '" aria-expanded="' + (S.selectedLine === l[0]) + '">' + (S.notes[l[0]] ? T("ملاحظتك ✓", "Your note ✓") : T("تعليق على السطر ده", "Comment on this line")) + '</button></div><p class="script-line' + (S.selectedLine === l[0] ? " selected" : "") + '"' + (ltr ? ' dir="ltr" lang="en"' : ' dir="rtl" lang="ar"') + '>' + txt + '</p>' +
+            (S.selectedLine === l[0] ? '<label class="field" style="margin-block-start:8px"><span class="visually-hidden">' + T("ملاحظة على السطر ده", "Note on this line") + '</span><textarea class="input" rows="2" data-note="' + l[0] + '" placeholder="' + T("إيه اللي محتاج يتغير؟", "What should change?") + '">' + esc(S.notes[l[0]] || "") + '</textarea></label><p class="meta">' + T("الملاحظة بتتبعت مع قرارك.", "The note is sent with your decision.") + '</p>' : "") + '</div>';
         }).join("") + '</div>' +
-        (S.fixed["beginners-egyptian"] ? "" : '<div class="rule" data-severity="warn" role="note" style="margin-block-start:12px"><div class="rule-head"><span>' + T("الإيجنسي شافت تنبيه", "The agency saw a warning") + '</span></div><p>' + L(D.rule.title) + '</p></div>') + notLegal() +
-        '<div class="card" style="margin-block-start:12px;padding:0;overflow:hidden"><div class="video" style="max-block-size:220px;aspect-ratio:16/9;border-radius:0">' + ICON_PLAY + '</div><div style="padding:12px"><div class="timeline"><span class="played" style="inline-size:30%"></span><span class="pin" style="inset-inline-start:13%"></span></div>' +
-        '<div class="comment"><span class="avatar">م</span><div class="comment-body"><div class="comment-head"><span class="timecode">0:04</span></div><p>' + L(D.videoComments[0].text) + '</p></div></div></div></div>';
+        (hasFlag(sv.segment, sv.dialect) ? '<div class="rule" data-severity="warn" role="note" style="margin-block-start:12px"><div class="rule-head"><span>' + T("الإيجنسي شافت تنبيه وسابت الجملة زي ما هي", "The agency saw a warning and kept the line") + '</span></div><p>' + L(D.rule.title) + ': ' + L(D.rule.reason) + '</p>' +
+          '<div class="rule-rewrite">' + T("الاقتراح: ", "Suggestion: ") + '<bdi dir="' + (ltr ? "ltr" : "rtl") + '">«' + esc(D.script.rewrite[sv.dialect]) + '»</bdi></div>' +
+          '<div class="rule-foot"><span>' + T("الاختيارات: موافقة زي ما هو، أو طلب الاقتراح.", "Options: approve as it is, or ask for the suggestion.") + '</span><button class="btn btn-secondary btn-sm" type="button" data-asksuggest="1">' + T("اطلب الاقتراح", "Ask for the suggestion") + '</button></div></div>' : "") + notLegal();
     }
-    var sticky = (!state && !S.reviewDecision) ? '<div class="phone-sticky"><button class="btn btn-danger" style="flex:1" type="button" data-decide="changes">' + T("اطلب تعديل", "Request changes") + '</button><button class="btn btn-approve" style="flex:1" type="button" data-decide="approve">' + T("موافق", "Approve") + '</button></div>' : "";
+    var sticky = (!state && !S.reviewDecision) ? '<div class="phone-sticky"><button class="btn btn-danger" style="flex:1" type="button" data-decide="changes">' + T("طلب تعديل", "Request changes") + '</button><button class="btn btn-approve" style="flex:1" type="button" data-decide="approve">' + T("موافقة", "Approve") + '</button></div>' : "";
     return '<div class="phone-wrap"><div class="row" style="justify-content:center;margin-block-end:12px"><a class="btn btn-ghost btn-sm" href="#/approval">' + ICON_BACK + T("رجوع للبروتوتايب", "Back to prototype") + '</a>' + langSwitch() + '</div>' +
       '<div class="phone" role="region" aria-label="' + T("شاشة موبايل", "Phone screen") + '"><div class="phone-inner"><div class="spread" style="margin-block-end:12px"><b>' + L(D.agency.name) + '</b><span class="badge badge-niche">' + T("فيتنس", "Fitness") + '</span></div>' + inner + '<div style="block-size:16px"></div></div>' + sticky + '</div>' +
       '<p class="kbd-note" style="text-align:center">' + T("الهدف: الكوتش يوافق في أقل من دقيقة", "Target: the coach approves in under 1 minute") + '</p></div>';
@@ -282,7 +310,7 @@
 
   /* ---------- S9 Client portal ---------- */
   function portal() {
-    return '<div class="later-note">' + T("بعدين (نسخة خفيفة): العميل بيشوف شهره من غير ما يتعلم أداة.", "Later (light version): the client sees their month without learning a tool.") + '</div>' +
+    return '<div class="later-note">' + T("مش مخططة في الـMVP (التحليل قال نسيبها). الشاشة دي عشان المقارنة بس.", "Not planned for the MVP (the gap analysis says skip). Shown for comparison only.") + '</div>' +
       '<div class="portal-head"><h1>' + L(D.clients[0].name) + '</h1><p>' + T("ديسمبر · 8 سكريبت · 4 اتوافق عليهم · 3 مستنيين رأيك", "December · 8 scripts · 4 approved · 3 waiting for you") + '</p></div>' +
       '<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">' + T("مستني رأيك", "Waiting for you") + '</button><button class="tab" role="tab" aria-selected="false">' + T("الشهر كله", "Whole month") + '</button><button class="tab" role="tab" aria-selected="false">' + T("التقرير", "Report") + '</button></div>' +
       '<div class="stack">' + D.ideas.slice(0, 3).map(function (i, n) { return '<div class="card spread"><b>' + L(i.title) + '</b><div class="row"><span class="badge ' + (n === 0 ? "badge-warn" : "badge-ok") + '">' + (n === 0 ? T("مستني رأيك", "Waiting for you") : T("اتوافق عليه", "Approved")) + '</span><a class="btn btn-secondary btn-sm" href="#/review">' + T("افتح", "Open") + '</a></div></div>'; }).join("") + '</div>';
@@ -291,6 +319,7 @@
   /* ---------- S10 Month report ---------- */
   function report() {
     return header(T("تقرير ", "Report · ") + L(D.report.month), L(D.clients[0].name)) +
+      '<div class="later-note">' + T("بعدين: في الـMVP بنعد الاستفسارات يدوي بكود التتبع اللي في كل سكريبت متصدّر، قبل ما نبني تقرير.", "Later: in the MVP, inquiries are counted by hand using the tracking code in each exported script, before a report is built.") + '</div>' +
       '<div class="grid grid-3 section">' + D.report.metrics.map(function (m) { return '<div class="card stat"><span class="muted">' + L(m.name) + '</span><b>' + m.value + '</b><span class="badge badge-ok" style="align-self:flex-start">+' + m.delta + T(" عن الشهر اللي فات", " vs last month") + '</span><span class="meta">' + T("اتقاس إزاي: ", "How: ") + L(m.how) + '</span></div>'; }).join("") + '</div>' +
       '<section class="section"><div class="spread"><h2>' + T("أحسن أفكار الشهر", "The month's best ideas") + '</h2>' +
       (S.sentToNext ? '<span class="badge badge-ok">' + T("اتبعتوا لبنك أفكار يناير", "Sent to January's Idea Bank") + '</span>' : '<button class="btn btn-primary" type="button" id="send-next">' + T("ابعتهم لبنك أفكار الشهر الجاي", "Send them to next month's Idea Bank") + '</button>') + '</div>' +
@@ -313,8 +342,8 @@
   function states() {
     var screens = [["S1", T("الرئيسية", "Home")], ["S4", T("خطة الشهر", "Month plan")], ["S5", T("استوديو السكريبت", "Script Studio")], ["S7", T("مراجعة بالرابط", "Review by link")]];
     var kinds = [["empty", T("فاضي", "Empty")], ["loading", T("بيحمّل", "Loading")], ["error", T("خطأ", "Error")], ["long", T("نص طويل ومخلوط", "Long and mixed text")]];
-    var picker = '<div class="state-picker"><div class="lang-switch" role="group" aria-label="Screen">' + screens.map(function (s) { return '<button type="button" data-sscreen="' + s[0] + '" aria-pressed="' + (S.stateScreen === s[0]) + '">' + s[0] + ' ' + s[1] + '</button>'; }).join("") + '</div>' +
-      '<div class="lang-switch" role="group" aria-label="State">' + kinds.map(function (k) { return '<button type="button" data-skind="' + k[0] + '" aria-pressed="' + (S.stateKind === k[0]) + '">' + k[1] + '</button>'; }).join("") + '</div></div>';
+    var picker = '<div class="state-picker"><div class="lang-switch" role="group" aria-label="' + T("الشاشة", "Screen") + '">' + screens.map(function (s) { return '<button type="button" data-sscreen="' + s[0] + '" aria-pressed="' + (S.stateScreen === s[0]) + '">' + s[0] + ' ' + s[1] + '</button>'; }).join("") + '</div>' +
+      '<div class="lang-switch" role="group" aria-label="' + T("الحالة", "State") + '">' + kinds.map(function (k) { return '<button type="button" data-skind="' + k[0] + '" aria-pressed="' + (S.stateKind === k[0]) + '">' + k[1] + '</button>'; }).join("") + '</div></div>';
     var view;
     if (S.stateKind === "long") view = longText();
     else view = ({ S1: home, S4: plan, S5: studio, S7: review })[S.stateScreen](S.stateKind);
@@ -332,11 +361,19 @@
   /* ---------- router and events ---------- */
   function route() { return (location.hash.replace(/^#\//, "") || "home").split("?")[0]; }
   var VIEWS = { home: home, "new-client": newClient, pack: pack, plan: plan, studio: studio, approval: approval, review: review, video: video, portal: portal, report: report, settings: settings, states: states };
-  function render() {
+  var FOCUS_KEYS = ["data-seg", "data-dialect", "data-tab", "data-wiz", "data-niche", "data-line", "data-sscreen", "data-skind", "data-lang", "data-idea", "data-platform", "data-edit", "data-export"];
+  function focusKey() {
+    var a = document.activeElement; if (!a || a === document.body) return null;
+    for (var i = 0; i < FOCUS_KEYS.length; i++) if (a.hasAttribute(FOCUS_KEYS[i])) return "[" + FOCUS_KEYS[i] + '="' + a.getAttribute(FOCUS_KEYS[i]) + '"]';
+    return a.id ? "#" + a.id : null;
+  }
+  function render(focusSel) {
+    var keep = focusSel || focusKey();
     var r = route(), v = VIEWS[r] || home;
     document.title = "ContentOS · " + (NAV.filter(function (n) { return n[0] === r; })[0] || NAV[0])[1];
     document.getElementById("root").innerHTML = r === "review" ? review() : shell(r, v());
     bind();
+    var el = keep && document.querySelector(keep); if (el) el.focus();
   }
   function modal(title, text, okLabel, onOk) {
     var wrap = document.createElement("div");
@@ -344,8 +381,17 @@
     wrap.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><p class="muted"></p><div class="modal-actions"><button class="btn btn-ghost" type="button" data-m="no"></button><button class="btn btn-primary" type="button" data-m="ok"></button></div></div>';
     wrap.querySelector("h3").textContent = title; wrap.querySelector("p").textContent = text;
     wrap.querySelector('[data-m="no"]').textContent = T("ارجع", "Go back"); wrap.querySelector('[data-m="ok"]').textContent = okLabel;
-    function close() { wrap.remove(); document.removeEventListener("keydown", onKey); }
-    function onKey(e) { if (e.key === "Escape") close(); }
+    var opener = document.activeElement, root = document.getElementById("root");
+    root.setAttribute("inert", ""); root.setAttribute("aria-hidden", "true");
+    function close() { wrap.remove(); document.removeEventListener("keydown", onKey); root.removeAttribute("inert"); root.removeAttribute("aria-hidden"); if (opener && document.contains(opener)) opener.focus(); }
+    function onKey(e) {
+      if (e.key === "Escape") return close();
+      if (e.key !== "Tab") return;
+      var f = wrap.querySelectorAll("button"), first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    wrap.addEventListener("click", function (e) { if (e.target === wrap) close(); });
     wrap.querySelector('[data-m="no"]').onclick = close;
     wrap.querySelector('[data-m="ok"]').onclick = function () { close(); onOk(); };
     document.addEventListener("keydown", onKey);
@@ -358,20 +404,37 @@
     root.querySelectorAll("[data-seg]").forEach(function (b) { b.onclick = function () { S.segment = b.getAttribute("data-seg"); if (S.compare === S.segment) S.compare = D.segments.filter(function (x) { return x.id !== S.segment; })[0].id; render(); }; });
     root.querySelectorAll("[data-dialect]").forEach(function (b) { b.onclick = function () { S.dialect = b.getAttribute("data-dialect"); render(); }; });
     var cmp = document.getElementById("compare"); if (cmp) cmp.onchange = function () { S.compare = cmp.value; render(); };
-    root.querySelectorAll("[data-fix]").forEach(function (b) { b.onclick = function () { S.fixed[S.segment + "-" + S.dialect] = true; render(); toast(T("اتغيرت الجملة للاقتراح", "Replaced with the suggestion")); }; });
+    root.querySelectorAll("[data-fix]").forEach(function (b) { b.onclick = function () { S.edits[S.segment + "-" + S.dialect + "-body"] = part(S.segment, S.dialect, "body").replace(D.script.flag[S.dialect], D.script.rewrite[S.dialect]); render('[data-edit="' + S.segment + "-" + S.dialect + '-body"]'); toast(T("اتغيرت الجملة للاقتراح", "Replaced with the suggestion")); }; });
+    root.querySelectorAll("[data-edit]").forEach(function (el) { el.addEventListener("blur", function () {
+      var k = el.getAttribute("data-edit"), before = openWarnings(), txt = el.innerText.replace(/\s+$/, "");
+      if (txt === part.apply(null, k.split("-"))) return;
+      S.edits[k] = txt; toast(T("اتحفظ", "Saved"));
+      if (openWarnings() !== before) render();
+    }); });
+    root.querySelectorAll("[data-platform]").forEach(function (b) { b.onclick = function () { var p = b.getAttribute("data-platform"); S.platforms[p] = !S.platforms[p]; render(); }; });
+    var consent = document.getElementById("consent"); if (consent) consent.onchange = function () { S.consent = consent.checked; render("#consent"); };
+    root.querySelectorAll("[data-copy]").forEach(function (b) { b.onclick = function () { toast(T("اتنسخ الرابط", "Link copied")); }; });
+    root.querySelectorAll("[data-proto]").forEach(function (b) { b.onclick = function () { toast(T("في البروتوتايب بس: الزرار ده مش متوصل", "Prototype only: this button isn't wired")); }; });
+    root.querySelectorAll("[data-export]").forEach(function (b) { b.onclick = function () { S.exported = true; render(); toast({ copy: T("اتنسخ النص", "Text copied"), whatsapp: T("نص الواتساب اتنسخ", "WhatsApp text copied"), csv: T("CSV اتنزل (محاكاة)", "CSV downloaded (simulated)"), pdf: T("PDF اتنزل (محاكاة)", "PDF downloaded (simulated)") }[b.getAttribute("data-export")]); }; });
+    root.querySelectorAll("[data-note]").forEach(function (t) { t.oninput = function () { S.notes[t.getAttribute("data-note")] = t.value.trim(); }; });
+    root.querySelectorAll("[data-asksuggest]").forEach(function (b) { b.onclick = function () { S.notes.body = T("استخدموا الاقتراح بدل الجملة اللي عليها تنبيه.", "Use the suggestion instead of the flagged line."); render(); toast(T("اتضافت ملاحظة على الكلام. دوس طلب تعديل عشان تتبعت.", "A note was added to the main part. Tap Request changes to send it.")); }; });
     var send = document.getElementById("send-review");
     if (send) send.onclick = function () {
-      function go() { location.hash = "#/approval"; toast(T("اتبعت للكوتش", "Sent to the coach")); }
-      if (openWarnings()) modal(T("تبعت مع تنبيه مفتوح؟", "Send with an open warning?"), T("السكريبت فيه تنبيه واحد مش محلول. الكوتش هيشوفه هو كمان، وهيتسجل إنك شفته.", "This script has one open warning. The coach will see it too, and it is recorded that you saw it."), T("ابعت برضه", "Send anyway"), go);
+      var name = variantName(S.segment, S.dialect).replace(/&amp;/g, "&");
+      function go() { S.sent = { segment: S.segment, dialect: S.dialect }; S.approved = false; S.exported = false; location.hash = "#/approval"; toast(T("اتبعتت للكوتش: ", "Sent to the coach: ") + name); }
+      if (openWarnings()) modal(T("تبعت مع تنبيه مفتوح؟", "Send with an open warning?"), T("نسخة الشريحة دي (", "This variant (") + name + T(") فيها تنبيه واحد مش محلول. الكوتش هيشوفه هو كمان، وهيتسجل إنك شفته.", ") has one open warning. The coach will see it too, and it is recorded that you saw it."), T("ابعت برضه", "Send anyway"), go);
       else go();
     };
     var regen = document.getElementById("regen"); if (regen) regen.onclick = function () { toast(T("في البروتوتايب: النسخة الجديدة مش بتتولد فعلًا", "In the prototype: no real generation happens")); };
     root.querySelectorAll("[data-niche]").forEach(function (b) { b.onclick = function () { S.wizardNiche = b.getAttribute("data-niche"); render(); }; });
     root.querySelectorAll("[data-wiz]").forEach(function (b) { b.onclick = function () { S.wizardStep = Math.min(5, Math.max(1, S.wizardStep + Number(b.getAttribute("data-wiz")))); render(); }; });
     root.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { S.packTab = b.getAttribute("data-tab"); render(); }; });
-    root.querySelectorAll("[data-decide]").forEach(function (b) { b.onclick = function () { S.reviewDecision = b.getAttribute("data-decide"); render(); }; });
-    root.querySelectorAll("[data-undo]").forEach(function (b) { b.onclick = function () { S.reviewDecision = null; render(); }; });
-    root.querySelectorAll("[data-line]").forEach(function (b) { b.onclick = function () { S.selectedLine = S.selectedLine === b.getAttribute("data-line") ? null : b.getAttribute("data-line"); render(); }; });
+    root.querySelectorAll("[data-decide]").forEach(function (b) { b.onclick = function () {
+      var d = b.getAttribute("data-decide");
+      if (d === "changes" && !Object.keys(S.notes).some(function (k) { return S.notes[k]; })) { S.selectedLine = "body"; render('[data-note="body"]'); toast(T("محتاجين ملاحظة واحدة على الأقل قبل طلب التعديل.", "Add at least one note before requesting changes.")); return; }
+      S.reviewDecision = d; if (d === "approve") S.approved = true; render("#decision"); }; });
+    root.querySelectorAll("[data-undo]").forEach(function (b) { b.onclick = function () { S.reviewDecision = null; S.approved = false; render('[data-decide="approve"]'); }; });
+    root.querySelectorAll("[data-line]").forEach(function (b) { b.onclick = function () { var l = b.getAttribute("data-line"); S.selectedLine = S.selectedLine === l ? null : l; render(S.selectedLine ? '[data-note="' + l + '"]' : null); }; });
     root.querySelectorAll("[data-sscreen]").forEach(function (b) { b.onclick = function () { S.stateScreen = b.getAttribute("data-sscreen"); render(); }; });
     root.querySelectorAll("[data-skind]").forEach(function (b) { b.onclick = function () { S.stateKind = b.getAttribute("data-skind"); render(); }; });
     root.querySelectorAll("[data-retry]").forEach(function (b) { b.onclick = function () { toast(T("بنجرب تاني…", "Retrying…")); }; });
@@ -392,7 +455,7 @@
       w.addEventListener("drop", function (e) { e.preventDefault(); var idea = byId(D.ideas, e.dataTransfer.getData("text/plain")); if (idea) { idea.week = Number(w.getAttribute("data-week")) || null; render(); } });
     });
   }
-  window.addEventListener("hashchange", function () { S.reviewDecision = null; S.selectedLine = null; render(); var m = document.getElementById("main"); if (m) m.focus(); });
+  window.addEventListener("hashchange", function () { S.reviewDecision = null; S.selectedLine = null; S.notes = {}; render(); var m = document.getElementById("main"); if (m) m.focus(); });
   document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === "ar" ? "rtl" : "ltr";
   render();
 })();

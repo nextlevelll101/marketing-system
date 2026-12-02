@@ -16,7 +16,7 @@ window.DATA = {
   ],
   "niches": [
     { "id": "fitness", "name": { "ar": "فيتنس", "en": "Fitness" }, "live": true },
-    { "id": "medical", "name": { "ar": "دكاترة وعيادات", "en": "Doctors and clinics" }, "live": true, "note": { "ar": "القواعد محتاجة مراجعة قانونية", "en": "Rules need legal review" } },
+    { "id": "medical", "name": { "ar": "دكاترة وعيادات", "en": "Doctors and clinics" }, "live": false, "note": { "ar": "بايلوت بس: القواعد محتاجة مراجعة قانونية", "en": "Pilot only: rules need legal review" } },
     { "id": "restaurants", "name": { "ar": "مطاعم وكافيهات", "en": "Restaurants and cafes" }, "live": false },
     { "id": "realestate", "name": { "ar": "عقارات", "en": "Real estate" }, "live": false },
     { "id": "ecommerce", "name": { "ar": "تجارة إلكترونية", "en": "E-commerce" }, "live": false },
@@ -41,7 +41,7 @@ window.DATA = {
     { "id": "i2", "title": { "ar": "يوم كامل في الجيم وأنا مبتدئ", "en": "A full gym day as a beginner" }, "pillar": "journey", "source": "own", "week": 1 },
     { "id": "i3", "title": { "ar": "كابتن أحمد: 10 سنين رفع أثقال في 60 ثانية", "en": "Coach Ahmed: 10 years of lifting in 60 seconds" }, "pillar": "interviews", "source": "own", "week": 2 },
     { "id": "i4", "title": { "ar": "هل البيض بيرفع الكوليسترول؟", "en": "Do eggs raise cholesterol?" }, "pillar": "myths", "source": "comments", "week": 2 },
-    { "id": "i5", "title": { "ar": "برنامج 3 أيام: يوم الرجل", "en": "3-day program: leg day" }, "pillar": "technique", "source": "program", "week": 3 },
+    { "id": "i5", "title": { "ar": "برنامج 3 أيام: يوم الرجلين", "en": "3-day program: leg day" }, "pillar": "technique", "source": "program", "week": 3 },
     { "id": "i6", "title": { "ar": "برنامج 3 أيام: يوم الصدر", "en": "3-day program: chest day" }, "pillar": "technique", "source": "program", "week": null },
     { "id": "i7", "title": { "ar": "غلطة عملتها أول شهر", "en": "A mistake I made in my first month" }, "pillar": "journey", "source": "best", "week": null },
     { "id": "i8", "title": { "ar": "عايز أخس بس من غير ما أجوع؟", "en": "Want to lose fat without going hungry?" }, "pillar": "myths", "source": "comments", "week": null }
@@ -62,7 +62,7 @@ window.DATA = {
         "english": { "hook": "Only have 20 minutes? This exercise works your whole back fast.", "body": "Pull the bar to your chest with a straight back. 3 sets of 10, only 45 seconds of rest.", "cta": "Save this and try it on your next free day." }
       },
       "postpartum": {
-        "egyptian": { "hook": "راجعة للتمرين بعد الولادة؟ مش عارفة تبدئي منين؟", "body": "الحركة دي بتقوي ضهرك من غير ضغط على البطن. اعمليها ببطء، 10 مرات، وخدي نفسك كويس.", "cta": "ابدئي بيها بعد ما دكتورك يطمنك، وقوليلي في الكومنتات عملتيها إزاي." },
+        "egyptian": { "hook": "راجعة للتمرين بعد الولادة؟ مش عارفة تبدئي منين؟", "body": "الحركة دي بتقوي ضهرك من غير ضغط على البطن. اعمليها ببطء، 10 مرات، واتنفسي براحة مع كل مرة.", "cta": "ابدئي بيها بعد ما دكتورك يطمنك، وقوليلي في الكومنتات عملتيها إزاي." },
         "gulf": { "hook": "راجعة للرياضة بعد الولادة؟ ما تدرين من وين تبدين؟", "body": "هالحركة تقوي ظهرك بدون ضغط على البطن. سويها على راحتك، 10 مرات، وخذي نفسك زين.", "cta": "ابدي فيها بعد ما يطمنك دكتورك، وقولي لي في التعليقات شلون سويتيها." },
         "msa": { "hook": "هل تعودين إلى التمرين بعد الولادة ولا تعرفين من أين تبدئين؟", "body": "هذه الحركة تقوي ظهرك دون ضغط على البطن. نفذيها ببطء، 10 مرات، مع تنفس جيد.", "cta": "ابدئي بها بعد أن يطمئنك طبيبك، وأخبريني في التعليقات كيف نفذتِها." },
         "english": { "hook": "Coming back to training after giving birth? Not sure where to start?", "body": "This move strengthens your back without pressure on your belly. Do it slowly, 10 times, and breathe well.", "cta": "Start after your doctor clears you, and tell me in the comments how it went." }
@@ -81,7 +81,7 @@ window.DATA = {
     "id": "fit-promise-weight-001", "severity": "warn",
     "title": { "ar": "وعد برقم في نزول الوزن", "en": "Numeric weight-loss promise" },
     "reason": { "ar": "الجملة بتوعد بنتيجة محددة في وقت قصير. ده ممكن يضلل المتابع، وإعلانات نزول الوزن عند Meta ليها قيود.", "en": "This promises a specific result in a short time. It can mislead followers, and Meta restricts weight-loss ads." },
-    "source": "Meta Advertising Standards (URL to verify in Stage 4)", "checked": "2026-12-02"
+    "source": { "ar": "معايير الإعلانات عند Meta (الرابط هيتأكد في المرحلة 4)", "en": "Meta Advertising Standards (URL to verify in Stage 4)" }, "checked": "2026-12-02"
   },
   "approvals": [
     { "step": "team", "name": { "ar": "موافقة الفريق", "en": "Team sign-off" }, "who": { "ar": "سارة", "en": "Sara" }, "state": "done", "when": "2026-12-02 11:24" },
