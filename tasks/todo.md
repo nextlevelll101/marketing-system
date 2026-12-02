@@ -50,8 +50,33 @@ Branch stage-4-validation.
 - [ ] The user sets the pilot price and seat count in pilot-offer.md
 - [ ] Gate 4: the user runs the interviews and sends notes, then research/interviews-synthesis.md and a gap-analysis update
 
-## Stage 5: MVP build (only after "build approved")
-- [ ] Stack ADR, spec, tickets, slices
+## Stage 5: MVP build
+3 Dec 2026: the user chose to build now, with Gate 4 in parallel, using React + FastAPI + Postgres, and the Gate 1 MVP scope only.
+**Risk logged:** the deck's rule is no MVP before a paid pilot. Interview and blind-test results may cut or change slices below.
+
+- [x] docs/adr/0002-stack.md (proposed)
+- [ ] **User's OK on this plan** (nothing is built before it)
+
+Branch `stage-5-build`, cut from `stage-4-validation`. Each slice works end to end in the browser, is written test-first, and ends with the code-review skill plus 2 or 3 lens reviewers, with the report in tasks/review.md.
+
+| # | Slice | Done when | Reviewers |
+|---|---|---|---|
+| 0 | Skeleton: frontend/, backend/, docker-compose (Postgres), migrations, the i18n catalogue with a missing-key check, design tokens wired in, the README commands | `docker compose up` starts the database, the backend health check passes, the app shell renders in ar and en, and the test suites run | code-review, ui-ux-designer |
+| 1 | Agency accounts: sign-up of the first agency (local), login, logout, sessions, CSRF, roles (owner, writer) | A writer cannot see another agency's data (test); login is rate limited | security-engineer, backend-reviewer |
+| 2 | Packs: load packs/<niche>/pack.json into versioned rows; the rules engine moves into backend/ with its 76 tests; a client pins a pack version | Moving a client to a new version is explicit; the old warnings stay on old scripts | niche-compliance-reviewer, backend-reviewer |
+| 3 | Clients and segments: the new-client wizard (niche per client, consent record for tone samples), segments with fixed-list dimensions, the tone profile from samples | Medical is not selectable; a tone profile needs a consent record | ui-ux-designer, security-engineer, arabic-content-reviewer |
+| 4 | Month plan: pillar mix from the pack, an idea bank, week slots (no calendar) | The mix matches the pack shares; ideas move between weeks | product-strategist, ui-ux-designer |
+| 5 | Script studio: generate per segment (the fake provider by default, Anthropic when a key is set), editable hook, body and CTA, versions and segment variants, warnings with rewrites and the "not legal advice" note, credits counted, nothing charged when generation fails | Output that is not JSON is retried once then fails with 0 credits; AI text never renders as HTML (test) | security-engineer, niche-compliance-reviewer, arabic-content-reviewer |
+| 6 | Review link: send a variant, open it without login on a phone, approve or request changes with line notes, link expiry and revoke, the approval path (team, coach, client) and approval_gate | An expired or revoked link shows nothing; no final approval while a needs-approval rule is open (test) | security-engineer, backend-reviewer, customer-usability-tester |
+| 7 | Export: copy, WhatsApp text, CSV, print-to-PDF, tracking code, the "approved, not exported" count on the dashboard | The export unlocks only after the last approval | backend-reviewer, ui-ux-designer |
+| 8 | End-to-end: Playwright walk of the prototype's main flow in ar and en at 1280 and 375 px | It passes locally | code-review, customer-usability-tester |
+
+Not in the MVP (Gate 1): calendar, publishing, video review, client portal, inbox, tasks.
+
+Needs the user:
+- an OK to download the `postgres:17` Docker image (from Docker Hub; the exact size is confirmed before pulling);
+- `lean-ctx allow` lines for any blocked commands (npm, npx, docker);
+- the Anthropic key in `backend/.env` only when they want real generation.
 
 ## Open questions for the next gate
 - The full reel transcript sits in research/raw/pacehaus-reel-transcript.md, not in research/pacehaus-reel.md, because hard rule 3 keeps competitor transcripts in the gitignored folder. 7.2 asked for it in the main file. Recommend keeping it in raw/.
