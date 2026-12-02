@@ -42,7 +42,10 @@ Branch stage-4-validation.
 - [x] Review: niche-compliance, arabic-content, security, code-review. All findings fixed (tasks/review.md)
 - [x] Interview kit in research/interview-kit/ (discovery script, prototype tasks, log, pilot offer draft, outreach drafts)
 - [x] packs/medical/OUTLINE.md, marked "needs legal review". The Oct 2026 syndicate draft is not verified
-- [ ] Blind test: waiting for the user's last 10 to 20 post captions (pasted into chat or saved to a file they name)
+- [x] Blind test set up (3 Dec 2026): tone profile and month plan in packs/fitness/examples/, 8 pack and 8 baseline scripts, shuffled sheet at research/raw/blind-test/sheet.md (key.json next to it, not to be shown before scoring). Record in research/pilot-blind-test.md
+- [ ] Blind test: the user scores the sheet; then reveal the key and fill the Results section
+- [ ] Optional: rerun the baseline arm in a fresh chat that has never seen the pack
+- [ ] Pack v0.2 candidates from the test: creator vs coach client type (CTAs and metrics), formats for two-coach comparison, bet with the coach, daily challenge; rules for invented quotes, unsourced study claims, vague transformation promises
 - [ ] Before any rule leaves draft: read Law 181/2018, Law 151/2020 with Regulations 816/2025, and the EDA FAQs and Decree 590/2021 in full
 - [ ] The user sets the pilot price and seat count in pilot-offer.md
 - [ ] Gate 4: the user runs the interviews and sends notes, then research/interviews-synthesis.md and a gap-analysis update
