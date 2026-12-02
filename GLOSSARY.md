@@ -31,5 +31,5 @@ One line per term. English term, Arabic term, definition. Keep it current when a
 | Month plan | خطة الشهر | The month's ideas placed into weeks, with the pillar mix against targets. |
 | Script Studio | استوديو السكريبت | Where a script is written from a format, in variants per segment and dialect, with rule warnings inline. |
 | Variant | نسخة الشريحة | One version of a script for one segment. |
-| AI credit | رصيد الذكاء الاصطناعي | The unit that AI generations are paid in, recorded in an append-only ledger. |
+| AI credit | كريدت | The unit that AI generations are paid in, recorded in an append-only ledger. Counted like a loanword: "2 كريدت", "الكريدت الفاضل". (Gate 3, 2 Dec 2026: replaced "رصيد", which reads as a balance, not a unit.) |
 | Concierge pilot | بايلوت يدوي | Delivering pack-made scripts to an agency by hand before the product exists, to test value. |

@@ -29,7 +29,12 @@ Source of truth for the plan: ContentOS master prompt (Desktop/ContentOS_master_
 - [x] design/handoff.md, .claude/agents/customer-usability-tester.md
 - [ ] Screenshots in design/screens/ (not saved: the browser tool keeps screenshots in the session; see handoff section 8)
 - [x] Design review: ui-ux-designer, customer-usability-tester, arabic-content-reviewer, product-strategist -> tasks/review.md. 4 blockers and 21 majors fixed. The blind A/B view is deferred to Stage 4
-- [ ] Gate 3
+- [x] Gate 3 approved 2 Dec 2026, with the recommended answers:
+  1. Keep week slots in the month plan for Stage 4 interviews; drop them if agencies keep dates in their own tool.
+  2. Credit unit is "كريدت" (GLOSSARY and UI updated; directions.html left as the historical record).
+  3. Coach-is-client merge stays on by default for fitness, with the explaining line.
+  4. Keep the agency's warning on the S7 reviewer page; test "does it alarm clients" in 3 interviews.
+  5. Verify the Meta weight-loss ads source before anyone outside sees the prototype, or label those rules "example, source pending".
 
 ## Stage 4: Validation
 - [ ] Fitness Niche Pack v0, blind test on my content, interview kit, medical outline
