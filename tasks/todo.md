@@ -55,7 +55,9 @@ Branch stage-4-validation.
 **Risk logged:** the deck's rule is no MVP before a paid pilot. Interview and blind-test results may cut or change slices below.
 
 - [x] docs/adr/0002-stack.md (proposed)
-- [ ] **User's OK on this plan** (nothing is built before it)
+- [x] User's OK on this plan (3 Dec 2026)
+- [x] Slice 0 skeleton (commit 19f4318). Reviewed; findings fixed (tasks/review.md). Still open: Postgres. Docker is blocked by lean-ctx, and the `postgres:17` download needs the user's OK. Until then the migration test is skipped
+- [ ] Slice 1 agency accounts (needs Postgres)
 
 Branch `stage-5-build`, cut from `stage-4-validation`. Each slice works end to end in the browser, is written test-first, and ends with the code-review skill plus 2 or 3 lens reviewers, with the report in tasks/review.md.
 
