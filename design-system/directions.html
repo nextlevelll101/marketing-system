@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContentOS: two brand directions</title>
+<style>
+@font-face { font-family: "Plex Arabic"; src: url("fonts/IBMPlexSansArabic-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/IBMPlexSansArabic-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/IBMPlexSansArabic-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Plex Arabic"; src: url("fonts/IBMPlexSansArabic-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Readex"; src: url("fonts/ReadexPro-Variable.ttf"); font-weight: 160 700; }
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Plex Arabic", system-ui, sans-serif; background: #e9e7e3; color: #1b1b1b; }
+.page-head { padding-block: 24px 8px; padding-inline: 32px; }
+.page-head h1 { margin: 0; font-size: 22px; }
+.page-head p { margin-block: 6px 0; color: #555; font-size: 14px; }
+
+.direction { margin: 24px 32px; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.direction > header { padding: 16px 24px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.direction > header h2 { margin: 0; font-size: 20px; }
+.direction > header p { margin: 0; font-size: 14px; opacity: .85; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+@media (max-width: 1100px) { .pair { grid-template-columns: 1fr; } }
+.swatches { display: flex; gap: 8px; padding-inline: 24px; padding-block-end: 16px; flex-wrap: wrap; }
+.swatch { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.swatch i { inline-size: 20px; block-size: 20px; border-radius: 6px; border: 1px solid rgba(0,0,0,.15); display: inline-block; }
+
+/* ---------- Direction A: Night shift (from the deck) ---------- */
+.dir-a {
+  --bg: #F6F1E9; --surface: #FFFFFF; --surface-2: #EFE8DC; --ink: #0F1B2D; --ink-2: #4A5568;
+  --brand: #0F1B2D; --accent: #F26A1B; --on-accent: #0F1B2D; --line: #E2D9CA;
+  --info: #1F5FAD; --info-bg: #E6EEF8; --warn: #8A5A00; --warn-bg: #FFF1D6; --stop: #B42318; --stop-bg: #FDE7E4;
+  --ok: #1E7B4B; --ok-bg: #E3F4EA;
+  --radius: 12px; --font: "Plex Arabic", system-ui, sans-serif;
+}
+.dir-a > header { background: var(--brand); color: #F6F1E9; }
+/* ---------- Direction B: Chalk and coral ---------- */
+.dir-b {
+  --bg: #F4F5F7; --surface: #FFFFFF; --surface-2: #ECEEF2; --ink: #111418; --ink-2: #555B66;
+  --brand: #111418; --accent: #C8323A; --on-accent: #FFFFFF; --line: #DDE1E7;
+  --info: #2552C4; --info-bg: #E8EEFC; --warn: #8A5300; --warn-bg: #FFF0D9; --stop: #B0242B; --stop-bg: #FCE6E7;
+  --ok: #17784A; --ok-bg: #E2F3EA;
+  --radius: 18px; --font: "Readex", system-ui, sans-serif;
+}
+.dir-b > header { background: var(--surface); color: var(--ink); border-block-end: 4px solid var(--accent); }
+
+.direction { background: var(--bg); font-family: var(--font); }
+.screen { padding: 20px 24px 28px; color: var(--ink); }
+.screen + .screen { border-inline-start: 1px solid var(--line); }
+.lang-tag { font-size: 12px; color: var(--ink-2); margin-block-end: 10px; }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-block-end: 14px; }
+.client { display: flex; align-items: center; gap: 10px; }
+.avatar { inline-size: 36px; block-size: 36px; border-radius: 50%; background: var(--brand); color: var(--surface); display: grid; place-items: center; font-weight: 700; }
+.client b { display: block; font-size: 15px; }
+.client small { color: var(--ink-2); font-size: 12px; }
+.niche { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink); }
+.dir-a .niche { background: var(--accent); color: var(--on-accent); }
+
+.credits { font-size: 12px; color: var(--ink-2); text-align: end; min-inline-size: 120px; }
+.meter { block-size: 6px; background: var(--surface-2); border-radius: 999px; margin-block-start: 4px; overflow: hidden; }
+.meter > span { display: block; block-size: 100%; inline-size: 62%; background: var(--accent); }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-block-end: 12px; }
+.chip { border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 999px; font-size: 13px; display: flex; gap: 6px; align-items: center; color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--surface); }
+.chip .meta { font-size: 11px; opacity: .8; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.block { padding-block: 10px; border-block-end: 1px dashed var(--line); }
+.block:last-of-type { border-block-end: 0; }
+.block-label { font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--ink-2); text-transform: uppercase; margin-block-end: 4px; }
+.block p { margin: 0; font-size: 15px; line-height: 1.75; }
+mark { background: var(--warn-bg); color: inherit; border-block-end: 2px solid var(--warn); padding-inline: 2px; }
+
+.rule { margin-block-start: 12px; border-radius: calc(var(--radius) - 4px); background: var(--warn-bg); border-inline-start: 4px solid var(--warn); padding: 12px 14px; font-size: 13px; }
+.rule .rule-head { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; color: var(--warn); }
+.rule .rule-id { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 400; }
+.rule p { margin-block: 6px; line-height: 1.6; }
+.rule .rewrite { background: var(--surface); border-radius: 8px; padding: 8px 10px; margin-block: 8px; }
+.rule .src { font-size: 11px; color: var(--ink-2); }
+.rule .src a { color: var(--info); }
+.notlegal { font-size: 11px; color: var(--ink-2); margin-block-start: 6px; }
+
+.actions { display: flex; gap: 8px; margin-block-start: 14px; flex-wrap: wrap; }
+.btn { font: inherit; font-size: 14px; font-weight: 600; border-radius: 10px; padding: 10px 16px; border: 1px solid transparent; cursor: pointer; }
+.dir-b .btn { border-radius: 999px; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
+.cost { font-size: 12px; color: var(--ink-2); align-self: center; }
+
+.stepper { display: flex; gap: 6px; margin-block-start: 16px; font-size: 12px; flex-wrap: wrap; }
+.step { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--ink-2); }
+.step.done { background: var(--ok-bg); color: var(--ok); }
+.step.now { background: var(--brand); color: var(--surface); }
+
+.notes { margin: 24px 32px 40px; font-size: 14px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="page-head">
+  <h1>ContentOS: two brand directions</h1>
+  <p>Same screen (Script Studio, one script, one rule warning) in both directions, Arabic RTL and English LTR. Pick one; the full design system follows it.</p>
+</div>
+
+<!-- ================= Direction A ================= -->
+<section class="direction dir-a" aria-labelledby="a-title">
+  <header>
+    <h2 id="a-title">A. وردية ليل · Night shift</h2>
+    <p>From the deck: dark navy, warm off-white, orange accent. Calm, serious, agency-grade. IBM Plex Sans Arabic.</p>
+  </header>
+  <div class="swatches" style="padding-block-start:16px">
+    <span class="swatch"><i style="background:#0F1B2D"></i>Navy #0F1B2D</span>
+    <span class="swatch"><i style="background:#F6F1E9"></i>Off-white #F6F1E9</span>
+    <span class="swatch"><i style="background:#F26A1B"></i>Orange #F26A1B</span>
+    <span class="swatch"><i style="background:#FFF1D6"></i>Warn</span>
+    <span class="swatch"><i style="background:#FDE7E4"></i>Needs approval</span>
+  </div>
+  <div class="pair">
+    <!-- Arabic -->
+    <div class="screen" dir="rtl" lang="ar">
+      <div class="lang-tag">العربي · RTL</div>
+      <div class="topbar">
+        <div class="client"><span class="avatar">م</span><div><b>قناتي: من الصفر للجيم</b><small>سكريبت · ريل · <bdi>@my.gym.journey</bdi></small></div></div>
+        <span class="niche">فيتنس</span>
+        <div class="credits">الرصيد 310 من 500<div class="meter"><span></span></div></div>
+      </div>
+      <div class="chips" role="group" aria-label="الشرايح">
+        <button class="chip" aria-pressed="true">مبتدئين في الجيم <span class="meta">مصري · مذكر</span></button>
+        <button class="chip" aria-pressed="false">مشغولين وعايزين نتيجة <span class="meta">مصري · مذكر</span></button>
+        <button class="chip" aria-pressed="false">ستات بعد الولادة <span class="meta">مصري · مؤنث</span></button>
+      </div>
+      <div class="card">
+        <div class="block"><div class="block-label">الهوك</div><p>أول مرة تدخل الجيم ومش عارف تبدأ بإيه؟ التمرين ده أسهل بداية لضهرك.</p></div>
+        <div class="block"><div class="block-label">المحتوى</div><p>اسحب البار ناحية صدرك وإنت ضهرك مفرود. 3 مجموعات، 10 عدات. <mark>هتنزل 5 كيلو في أسبوع</mark> لو كملت عليه.</p></div>
+        <div class="block"><div class="block-label">الكول تو أكشن</div><p>جربه النهارده وقولي في الكومنتات حسيت بإيه.</p></div>
+        <div class="rule" role="note">
+          <div class="rule-head"><span>تنبيه: وعد برقم في نزول الوزن</span><span class="rule-id">fit-promise-weight-001</span></div>
+          <p>الجملة بتوعد بنتيجة محددة في وقت قصير. ده ممكن يضلل المتابع، وإعلانات نزول الوزن عند Meta ليها قيود.</p>
+          <div class="rewrite">اقتراح: «لو كملت عليه هتحس بفرق في ضهرك، والنتيجة بتختلف من حد للتاني.»</div>
+          <div class="src">المصدر: <a href="#">Meta Advertising Standards</a> · اتراجع 2 ديسمبر 2026</div>
+        </div>
+        <div class="notlegal">التنبيهات دي للمساعدة ومش استشارة قانونية.</div>
+        <div class="actions">
+          <button class="btn btn-primary">ابعت للمراجعة</button>
+          <button class="btn btn-secondary">نسخة للشريحة التانية</button>
+          <span class="cost">حوالي 2 رصيد</span>
+        </div>
+        <div class="stepper"><span class="step done">موافقة الفريق</span><span class="step now">الكوتش</span><span class="step">العميل</span></div>
+      </div>
+    </div>
+    <!-- English -->
+    <div class="screen" dir="ltr" lang="en">
+      <div class="lang-tag">English · LTR</div>
+      <div class="topbar">
+        <div class="client"><span class="avatar">M</span><div><b>My channel: zero to gym</b><small>Script · Reel · <bdi>@my.gym.journey</bdi></small></div></div>
+        <span class="niche">Fitness</span>
+        <div class="credits">Credits 310 of 500<div class="meter"><span></span></div></div>
+      </div>
+      <div class="chips" role="group" aria-label="Segments">
+        <button class="chip" aria-pressed="true">Gym beginners <span class="meta">Egyptian · masc.</span></button>
+        <button class="chip" aria-pressed="false">Busy, want results <span class="meta">Egyptian · masc.</span></button>
+        <button class="chip" aria-pressed="false">Postpartum women <span class="meta">Egyptian · fem.</span></button>
+      </div>
+      <div class="card">
+        <div class="block"><div class="block-label">Hook</div><p>First time in the gym and no idea where to start? This is the easiest start for your back.</p></div>
+        <div class="block"><div class="block-label">Body</div><p>Pull the bar to your chest with a straight back. 3 sets of 10. <mark>You'll lose 5 kg in a week</mark> if you stick with it.</p></div>
+        <div class="block"><div class="block-label">CTA</div><p>Try it today and tell me in the comments how it felt.</p></div>
+        <div class="rule" role="note">
+          <div class="rule-head"><span>Warning: numeric weight-loss promise</span><span class="rule-id">fit-promise-weight-001</span></div>
+          <p>This promises a specific result in a short time. It can mislead followers, and Meta restricts weight-loss ads.</p>
+          <div class="rewrite">Suggestion: "Stick with it and you'll feel a difference in your back; results differ from person to person."</div>
+          <div class="src">Source: <a href="#">Meta Advertising Standards</a> · checked 2 Dec 2026</div>
+        </div>
+        <div class="notlegal">Warnings help you review. They are not legal advice.</div>
+        <div class="actions">
+          <button class="btn btn-primary">Send for review</button>
+          <button class="btn btn-secondary">Variant for another segment</button>
+          <span class="cost">about 2 credits</span>
+        </div>
+        <div class="stepper"><span class="step done">Team sign-off</span><span class="step now">Coach</span><span class="step">Client</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Direction B ================= -->
+<section class="direction dir-b" aria-labelledby="b-title">
+  <header>
+    <h2 id="b-title">B. طباشير ومرجان · Chalk and coral</h2>
+    <p>Gym energy: bright chalk-white, ink black, a strong coral accent, rounder shapes. Readex Pro.</p>
+  </header>
+  <div class="swatches" style="padding-block-start:16px">
+    <span class="swatch"><i style="background:#111418"></i>Ink #111418</span>
+    <span class="swatch"><i style="background:#F4F5F7"></i>Chalk #F4F5F7</span>
+    <span class="swatch"><i style="background:#C8323A"></i>Coral #C8323A</span>
+    <span class="swatch"><i style="background:#FFF0D9"></i>Warn</span>
+    <span class="swatch"><i style="background:#FCE6E7"></i>Needs approval</span>
+  </div>
+  <div class="pair">
+    <div class="screen" dir="rtl" lang="ar">
+      <div class="lang-tag">العربي · RTL</div>
+      <div class="topbar">
+        <div class="client"><span class="avatar">م</span><div><b>قناتي: من الصفر للجيم</b><small>سكريبت · ريل · <bdi>@my.gym.journey</bdi></small></div></div>
+        <span class="niche">فيتنس</span>
+        <div class="credits">الرصيد 310 من 500<div class="meter"><span></span></div></div>
+      </div>
+      <div class="chips" role="group" aria-label="الشرايح">
+        <button class="chip" aria-pressed="true">مبتدئين في الجيم <span class="meta">مصري · مذكر</span></button>
+        <button class="chip" aria-pressed="false">مشغولين وعايزين نتيجة <span class="meta">مصري · مذكر</span></button>
+        <button class="chip" aria-pressed="false">ستات بعد الولادة <span class="meta">مصري · مؤنث</span></button>
+      </div>
+      <div class="card">
+        <div class="block"><div class="block-label">الهوك</div><p>أول مرة تدخل الجيم ومش عارف تبدأ بإيه؟ التمرين ده أسهل بداية لضهرك.</p></div>
+        <div class="block"><div class="block-label">المحتوى</div><p>اسحب البار ناحية صدرك وإنت ضهرك مفرود. 3 مجموعات، 10 عدات. <mark>هتنزل 5 كيلو في أسبوع</mark> لو كملت عليه.</p></div>
+        <div class="block"><div class="block-label">الكول تو أكشن</div><p>جربه النهارده وقولي في الكومنتات حسيت بإيه.</p></div>
+        <div class="rule" role="note">
+          <div class="rule-head"><span>تنبيه: وعد برقم في نزول الوزن</span><span class="rule-id">fit-promise-weight-001</span></div>
+          <p>الجملة بتوعد بنتيجة محددة في وقت قصير. ده ممكن يضلل المتابع، وإعلانات نزول الوزن عند Meta ليها قيود.</p>
+          <div class="rewrite">اقتراح: «لو كملت عليه هتحس بفرق في ضهرك، والنتيجة بتختلف من حد للتاني.»</div>
+          <div class="src">المصدر: <a href="#">Meta Advertising Standards</a> · اتراجع 2 ديسمبر 2026</div>
+        </div>
+        <div class="notlegal">التنبيهات دي للمساعدة ومش استشارة قانونية.</div>
+        <div class="actions">
+          <button class="btn btn-primary">ابعت للمراجعة</button>
+          <button class="btn btn-secondary">نسخة للشريحة التانية</button>
+          <span class="cost">حوالي 2 رصيد</span>
+        </div>
+        <div class="stepper"><span class="step done">موافقة الفريق</span><span class="step now">الكوتش</span><span class="step">العميل</span></div>
+      </div>
+    </div>
+    <div class="screen" dir="ltr" lang="en">
+      <div class="lang-tag">English · LTR</div>
+      <div class="topbar">
+        <div class="client"><span class="avatar">M</span><div><b>My channel: zero to gym</b><small>Script · Reel · <bdi>@my.gym.journey</bdi></small></div></div>
+        <span class="niche">Fitness</span>
+        <div class="credits">Credits 310 of 500<div class="meter"><span></span></div></div>
+      </div>
+      <div class="chips" role="group" aria-label="Segments">
+        <button class="chip" aria-pressed="true">Gym beginners <span class="meta">Egyptian · masc.</span></button>
+        <button class="chip" aria-pressed="false">Busy, want results <span class="meta">Egyptian · masc.</span></button>
+        <button class="chip" aria-pressed="false">Postpartum women <span class="meta">Egyptian · fem.</span></button>
+      </div>
+      <div class="card">
+        <div class="block"><div class="block-label">Hook</div><p>First time in the gym and no idea where to start? This is the easiest start for your back.</p></div>
+        <div class="block"><div class="block-label">Body</div><p>Pull the bar to your chest with a straight back. 3 sets of 10. <mark>You'll lose 5 kg in a week</mark> if you stick with it.</p></div>
+        <div class="block"><div class="block-label">CTA</div><p>Try it today and tell me in the comments how it felt.</p></div>
+        <div class="rule" role="note">
+          <div class="rule-head"><span>Warning: numeric weight-loss promise</span><span class="rule-id">fit-promise-weight-001</span></div>
+          <p>This promises a specific result in a short time. It can mislead followers, and Meta restricts weight-loss ads.</p>
+          <div class="rewrite">Suggestion: "Stick with it and you'll feel a difference in your back; results differ from person to person."</div>
+          <div class="src">Source: <a href="#">Meta Advertising Standards</a> · checked 2 Dec 2026</div>
+        </div>
+        <div class="notlegal">Warnings help you review. They are not legal advice.</div>
+        <div class="actions">
+          <button class="btn btn-primary">Send for review</button>
+          <button class="btn btn-secondary">Variant for another segment</button>
+          <span class="cost">about 2 credits</span>
+        </div>
+        <div class="stepper"><span class="step done">Team sign-off</span><span class="step now">Coach</span><span class="step">Client</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="notes">
+  <p><b>Both directions share:</b> Western digits (0-9) in Arabic and English, logical CSS only, segment chips that show dialect and gender, rule warnings with id, reason, suggested rewrite, source and date, and a "not legal advice" line. Fonts are OFL 1.1 and bundled locally, so the page works offline.</p>
+  <p><b>Placeholder:</b> the Meta source link points nowhere yet. The real policy URL gets verified in Stage 4 when the Fitness pack rules are written.</p>
+</div>
+</body>
+</html>
