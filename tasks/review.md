@@ -64,3 +64,33 @@ Every verdict was request-changes. Each BLOCKER and MAJOR below was opened and c
 - The flow was walked end to end: edit the hook, send the postpartum variant, review it on S7 with the same text, Request changes without a note (blocked, focus moves to the note), with a note (the confirmation lists it), approve, then export on S6.
 - Modal: Tab is trapped, the page behind it is inert, and Esc returns focus to "Send for review".
 - S7 at 375px: no frame, both decision buttons visible.
+
+## Stage 4 pack review, 3 Dec 2026
+
+Scope: commit 0685c60 on `stage-4-validation`, covering packs/fitness/, packs/medical/OUTLINE.md, tools/check_pack.py and research/interview-kit/.
+
+Reviewers: niche-compliance-reviewer, arabic-content-reviewer, security-engineer, and the code-review skill (low effort, on the validator). `git status --porcelain` was the same before and after the reviews, apart from `tools/__pycache__/`, which my own probe script created (now ignored). All four verdicts were request-changes.
+
+Each BLOCKER and MAJOR was checked. Every claim that a rule missed a phrasing was run through the real matcher; all 22 sample misses were confirmed.
+
+| # | Finding (reviewer) | Status |
+|---|---|---|
+| B1 | Consent rule fires only on text keywords; no consent gate (compliance) | **Fixed.** A person media tag fires the rule on its own. A named record clears it. `approval_gate` blocks final approval while any needs-approval rule is open. The validator tests media and records |
+| B2 | Numeric promise misses "في الأسبوع", the shadda, "ظرف/بعد", فقد/نحف, number words, "just", Arabic-Indic digits in English, "ك" (compliance) | **Fixed.** Arabic is normalised before matching, and the number words, prepositions, verbs and units were added. All 10 misses are now tests |
+| B3 | Supplement rule misses weight-loss claims and slimming tea, pills and capsules (compliance) | **Fixed**, with 4 new tests |
+| M1 | Disease rule misses "ينزل/يظبط/يخفض/lowers/fixes" (compliance) | **Fixed**, with 4 new tests and 2 pass tests against false positives |
+| M2 | Guarantee rule misses ضمان/نضمن/money-back/"100% هت" (compliance) | **Fixed** |
+| M3 | Before-and-after misses "قبل/بعد", "vs", تحول (compliance) | **Fixed** |
+| M4 | Meta 18+ trigger misses hyphens, تنشيف and weight gain (compliance) | **Fixed** |
+| M5 | Supplement message states EDA approval as fact from a search summary (compliance) | **Fixed.** Now reads "may need approval or notice (our reading)". The minors message was softened in the same way (minor) |
+| M6 | Rules have no `niche` field (compliance) | **Fixed.** The field is added and the validator requires it |
+| M7 | Instruction-type rewrites change gender with the segment (arabic) | **Fixed.** Rewrites for 002, 003 and 006 are gender-neutral. Rule 007 follows the viewer's gender correctly |
+| M8 | The prompt always feeds the masculine Arabic example (arabic) | **Fixed.** The prompt says to convert gender and dialect, and uses the English example for English segments |
+| M9 | "جولات" means rounds, not sets (arabic) | **Fixed.** Now "سِتات" |
+| M10 | Arabic inside an LTR URL; "متصدّر" is ambiguous (arabic) | **Fixed** |
+| M11 | "قولي" reads as feminine; "وجربه التمرين الجاي" is a literal copy (arabic) | **Fixed** |
+| M12 | Client data can close the delimiter (security) | **Fixed.** Random fence per request, `<` and `>` stripped, single-pass fill |
+| M13 | Untrusted client name sits in the system text (security) | **Fixed.** System and user messages are split, and every untrusted value is in the fenced user block |
+| Minors | Second-order injection through the tone profile; output schema; ReDoS in the English time pattern; validator crashing on bad input; baseline delimiting; empty match block (code-review); Arabic say-words, format `{n}`, outreach gender slots and wording; minors and body-shaming patterns | **Fixed** |
+
+Verification: `python -I -B tools/check_pack.py packs/fitness/pack.json` reports OK with 8 rules and 76 rule tests. I planted three errors in a copy (a wrong niche, a promise put in a pass test, a missing consent record) and the validator reported all three.

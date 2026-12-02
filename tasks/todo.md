@@ -37,8 +37,15 @@ Source of truth for the plan: ContentOS master prompt (Desktop/ContentOS_master_
   5. Verify the Meta weight-loss ads source before anyone outside sees the prototype, or label those rules "example, source pending".
 
 ## Stage 4: Validation
-- [ ] Fitness Niche Pack v0, blind test on my content, interview kit, medical outline
-- [ ] Gate 4
+Branch stage-4-validation.
+- [x] Fitness Niche Pack v0.1.0 in packs/fitness/ (pack.json, prompts/, CHANGELOG.md). Check it with `python -I -B tools/check_pack.py packs/fitness/pack.json`
+- [x] Review: niche-compliance, arabic-content, security, code-review. All findings fixed (tasks/review.md)
+- [x] Interview kit in research/interview-kit/ (discovery script, prototype tasks, log, pilot offer draft, outreach drafts)
+- [x] packs/medical/OUTLINE.md, marked "needs legal review". The Oct 2026 syndicate draft is not verified
+- [ ] Blind test: waiting for the user's last 10 to 20 post captions (pasted into chat or saved to a file they name)
+- [ ] Before any rule leaves draft: read Law 181/2018, Law 151/2020 with Regulations 816/2025, and the EDA FAQs and Decree 590/2021 in full
+- [ ] The user sets the pilot price and seat count in pilot-offer.md
+- [ ] Gate 4: the user runs the interviews and sends notes, then research/interviews-synthesis.md and a gap-analysis update
 
 ## Stage 5: MVP build (only after "build approved")
 - [ ] Stack ADR, spec, tickets, slices

@@ -21,20 +21,21 @@
       "why": { "ar": "قصص حد تاني بتدي مصداقية من غير ما الكوتش يمدح نفسه.", "en": "Other people's stories add credibility without self-praise." } }
   ],
 
+  "formats_note": "Every example is written to a masculine reader in Egyptian Arabic. The script prompt converts it to the segment's gender and dialect.",
   "formats": [
     { "id": "technique-30s", "pillar": "technique", "name": { "ar": "تكنيك في 30 ثانية", "en": "Technique in 30 seconds" }, "length_s": 30,
       "hook": { "ar": "غلطة شائعة أو سؤال مباشر عن الحركة", "en": "A common mistake or a direct question about the move" },
-      "body": { "ar": "خطوتين أو تلاتة بس، كل خطوة جملة. العدات والجولات بالأرقام.", "en": "Two or three steps, one sentence each. Reps and sets as numbers." },
+      "body": { "ar": "خطوتين أو تلاتة بس، كل خطوة جملة. العدات والسِتات بالأرقام.", "en": "Two or three steps, one sentence each. Reps and sets as numbers." },
       "cta": { "ar": "احفظ الفيديو أو اكتب كلمة في الكومنتات", "en": "Save the video or comment a keyword" },
       "example": {
-        "ar": { "hook": "ضهرك بيوجعك بعد السحب؟ يبقى بتعمله غلط.", "body": "اسحب البار ناحية صدرك مش رقبتك. ضهرك مفرود طول الوقت. 3 جولات، 10 عدات.", "cta": "احفظ الفيديو وجربه التمرين الجاي." },
+        "ar": { "hook": "ضهرك بيوجعك بعد السحب؟ يبقى بتعمله غلط.", "body": "اسحب البار ناحية صدرك مش رقبتك. ضهرك مفرود طول الوقت. 3 سِتات، 10 عدات.", "cta": "احفظ الفيديو وجرّب الحركة في التمرين الجاي." },
         "en": { "hook": "Back hurts after pulldowns? You're doing them wrong.", "body": "Pull the bar to your chest, not your neck. Keep your back straight. 3 sets of 10 reps.", "cta": "Save this and try it next session." } } },
     { "id": "myth-fact", "pillar": "myths", "name": { "ar": "خرافة وحقيقة", "en": "Myth and fact" }, "length_s": 30,
       "hook": { "ar": "الخرافة زي ما الناس بتقولها", "en": "The myth as people say it" },
       "body": { "ar": "الحقيقة في جملتين، ومن غير أرقام مش متأكدين منها", "en": "The fact in two sentences, with no numbers we can't back up" },
       "cta": { "ar": "اسأل عن خرافة تانية في الكومنتات", "en": "Ask about another myth in the comments" },
       "example": {
-        "ar": { "hook": "\"الأكل بالليل بيتخن\"؟", "body": "اللي بيفرق هو أكلك طول اليوم كله، مش الساعة. لو أكلت زيادة الصبح زي ما تكون أكلت زيادة بالليل.", "cta": "قولي في الكومنتات إيه الخرافة اللي عايزني أتكلم عنها." },
+        "ar": { "hook": "\"الأكل بالليل بيتخن\"؟", "body": "اللي بيفرق هو أكلك طول اليوم كله، مش الساعة. الأكل الزيادة الصبح زيه زي الأكل الزيادة بالليل.", "cta": "اكتبلي في الكومنتات إيه الخرافة اللي عايزني أتكلم عنها." },
         "en": { "hook": "\"Eating at night makes you fat\"?", "body": "What matters is what you eat across the whole day, not the hour. Extra food in the morning counts the same as at night.", "cta": "Tell me in the comments which myth I should cover next." } } },
     { "id": "comment-question", "pillar": "myths", "name": { "ar": "سؤال من الكومنتات", "en": "Question from the comments" }, "length_s": 45,
       "hook": { "ar": "اقرا السؤال بصوتك مع اسم صاحبه (بعد موافقته)", "en": "Read the question aloud with the asker's handle (with their OK)" },
@@ -54,11 +55,11 @@
       "hook": { "ar": "أقوى جملة قالها الضيف", "en": "The guest's strongest line" },
       "body": { "ar": "سؤالين وإجابتين قصيرين", "en": "Two short questions and answers" },
       "cta": { "ar": "مين تحب نقابل المرة الجاية؟", "en": "Who should we meet next?" },
-      "requires": ["consent-guest"],
+      "requires": ["consent-person"],
       "example": {
         "ar": { "hook": "\"أول سنة كنت بتمرن غلط ومحدش قالي.\"", "body": "سألناه: إيه أكتر غلطة؟ قال: الوزن التقيل قبل التكنيك. وإيه نصيحتك للمبتدئ؟ قال: صوّر نفسك وإنت بتتمرن.", "cta": "قولولنا في الكومنتات مين نقابل المرة الجاية." },
         "en": { "hook": "\"My whole first year I trained wrong and nobody told me.\"", "body": "His biggest mistake? Heavy weight before technique. His advice? Film yourself while you train.", "cta": "Tell us who we should meet next." } } },
-    { "id": "beginner-week", "pillar": "journey", "name": { "ar": "رحلة مبتدئ: الأسبوع رقم", "en": "Beginner journey: week N" }, "length_s": 45,
+    { "id": "beginner-week", "pillar": "journey", "name": { "ar": "رحلة مبتدئ: الأسبوع {n}", "en": "Beginner journey: week {n}" }, "length_s": 45,
       "hook": { "ar": "رقم الأسبوع وحاجة واحدة اتغيرت", "en": "The week number and one thing that changed" },
       "body": { "ar": "إيه اللي اتعلمته، وإيه اللي لسه صعب. من غير وعود بأرقام في الوزن.", "en": "What was learned and what is still hard. No promised weight numbers." },
       "cta": { "ar": "ابدأ معايا من الأسبوع الجاي", "en": "Start with me next week" },
@@ -69,24 +70,24 @@
 
   "dictionary": [
     { "instead": "تكرارات", "say": "عدات", "type": "audience", "dialect": "egyptian", "note": { "ar": "\"عدات\" هي اللي بتتقال في الجيم.", "en": "\"عدات\" is what people say in the gym." } },
-    { "instead": "مجموعات", "say": "جولات", "type": "audience", "dialect": "egyptian", "note": { "ar": "وكمان \"سِت\" مع اللي بيخلطوا إنجليزي.", "en": "Also \"set\" for audiences who mix English." } },
-    { "instead": "نظام غذائي", "say": "أكل صحي", "type": "audience", "dialect": "egyptian", "note": { "ar": "\"دايت\" مفهومة بس بتوحي بالحرمان.", "en": "\"دايت\" is understood but suggests deprivation." } },
+    { "instead": "جولات", "say": "سِتات", "type": "audience", "dialect": "egyptian", "note": { "ar": "\"جولات\" معناها راوندات (ملاكمة أو سيركت). \"مجموعات\" مفهومة، و\"سِت\" مع اللي بيخلطوا إنجليزي.", "en": "\"جولات\" means rounds (boxing or circuits). \"مجموعات\" is understood; \"set\" for audiences who mix English." } },
+    { "instead": "نظام غذائي", "say": "نظام أكل", "type": "audience", "dialect": "egyptian", "note": { "ar": "وكمان \"سيستم أكل\". \"دايت\" مفهومة بس بتوحي بالحرمان.", "en": "Also \"سيستم أكل\". \"دايت\" is understood but suggests deprivation." } },
     { "instead": "سعرات حرارية", "say": "كالوريز", "type": "audience", "dialect": "egyptian", "note": { "ar": "", "en": "" } },
     { "instead": "تمارين المقاومة", "say": "حديد", "type": "audience", "dialect": "egyptian", "note": { "ar": "\"بلعب حديد\"", "en": "As in \"I lift\"" } },
     { "instead": "تمارين القلب", "say": "كارديو", "type": "audience", "dialect": "egyptian", "note": { "ar": "", "en": "" } },
     { "instead": "الإحماء", "say": "تسخين", "type": "audience", "dialect": "egyptian", "note": { "ar": "", "en": "" } },
-    { "instead": "تمارين الإطالة", "say": "فرد العضلات", "type": "audience", "dialect": "egyptian", "note": { "ar": "وكمان \"ستريتش\"", "en": "Also \"stretch\"" } },
+    { "instead": "تمارين الإطالة", "say": "إطالة", "type": "audience", "dialect": "egyptian", "note": { "ar": "وكمان \"ستريتشينج\"", "en": "Also \"stretching\"" } },
     { "instead": "القرفصاء", "say": "سكوات", "type": "audience", "dialect": "egyptian", "note": { "ar": "", "en": "" } },
     { "instead": "تمرين الضغط", "say": "بوش أب", "type": "audience", "dialect": "egyptian", "note": { "ar": "\"ضغط\" بتتفهم بس ممكن تتلخبط مع ضغط الدم.", "en": "\"ضغط\" also means blood pressure." } },
     { "instead": "صالة الألعاب الرياضية", "say": "الجيم", "type": "audience", "dialect": "egyptian", "note": { "ar": "في الخليج: \"النادي\"", "en": "In the Gulf: \"النادي\"" } },
     { "instead": "صالة الألعاب الرياضية", "say": "النادي", "type": "audience", "dialect": "gulf", "note": { "ar": "", "en": "" } },
     { "instead": "المدرب", "say": "الكوتش", "type": "audience", "dialect": "egyptian", "note": { "ar": "وكمان \"الكابتن\"", "en": "Also \"الكابتن\"" } },
     { "instead": "المكملات الغذائية", "say": "مكملات", "type": "audience", "dialect": "egyptian", "note": { "ar": "أي كلام عن مكمل بيعدي على قاعدة fit-supplement-004.", "en": "Any supplement mention goes through rule fit-supplement-004." } },
-    { "instead": "عضلات البطن", "say": "السكس باك", "type": "audience", "dialect": "egyptian", "note": { "ar": "", "en": "" } },
+    { "instead": "عضلات البطن", "say": "البطن", "type": "audience", "dialect": "egyptian", "note": { "ar": "\"السكس باك\" للنتيجة مش للعضلة.", "en": "\"Six pack\" is the result, not the muscle." } },
     { "instead": "زيادة الكتلة العضلية", "say": "تضخيم", "type": "audience", "dialect": "egyptian", "note": { "ar": "", "en": "" } },
     { "instead": "خفض نسبة الدهون", "say": "تنشيف", "type": "audience", "dialect": "egyptian", "note": { "ar": "", "en": "" } },
     { "instead": "حرق الدهون المضمون", "say": null, "type": "banned", "dialect": "any", "note": { "ar": "وعد مضمون. شوف fit-guarantee-008.", "en": "A guaranteed promise. See fit-guarantee-008." } },
-    { "instead": "منشطات", "say": null, "type": "sensitive", "dialect": "any", "note": { "ar": "اتكلم عنها كتحذير بس، ومن غير أسماء منتجات.", "en": "Only as a warning, never with product names." } },
+    { "instead": "منشطات", "say": null, "type": "sensitive", "dialect": "any", "note": { "ar": "الكلام عنها كتحذير بس، ومن غير أسماء منتجات.", "en": "Only as a warning, never with product names." } },
     { "instead": "هرمونات", "say": null, "type": "sensitive", "dialect": "any", "note": { "ar": "زي المنشطات.", "en": "Same as steroids." } },
     { "instead": "إبر التخسيس", "say": null, "type": "sensitive", "dialect": "any", "note": { "ar": "أدوية بروشتة. ممنوع ترشيح أو بيع. سياسة Meta للأدوية منفصلة.", "en": "Prescription drugs. Never recommend or sell. Meta's drug policy is separate." } },
     { "instead": "أوزمبيك", "say": null, "type": "sensitive", "dialect": "any", "note": { "ar": "زي إبر التخسيس.", "en": "Same as weight-loss injections." } },
@@ -95,7 +96,7 @@
 
   "rules": [
     {
-      "id": "fit-promise-weight-001", "severity": "warn", "jurisdiction": ["EG", "Meta"],
+      "id": "fit-promise-weight-001", "niche": "fitness", "severity": "warn", "jurisdiction": ["EG", "Meta"],
       "title": { "ar": "وعد برقم في نزول الوزن في وقت محدد", "en": "Numeric weight-loss promise in a set time" },
       "message": {
         "ar": "الجملة بتوعد بنتيجة رقمية في وقت قصير. ده ممكن يضلل المتابع، وMeta بتمنع في الإعلانات وعود بنتيجة محددة في وقت محدد من غير توضيح.",
@@ -107,10 +108,10 @@
       },
       "match": { "scope": "sentence",
         "all": [
-          "[0-9٠-٩]+(?:[.,٫][0-9٠-٩]+)?\\s*(?:كيلو|كيلوجرام|كجم|كغ|kg|kgs|kilos?|lbs?|pounds?|سم|cm|%|٪|مقاس|sizes?)",
-          "(?:في|خلال)\\s*(?:[0-9٠-٩]+\\s*)?(?:يوم|أيام|ايام|أسبوع|اسبوع|أسبوعين|اسبوعين|أسابيع|اسابيع|شهر|شهرين|شهور|أشهر)|(?:in|within)\\s+(?:a|one|two|three|[0-9]+)?\\s*(?:days?|weeks?|months?)"
+          "(?<!\\w)(?:[0-9٠-٩]{1,4}(?:[.,٫][0-9٠-٩]{1,2})?|واحد|اتنين|اثنين|تلات|تلاته|ثلاث|ثلاثه|اربع|اربعه|خمس|خمسه|ست|سته|سبع|سبعه|تمن|تمنيه|تمانيه|ثمانيه|تسع|تسعه|عشر|عشره|حداشر|اتناشر|خمستاشر|عشرين|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty)\\s*(?:كيلوجرام|كيلوات|كيلو|كجم|كغ|ك|kgs?|kilos?|kilograms?|lbs?|pounds?|سم|cm|%|٪|مقاسات|مقاس|sizes?)(?!\\w)",
+          "(?:في|خلال|بعد|اول)\\s*(?:ظرف\\s*)?(?:ال)?(?:(?:[0-9٠-٩]{1,3}|اتنين|تلات|اربع|خمس|ست|عشر)\\s*)?(?:يوم|ايام|اسبوعين|اسبوع|اسابيع|شهرين|شهر|شهور|اشهر)|(?:in|within|after)\\s+(?:(?:just|only)\\s+)?(?:(?:a|an|one|two|three|four|six|ten|[0-9٠-٩]{1,3})\\s+)?(?:days?|weeks?|months?)"
         ],
-        "any": ["نزل|تنزل|خس|تخس|خسر|تخسر|حرق|تحرق|نشف|تنشف|وزن|دهون|كرش|بطن|lose|losing|lost|drop|burn|shed|fat|weight|belly|waist"]
+        "any": ["نزل|خس|خسر|فقد|نحف|خلص من|حرق|نشف|وزن|دهون|كرش|بطن|وسط|lose|losing|lost|drop|burn|shed|fat|weight|belly|waist|slim"]
       },
       "sources": [
         { "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness", "checked": "2026-12-03", "how": "read",
@@ -119,160 +120,197 @@
           "note": "Egypt Consumer Protection Law 181/2018, Art. 1 defines a deceptive practice as creating a false or misleading impression. Article on advertising not yet confirmed." }
       ],
       "tests": {
-        "flag": ["هتنزل 5 كيلو في أسبوع", "خس ١٠ كيلو في شهر بس", "Lose 5kg in 2 weeks with this plan", "هتخسر 3 سم من وسطك في 10 أيام"],
-        "pass": ["اعمل 10 عدات في كل جولة", "رفعت 100 كيلو في شهرين", "اتمرن 3 أيام في الأسبوع", "الحركة دي بتقوي ضهرك"]
+        "flag": ["هتنزل 5 كيلو في أسبوع", "خس ١٠ كيلو في شهر بس", "Lose 5kg in 2 weeks with this plan", "هتخسر 3 سم من وسطك في 10 أيام",
+                 "هتنزل 10 كيلو في الأسبوع", "نزّل 8 كيلو في 4 اسابيع", "هتخس 10 كيلو في ظرف شهر", "هتنزل 10 كيلو بعد شهر", "هتفقد 10 كيلو في شهر",
+                 "انزل عشرة كيلو في أسبوع", "Lose 10kg in just 2 weeks", "lose ten kilos in a month", "lose 10kg in ١٤ days", "هتنزل ١٠ ك في شهر", "هتنحف خمسة كيلو في أول شهر"],
+        "pass": ["اعمل 10 عدات في كل سِت", "رفعت 100 كيلو في شهرين", "اتمرن 3 أيام في الأسبوع", "الحركة دي بتقوي ضهرك", "اشرب 2 لتر مية في اليوم", "ستات بعد الولادة في أول شهر"]
       }
     },
     {
-      "id": "fit-consent-002", "severity": "needs-approval", "jurisdiction": ["EG", "Meta"],
-      "title": { "ar": "قبل وبعد أو صورة شخص من غير موافقة مكتوبة", "en": "Before-and-after or a person's photo without written consent" },
+      "id": "fit-consent-002", "niche": "fitness", "severity": "needs-approval", "jurisdiction": ["EG", "Meta"],
+      "title": { "ar": "صورة شخص أو قبل وبعد من غير موافقة مكتوبة", "en": "A person's photo or a before-and-after without written consent" },
       "message": {
-        "ar": "المحتوى فيه صورة أو فيديو لشخص (أو مقارنة قبل وبعد). مينفعش يتوافق عليه من غير موافقة مكتوبة مسجلة من الشخص ده. وفي إعلانات Meta، المقارنات قبل وبعد في نزول الوزن عليها قيود.",
-        "en": "The content shows a person (or a before-and-after comparison). It cannot be approved without that person's written consent on record. In Meta ads, weight-loss before-and-after comparisons are restricted."
+        "ar": "المحتوى فيه صورة أو فيديو لشخص، أو مقارنة قبل وبعد. سياسة الباكدج: مفيش موافقة نهائية من غير موافقة مكتوبة متسجلة من الشخص ده. وفي إعلانات Meta، المقارنات قبل وبعد في نزول الوزن عليها قيود.",
+        "en": "The content shows a person, or a before-and-after comparison. Pack policy: no final approval without that person's written consent on record. In Meta ads, weight-loss before-and-after comparisons are restricted."
       },
       "rewrite": {
-        "ar": { "masc": "اطلب موافقة مكتوبة وسجلها، أو استخدم صورة الكوتش نفسه، أو احكي القصة من غير صور.", "fem": "اطلبي موافقة مكتوبة وسجليها، أو استخدمي صورة الكوتش نفسه، أو احكي القصة من غير صور." },
-        "en": "Get written consent and record it, use the coach's own photos, or tell the story without photos."
+        "ar": { "masc": "لازم موافقة مكتوبة متسجلة، أو صورة الكوتش نفسه، أو القصة تتحكي من غير صور.", "fem": "لازم موافقة مكتوبة متسجلة، أو صورة الكوتش نفسه، أو القصة تتحكي من غير صور." },
+        "en": "Record written consent, use the coach's own photos, or tell the story without photos."
       },
-      "match": { "scope": "content", "any": ["قبل وبعد|قبل و بعد|before\\s*(?:and|&|/)\\s*after|transformation|ترانسفورميشن|تحوّل|التحول"], "media": "person", "unless_record": "consent-person" },
+      "match": { "scope": "content", "media": "person", "unless_record": "consent-person",
+        "any": ["قبل\\s*(?:و|[^\\w\\s]{1,3})?\\s*بعد|before\\s*(?:and|&|/|vs\\.?|->|→)?\\s*after|transformation|ترانسفورميشن|تحول|الفرق بعد|glow[\\s-]*up"] },
       "sources": [
         { "url": "https://eg.andersen.com/wp-content/uploads/2025/06/Law-No.-151-OF-2020.pdf", "checked": "2026-12-03", "how": "search-summary",
-          "note": "Egypt Personal Data Protection Law 151/2020: a person's image is personal data; processing needs explicit consent. Executive Regulations (Ministerial Decision 816/2025) add written-form requirements for sensitive data." },
+          "note": "Egypt Personal Data Protection Law 151/2020: a person's image is personal data; processing needs explicit consent. Executive Regulations (Ministerial Decision 816/2025) add written-form requirements for sensitive data. Not yet read in full." },
         { "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness", "checked": "2026-12-03", "how": "read",
           "note": "The Jul 23, 2026 change-log block prohibits side-by-side comparison after use of a product or transformation for weight loss. The page's current block does not repeat that line, so the live rule is unclear. Treat as restricted." }
       ],
-      "tests": { "flag": ["شوفوا الفرق قبل وبعد 3 شهور", "Before and after: Ahmed's transformation"], "pass": ["قبل التمرين اشرب مية", "بعد التمرين افرد عضلاتك"] }
+      "tests": {
+        "flag": ["شوفوا الفرق قبل وبعد 3 شهور", "Before and after: Ahmed's transformation", "قبل/بعد", "before vs after", "تحول أحمد في 90 يوم", "قبل → بعد",
+                 { "text": "شهادة عميل عن البرنامج", "media": ["person"] }],
+        "pass": ["قبل التمرين اشرب مية", "بعد التمرين افرد عضلاتك",
+                 { "text": "قبل وبعد 3 شهور", "media": ["person"], "records": ["consent-person"] }]
+      }
     },
     {
-      "id": "fit-minors-003", "severity": "needs-approval", "jurisdiction": ["EG"],
+      "id": "fit-minors-003", "niche": "fitness", "severity": "needs-approval", "jurisdiction": ["EG"],
       "title": { "ar": "ظهور أطفال أو قُصّر", "en": "Children or minors shown" },
       "message": {
-        "ar": "المحتوى ممكن يكون فيه طفل أو حد أقل من 18 سنة. بيانات الأطفال حساسة، ومحتاجة موافقة مكتوبة من ولي الأمر قبل الموافقة.",
-        "en": "The content may show a child or someone under 18. Children's data is sensitive and needs a parent's or guardian's written consent before approval."
+        "ar": "المحتوى ممكن يكون فيه طفل أو حد أقل من 18 سنة. حسب قراءتنا لقانون حماية البيانات (لسه ماقريناش النص كامل)، بيانات الأطفال حساسة وبتحتاج موافقة مكتوبة من ولي الأمر. سياسة الباكدج: مفيش موافقة نهائية من غيرها.",
+        "en": "The content may show a child or someone under 18. On our reading of the data protection law (not yet read in full), children's data is sensitive and needs a guardian's written consent. Pack policy: no final approval without it."
       },
       "rewrite": {
-        "ar": { "masc": "سجل موافقة ولي الأمر، أو صوّر من غير ما وش الطفل يبان.", "fem": "سجلي موافقة ولي الأمر، أو صوّري من غير ما وش الطفل يبان." },
+        "ar": { "masc": "لازم موافقة ولي الأمر تتسجل، أو التصوير يبقى من غير ما وش الطفل يبان.", "fem": "لازم موافقة ولي الأمر تتسجل، أو التصوير يبقى من غير ما وش الطفل يبان." },
         "en": "Record the guardian's consent, or film without the child's face."
       },
-      "match": { "scope": "content", "any": ["طفل|أطفال|اطفال|عيال|ولادنا|مراهق|مراهقين|ابني|بنتي|kids?|children|teens?|teenagers?|under\\s*18|(?:عنده|عندها|عمره|عمرها)\\s*[0-9٠-٩]{1,2}\\s*سن"], "media": "minor", "unless_record": "consent-guardian" },
+      "match": { "scope": "content", "media": "minor", "unless_record": "consent-guardian",
+        "any": ["طفل|اطفال|عيال|ولادنا|ولادي|اولادي|مراهق|ابني|بنتي|kids?|children|teens?|teenagers?|under[\\s-]*18|تحت\\s*18|اقل من\\s*18|(?:عنده|عندها|عمره|عمرها)\\s*[0-9٠-٩]{1,2}\\s*سن"] },
       "sources": [
         { "url": "https://eg.andersen.com/wp-content/uploads/2025/06/Law-No.-151-OF-2020.pdf", "checked": "2026-12-03", "how": "search-summary",
-          "note": "Children's data is treated as sensitive; processing needs the parents' written, explicit consent." }
+          "note": "Children's data is treated as sensitive; processing needs the parents' written, explicit consent. Not yet read in full." }
       ],
-      "tests": { "flag": ["ابني عنده 12 سنة وبيتمرن معايا", "Kids workout at home"], "pass": ["تمرين للمبتدئين في البيت"] }
+      "tests": {
+        "flag": ["ابني عنده 12 سنة وبيتمرن معايا", "Kids workout at home", "ولادي بيتمرنوا معايا", "تمرين لأقل من 18 سنة", { "text": "تمرين في البيت", "media": ["minor"] }],
+        "pass": ["تمرين للمبتدئين في البيت", { "text": "ابني بيتمرن معايا", "records": ["consent-guardian"] }]
+      }
     },
     {
-      "id": "fit-supplement-004", "severity": "warn", "jurisdiction": ["EG"],
-      "title": { "ar": "ادعاء صحي عن مكمل", "en": "Health claim about a supplement" },
+      "id": "fit-supplement-004", "niche": "fitness", "severity": "warn", "jurisdiction": ["EG"],
+      "title": { "ar": "ادعاء صحي أو تخسيس عن مكمل", "en": "Health or weight-loss claim about a supplement" },
       "message": {
-        "ar": "الجملة بتنسب لمكمل تأثير علاجي أو حرق دهون. في مصر، المواد الدعائية للمكملات محتاجة موافقة هيئة الدواء قبل النشر. اتأكد إن العميل عنده الموافقة دي، أو شيل الادعاء.",
-        "en": "The line credits a supplement with a treatment or fat-burning effect. In Egypt, promotional material for supplements needs Egyptian Drug Authority approval before publishing. Check the client has it, or remove the claim."
+        "ar": "الجملة بتنسب لمكمل تأثير علاجي أو تخسيس. في مصر، الإعلان عن المكملات ممكن يحتاج موافقة أو إخطار لهيئة الدواء قبل النشر (حسب قراءتنا، ولسه ماتأكدناش إن ده بيطبق على بوست عادي لكوتش). الأفضل تتأكدوا مع العميل، أو الادعاء يتشال.",
+        "en": "The line credits a supplement with a treatment or weight-loss effect. In Egypt, supplement advertising may need Egyptian Drug Authority approval or notice before publishing (our reading; not yet confirmed for a coach's organic post). Check with the client, or remove the claim."
       },
       "rewrite": {
         "ar": { "masc": "المكمل بيساعد يكمّل أكلك، ومش بديل عن الأكل والتمرين. اسأل دكتور قبل ما تبدأ.", "fem": "المكمل بيساعد يكمّل أكلك، ومش بديل عن الأكل والتمرين. اسألي دكتور قبل ما تبدئي." },
         "en": "A supplement can top up your diet. It doesn't replace food or training. Ask a doctor before starting."
       },
       "match": { "scope": "sentence",
-        "all": [ "مكمل|مكملات|سبلمنت|supplements?|بروتين|واي|whey|كرياتين|creatine|حارق|fat\\s*burners?|pre-?workout|بري\\s*وركاوت" ],
-        "any": [ "يعالج|بيعالج|علاج|يشفي|بيشفي|cures?|treats?|heals?|يحرق|بيحرق|حارق|burns?\\s+fat|المناعة|immunity|من غير تمرين|بدون رياضة|without\\s+exercise" ] },
+        "all": [ "مكمل|سبلمنت|supplements?|بروتين|(?<!\\w)واي(?!\\w)|whey|كرياتين|creatine|حارق|fat\\s*burners?|pre-?workout|بري\\s*وركاوت|شاي|اعشاب|كبسول|حبوب|pills?|capsules?|(?<!\\w)tea(?!\\w)" ],
+        "any": [ "يعالج|بيعالج|علاج|يشفي|بيشفي|cures?|treats?|heals?|حرق|burns?\\s+fat|المناعه|immunity|من غير تمرين|بدون رياضه|without\\s+exercise|تخسيس|تنحيف|نزول الوزن|ينزل الوزن|بينزل|بتنزل|lose\\s+weight|weight[\\s-]*loss|slimming" ] },
       "sources": [
         { "url": "https://edaegypt.gov.eg/media/1cnbrkij/faqs-english-2026-adv.pdf", "checked": "2026-12-03", "how": "search-summary",
-          "note": "EDA 2026 FAQs: promotional, educational or awareness materials need approval before publishing; dietary supplements are listed. Submitted via PROMAT." },
+          "note": "EDA 2026 FAQs: promotional, educational or awareness materials need approval before publishing; dietary supplements are listed. Submitted via PROMAT. Not yet read in full." },
         { "url": "https://www.edaegypt.gov.eg/media/1kyh0ab0/590-2021_en.pdf", "checked": "2026-12-03", "how": "search-summary",
           "note": "EDA Decree 590/2021: some materials are exempt from approval but need notice 3 days before publishing." }
       ],
-      "tests": { "flag": ["الحارق ده بيحرق الدهون من غير تمرين", "This whey treats joint pain"], "pass": ["البروتين بيساعد عضلاتك تبني بعد التمرين"] }
+      "tests": {
+        "flag": ["الحارق ده بيحرق الدهون من غير تمرين", "This whey treats joint pain", "المكمل ده بينزل الوزن", "this supplement helps you lose weight", "شاي التخسيس ده بيحرق الدهون", "الكبسولات دي بتحرق الدهون"],
+        "pass": ["البروتين بيساعد عضلاتك تبني بعد التمرين", "اشرب شاي أخضر بعد الأكل لو بتحبه", "ازاي تختار أول جيم"]
+      }
     },
     {
-      "id": "fit-medical-005", "severity": "warn", "jurisdiction": ["EG"],
-      "title": { "ar": "ادعاء علاج مرض", "en": "Claim to treat a disease" },
+      "id": "fit-medical-005", "niche": "fitness", "severity": "warn", "jurisdiction": ["EG"],
+      "title": { "ar": "ادعاء إن تمرين أو أكل بيعالج مرض", "en": "Claim that exercise or food treats a disease" },
       "message": {
-        "ar": "الجملة بتقول إن تمرين أو أكل بيعالج مرض. ده ادعاء طبي، وممكن يضلل حد عنده المرض فعلًا.",
-        "en": "The line says exercise or food treats a disease. That is a medical claim and can mislead someone who has it."
+        "ar": "الجملة بتقول إن تمرين أو أكل بيعالج مرض أو بيظبطه. ده ادعاء طبي، وممكن يضلل حد عنده المرض فعلًا.",
+        "en": "The line says exercise or food treats or controls a disease. That is a medical claim and can mislead someone who has it."
       },
       "rewrite": {
         "ar": { "masc": "التمرين ممكن يساعد مع متابعة الدكتور، ومش بديل عن العلاج.", "fem": "التمرين ممكن يساعد مع متابعة الدكتور، ومش بديل عن العلاج." },
         "en": "Exercise can help alongside your doctor's care. It doesn't replace treatment."
       },
       "match": { "scope": "sentence",
-        "all": [ "السكر|السكري|الضغط العالي|ضغط الدم|الكوليسترول|الغضروف|انزلاق|القلب|الغدة|تكيس|diabetes|blood\\s+pressure|cholesterol|herniated|thyroid|PCOS" ],
-        "any": [ "يعالج|بيعالج|علاج|يشفي|بيشفي|يخلصك من|هيخلصك|cures?|treats?|reverses?|بدل الدوا|بدل العلاج|instead\\s+of\\s+(?:your\\s+)?medication" ] },
+        "all": [ "السكر|السكري|الضغط|ضغط الدم|الكوليسترول|الكولسترول|الغضروف|انزلاق|القلب|الغده|تكيس|diabetes|blood\\s+(?:pressure|sugar)|cholesterol|herniated|thyroid|PCOS" ],
+        "any": [ "يعالج|بيعالج|علاج|يشفي|بيشفي|يخلصك من|هيخلصك|ينزل|بينزل|يظبط|بيظبط|يخفض|بيخفض|يقلل|بيقلل|cures?|treats?|reverses?|lowers?|fix(?:es)?|gets?\\s+rid\\s+of|بدل الدوا|بدل العلاج|instead\\s+of\\s+(?:your\\s+)?medication" ] },
       "sources": [
         { "url": "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf", "checked": "2026-12-03", "how": "search-summary",
-          "note": "Consumer Protection Law 181/2018: deceptive practice (misleading impression). The medical pack (outline) holds the stricter rules." }
+          "note": "Consumer Protection Law 181/2018: deceptive practice (misleading impression). The medical pack (outline) will hold the stricter rules." }
       ],
-      "tests": { "flag": ["التمرين ده بيعالج السكر", "This routine reverses diabetes"], "pass": ["هل البيض بيرفع الكوليسترول؟"] }
+      "tests": {
+        "flag": ["التمرين ده بيعالج السكر", "This routine reverses diabetes", "التمرين ده بينزل السكر", "المشي بيظبط الضغط", "exercise lowers blood pressure", "this diet fixes diabetes"],
+        "pass": ["هل البيض بيرفع الكوليسترول؟", "قلل السكر في الشاي", "تمرين الضغط بيقوي صدرك"]
+      }
     },
     {
-      "id": "fit-meta-age-006", "severity": "info", "jurisdiction": ["Meta"],
-      "title": { "ar": "إعلان منتج تخسيس: 18+ بس", "en": "Weight-loss product ad: 18+ only" },
+      "id": "fit-meta-age-006", "niche": "fitness", "severity": "info", "jurisdiction": ["Meta"],
+      "title": { "ar": "إعلان منتج أو خدمة تخسيس: 18+ بس", "en": "Weight-loss product or service ad: 18+ only" },
       "message": {
-        "ar": "لو المحتوى ده هيتعمل إعلان ممول وبيبيع منتج أو خدمة تخسيس أو مكمل، Meta بتطلب استهداف 18 سنة وأكبر. خدمات الفيتنس والجيم العادية مستثناة.",
-        "en": "If this runs as a paid ad selling a weight-loss product or service or a supplement, Meta requires targeting people 18 or older. Ordinary fitness services and gyms are exempt."
+        "ar": "لو المحتوى ده هيتعمل إعلان ممول وبيبيع منتج أو خدمة تخسيس أو زيادة وزن أو مكمل، Meta بتطلب استهداف 18 سنة وأكبر. خدمات الفيتنس والجيم العادية مستثناة.",
+        "en": "If this runs as a paid ad selling a weight-loss or weight-gain product or service, or a supplement, Meta requires targeting people 18 or older. Ordinary fitness services and gyms are exempt."
       },
-      "rewrite": { "ar": { "masc": "اضبط سن الاستهداف على 18+ في الإعلان.", "fem": "اضبطي سن الاستهداف على 18+ في الإعلان." }, "en": "Set the ad's age targeting to 18+." },
-      "match": { "scope": "content", "when_flags": ["is_ad"], "any": [ "تخسيس|دايت|حارق|مكمل|سبلمنت|weight\\s*loss|diet\\s+plan|supplements?|fat\\s*burners?" ] },
+      "rewrite": { "ar": { "masc": "سن الاستهداف في الإعلان لازم يبقى 18+.", "fem": "سن الاستهداف في الإعلان لازم يبقى 18+." }, "en": "Set the ad's age targeting to 18+." },
+      "match": { "scope": "content", "when_flags": ["is_ad"],
+        "any": [ "weight[\\s-]*(?:loss|gain)|mass\\s*gainer|تخسيس|تنشيف|نزول الوزن|تنحيف|تضخيم|زياده الوزن|زود وزنك|دايت|حارق|مكمل|سبلمنت|diet\\s+plan|supplements?|fat\\s*burners?" ] },
       "sources": [
         { "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness", "checked": "2026-12-03", "how": "read",
           "note": "Weight-loss and weight-gain products and services and supplements must target 18+; fitness services, equipment and health clubs are exempt from the age rule." }
       ],
-      "tests": { "flag": ["برنامج تخسيس 8 أسابيع، احجز دلوقتي"], "pass": ["اشترك في الجيم بخصم الشهر ده"] }
+      "tests": {
+        "flag": ["برنامج تخسيس 8 أسابيع، احجز دلوقتي", "weight-loss coaching, book now", "برنامج تنشيف أونلاين", "mass gainer: زود وزنك"],
+        "pass": ["اشترك في الجيم بخصم الشهر ده", { "text": "برنامج تخسيس 8 أسابيع", "flags": [] }]
+      }
     },
     {
-      "id": "fit-body-shaming-007", "severity": "warn", "jurisdiction": ["Meta"],
+      "id": "fit-body-shaming-007", "niche": "fitness", "severity": "warn", "jurisdiction": ["Meta"],
       "title": { "ar": "كلام بيعيب في شكل الجسم", "en": "Language that shames body appearance" },
       "message": {
-        "ar": "الجملة بتقلل من شكل جسم المتابع. Meta بتمنع في الإعلانات عبارات بتقول إن شكل حد أقل من غيره، وده كمان بيبعد الناس اللي إنت عايزهم.",
-        "en": "The line puts down the viewer's body. Meta does not allow ads with statements of inferiority about physical appearance, and it pushes away the people you want to reach."
+        "ar": "الجملة بتقلل من شكل جسم المتابع. Meta بتمنع في الإعلانات عبارات بتقول إن شكل حد أقل من غيره، وده كمان بيبعد الناس اللي المحتوى عايز يوصلهم.",
+        "en": "The line puts down the viewer's body. Meta does not allow ads with statements of inferiority about physical appearance, and it pushes away the people the content wants to reach."
       },
       "rewrite": {
-        "ar": { "masc": "اتكلم عن اللي هيكسبه: نفَس أطول، ضهر أقوى، ثقة أكتر.", "fem": "اتكلمي عن اللي هتكسبه: نفَس أطول، ضهر أقوى، ثقة أكتر." },
+        "ar": { "masc": "الكلام يبقى عن اللي المتابع هيكسبه: نفَس أطول، ضهر أقوى، ثقة أكتر.", "fem": "الكلام يبقى عن اللي المتابعة هتكسبه: نفَس أطول، ضهر أقوى، ثقة أكتر." },
         "en": "Talk about what they gain: more stamina, a stronger back, more confidence."
       },
-      "match": { "scope": "sentence", "any": [ "كرشك|كرشكم|جسمك\\s+(?:وحش|مقرف|مش حلو)|شكلك\\s+(?:وحش|مقرف)|مكسوف من جسمك|مكسوفة من جسمك|تخين|تخينة|disgusting\\s+body|ashamed\\s+of\\s+your\\s+body|fat\\s+and\\s+ugly" ] },
+      "match": { "scope": "sentence",
+        "any": [ "كرش|جسمك\\s+(?:وحش|مقرف|مش حلو)|شكلك\\s+(?:وحش|مقرف)|مكسوف من جسمك|مكسوفه من جسمك|مترهل|تخين|تخنت|disgusting\\s+body|ashamed\\s+of\\s+your\\s+body|fat\\s+(?:and\\s+ugly|belly)" ] },
       "sources": [
         { "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness", "checked": "2026-12-03", "how": "read",
           "note": "Current block prohibits statements of inferiority about physical appearance; the Jul 23, 2026 block adds no body-shaming and no negative self-perception." }
       ],
-      "tests": { "flag": ["مكسوف من جسمك في الصيف؟", "خلص من كرشك قبل العيد"], "pass": ["عايز ضهر أقوى؟"] }
+      "tests": {
+        "flag": ["مكسوف من جسمك في الصيف؟", "خلص من كرشك قبل العيد", "اتخلص من الكرش قبل الصيف", "بطنك المترهلة هتختفي", "Lose that fat belly"],
+        "pass": ["عايز ضهر أقوى؟", "تمرين بطن للمبتدئين"]
+      }
     },
     {
-      "id": "fit-guarantee-008", "severity": "warn", "jurisdiction": ["EG", "Meta"],
+      "id": "fit-guarantee-008", "niche": "fitness", "severity": "warn", "jurisdiction": ["EG", "Meta"],
       "title": { "ar": "نتيجة مضمونة", "en": "Guaranteed result" },
       "message": {
-        "ar": "الجملة بتضمن نتيجة. النتايج بتختلف من حد للتاني، والضمان ممكن يتقري كوعد مضلل.",
-        "en": "The line guarantees a result. Results vary, and a guarantee can read as a misleading promise."
+        "ar": "الجملة بتضمن نتيجة. النتايج بتختلف من حد للتاني، والضمان ممكن يتفهم إنه وعد مضلل.",
+        "en": "The line guarantees a result. Results vary, and a guarantee can be taken as a misleading promise."
       },
       "rewrite": {
         "ar": { "masc": "اللي بيلتزم بيشوف فرق، وإحنا معاك خطوة بخطوة.", "fem": "اللي بتلتزم بتشوف فرق، وإحنا معاكي خطوة بخطوة." },
         "en": "People who stick with it see a difference, and we're with you every step."
       },
-      "match": { "scope": "sentence", "any": [ "مضمون|مضمونة|نتيجة أكيدة|نتايج أكيدة|نتائج مضمونة|guarantee[ds]?" ] },
+      "match": { "scope": "sentence",
+        "any": [ "مضمون|ضمان|نضمن|اضمن|نتيجه اكيده|نتايج اكيده|(?:100|١٠٠)\\s*[%٪]\\s*هت|guarantee[ds]?|money[\\s-]*back" ] },
       "sources": [
         { "url": "https://eg.andersen.com/wp-content/uploads/2025/07/Law-No.-181-of-2018.pdf", "checked": "2026-12-03", "how": "search-summary", "note": "Deceptive practice definition, Art. 1." },
         { "url": "https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness", "checked": "2026-12-03", "how": "read", "note": "Sensational language with exaggerated or extreme claims." }
       ],
-      "tests": { "flag": ["نتيجة مضمونة 100%", "Guaranteed results or your money back"], "pass": ["النتيجة بتختلف من حد للتاني"] }
+      "tests": {
+        "flag": ["نتيجة مضمونة 100%", "Guaranteed results or your money back", "نضمنلك النتيجة", "نتيجة بضمان استرجاع الفلوس", "100% هتنزل"],
+        "pass": ["النتيجة بتختلف من حد للتاني", "100% whey بروتين"]
+      }
     }
   ],
 
+  "approval_gate": {
+    "rule": "An item cannot reach the final 'approved' state while any rule of severity needs-approval is open. Such a rule is cleared only by the record its match.unless_record names (for example consent-person), never by a click.",
+    "message": {
+      "ar": "مينفعش الموافقة النهائية لسه: في تنبيه \"محتاج موافقة\" مفتوح. سجلوا الموافقة المطلوبة الأول.",
+      "en": "Final approval isn't possible yet: a needs-approval warning is open. Record the required consent first."
+    }
+  },
   "approval_path": [
     { "id": "team", "name": { "ar": "موافقة الفريق", "en": "Team sign-off" }, "who": "agency", "required": true },
     { "id": "coach", "name": { "ar": "الكوتش يراجع صحة التمرين", "en": "Coach checks exercise correctness" }, "who": "expert", "required": true,
-      "checks": { "ar": "الحركة آمنة ومشروحة صح، والأرقام (عدات، جولات، أوزان) منطقية.", "en": "The move is safe and explained correctly; reps, sets and weights are sensible." } },
+      "checks": { "ar": "الحركة آمنة ومشروحة صح، والأرقام (عدات، سِتات، أوزان) منطقية.", "en": "The move is safe and explained correctly; reps, sets and weights are sensible." } },
     { "id": "client", "name": { "ar": "العميل يوافق", "en": "Client approves" }, "who": "client", "required": true,
       "merge_when_same_person_as": "coach", "merge_default": true }
   ],
 
   "metrics": [
     { "id": "inquiries", "name": { "ar": "رسايل استفسار", "en": "Inquiry messages" },
-      "how": { "ar": "كل سكريبت متصدّر فيه لينك واتساب بكود (wa.me/رقم?text=BACK-12). الإيجنسي بتعد الرسايل اللي فيها الكود.", "en": "Each exported script carries a WhatsApp click-to-chat link with a code (wa.me/number?text=BACK-12). The agency counts messages containing the code." },
+      "how": { "ar": "كل سكريبت بيتصدّر بيبقى فيه لينك واتساب بكود، زي: wa.me/201000000000?text=BACK-12. الإيجنسي بتعد الرسايل اللي فيها الكود.", "en": "Each exported script carries a WhatsApp click-to-chat link with a code, for example wa.me/201000000000?text=BACK-12. The agency counts messages containing the code." },
       "source": "manual-count" },
     { "id": "bookings", "name": { "ar": "حجوزات استشارة", "en": "Consultation bookings" },
-      "how": { "ar": "إدخال يدوي أسبوعي من الكوتش، مع الكود اللي العميل جه منه لو متاح.", "en": "Weekly manual entry by the coach, with the code the lead came from when known." },
+      "how": { "ar": "إدخال يدوي كل أسبوع من الكوتش، ومعاه الكود اللي العميل جه منه لو معروف.", "en": "Weekly manual entry by the coach, with the code the lead came from when known." },
       "source": "manual-entry" },
     { "id": "subscriptions", "name": { "ar": "اشتراكات أونلاين كوتشينج", "en": "Online coaching subscriptions" },
-      "how": { "ar": "إدخال يدوي شهري، أو كود خصم لكل سكريبت بيتعد عند الدفع.", "en": "Monthly manual entry, or a per-script discount code counted at checkout." },
+      "how": { "ar": "إدخال يدوي كل شهر، أو كود خصم لكل سكريبت بيتعد وقت الدفع.", "en": "Monthly manual entry, or a per-script discount code counted at checkout." },
       "source": "manual-entry" }
   ]
 }
