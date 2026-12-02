@@ -94,3 +94,28 @@ Each BLOCKER and MAJOR was checked. Every claim that a rule missed a phrasing wa
 | Minors | Second-order injection through the tone profile; output schema; ReDoS in the English time pattern; validator crashing on bad input; baseline delimiting; empty match block (code-review); Arabic say-words, format `{n}`, outreach gender slots and wording; minors and body-shaming patterns | **Fixed** |
 
 Verification: `python -I -B tools/check_pack.py packs/fitness/pack.json` reports OK with 8 rules and 76 rule tests. I planted three errors in a copy (a wrong niche, a promise put in a pass test, a missing consent record) and the validator reported all three.
+
+## Stage 5 slice 0 review, 3 Dec 2026
+
+Scope: the staged skeleton on `stage-5-build` (backend/, frontend/, docker-compose.yml, and the mobile rule in design-system/components.css).
+
+Reviewers:
+- the code-review skill (low effort);
+- ui-ux-designer.
+
+`git status --porcelain` was the same before and after: no reviewer changed a file. Verdicts: code-review had 1 finding; ui-ux-designer approved with 6 minors.
+
+| # | Finding (reviewer) | Check | Status |
+|---|---|---|---|
+| 1 | `env_file=".env"` resolves against the working folder. From the repo root, backend/.env is ignored, and the provider and database fall back to defaults silently (code-review, important) | Confirmed: the launch config starts uvicorn from the root | **Fixed.** The path now resolves from config.py, with a test that changes folder |
+| 2 | The "still being built" pages have no h1 (ui-ux, minor) | Confirmed | **Fixed.** h1 with the section name, then h2 |
+| 3 | `.empty h1` has no spacing (ui-ux, minor) | Confirmed | **Fixed.** Not-found uses page-header; `.empty h2` styled |
+| 4 | No per-page title, and focus doesn't move on route change (ui-ux, minor) | Confirmed | **Fixed.** Title "page · ContentOS" in the active language; main is focused after in-app navigation (test) |
+| 5 | Focus ring around the whole main after the skip link (ui-ux, minor) | Confirmed | **Fixed.** `#main:focus { outline: none }` |
+| 6 | Vertical active bar on the horizontal phone nav (ui-ux, minor, pre-existing) | Confirmed in the browser | **Fixed.** Bottom bar at 860px and below |
+| 7 | Latin "ContentOS" inside the Arabic title is not isolated (ui-ux, minor) | It renders correctly mid-sentence | **Rejected for now.** Revisit if the word moves to the edge of a sentence |
+
+Verification:
+- Backend: 6 passed, and 1 migration test skipped (no Postgres yet).
+- Frontend: 43 tests pass; lint and build are clean.
+- Browser: ar and en at desktop and 375px, with no overflow; the frontend reaches the backend through the proxy.

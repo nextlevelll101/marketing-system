@@ -2,6 +2,10 @@ research/raw/
 .reference/
 .env
 .env.*
+!.env.example
+.venv/
+*.egg-info/
+.pytest_cache/
 node_modules/
 .DS_Store
 Thumbs.db

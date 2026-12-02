@@ -1,0 +1,10 @@
+/* The shared design system, imported as-is from design-system/. */
+@import '../../design-system/tokens.css';
+@import '../../design-system/components.css';
+
+/* App-only layout. Logical properties only. */
+.main-col { display: flex; flex-direction: column; min-inline-size: 0; }
+.skip-link { position: absolute; inset-inline-start: var(--space-4); inset-block-start: var(--space-2); transform: translateY(-300%); background: var(--color-surface); color: var(--color-text); padding: var(--space-2) var(--space-3); border-radius: var(--radius-2); z-index: 60; }
+.skip-link:focus { transform: none; }
+/* main only takes focus from code (skip link, navigation); no ring around the whole page. */
+#main:focus { outline: none; }

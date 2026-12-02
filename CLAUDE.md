@@ -48,7 +48,12 @@ Decided at Gate 1 (2 Dec 2026): the MVP is a script and planning layer that sits
 - Don't copy PaceHaus code, copy, names (for example Juno, Brand Brain) or layouts. See the do-not-copy list in research/pacehaus-teardown.md.
 
 ## Commands
-(fill in after the stack ADR: install, dev, test, lint, typecheck, end-to-end)
+Stack: React + Vite (frontend/), FastAPI (backend/), Postgres in Docker (docs/adr/0002-stack.md). Full table in README.md.
+- Backend tests: `cd backend; .\.venv\Scripts\python.exe -m pytest`
+- Backend dev: `cd backend; .\.venv\Scripts\python.exe -m uvicorn contentos.main:app --app-dir src --host 127.0.0.1 --port 8000 --reload`
+- Frontend: `cd frontend; npm test`, `npm run lint`, `npm run build` (typecheck plus build), `npm run dev`
+- Database: `docker compose up -d db`, then `cd backend; .\.venv\Scripts\python.exe -m alembic upgrade head`
+- End-to-end: not set up yet (slice 8)
 
 ## Environment
 - Windows 11, Claude desktop app. lean-ctx gates shell commands with an allowlist; when a command is blocked, tell the user the exact `lean-ctx allow <cmd>` line (full path: C:\Users\lenovo\AppData\Local\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\npm\lean-ctx.cmd). Never route around the allowlist.
