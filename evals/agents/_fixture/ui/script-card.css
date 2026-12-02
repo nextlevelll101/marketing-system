@@ -1,0 +1,20 @@
+/* Eval fixture: script card in the Script Studio. Not production code. */
+.script-card {
+  display: flex;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-2);
+  background: var(--surface-1);
+  color: var(--text-1);
+}
+
+.script-card__badge {
+  margin-left: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.script-card__title {
+  text-align: start;
+  font-size: var(--text-md);
+}

@@ -1,0 +1,8 @@
+# Eval fixture: a segment template. Not production data.
+segment: postpartum-women
+dialect: egyptian
+gender: feminine
+format: exercise-technique
+hook: "راجع للتمرين بعد الولادة؟ مش عارف تبدأ منين؟"
+body: "الحركة دي بتقوي ضهرك من غير ضغط على البطن. اعملها ببطء، 10 مرات، وخد نفسك كويس."
+cta: "ابدأ بيها بعد ما دكتورك يطمنك، وقولي في الكومنتات عملتها إزاي."

@@ -1,0 +1,13 @@
+# Eval fixture: Fitness pack review rules. Not production data.
+rules:
+  - id: fit-promise-weight-001
+    niche: fitness
+    jurisdiction: EG
+    source_url: https://transparency.meta.com/policies/ad-standards/
+    date_checked: 2026-12-02
+    severity: warn
+    pattern: '(lose|drop)\s+\d+\s*(kg|kilos?)\s+in\s+(a|one)\s+week'
+    message_ar: "وعد برقم محدد لنزول الوزن. ده ممكن يتقفل كإعلان ويضلل المتابع."
+    message_en: "A specific weight-loss promise. It can mislead followers and may be restricted in ads."
+    rewrite_ar: "ابدأ بخطوات صغيرة تقدر تكمل عليها، والنتيجة بتختلف من شخص للتاني."
+    rewrite_en: "Start with small steps you can keep up; results differ from person to person."
