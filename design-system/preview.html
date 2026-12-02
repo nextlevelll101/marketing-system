@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContentOS design system preview</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  html[lang="ar"] .en, html[lang="en"] .ar { display: none !important; }
+  .swatch { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+  .swatch i { inline-size: 36px; block-size: 36px; border-radius: var(--radius-2); border: 1px solid var(--color-line); display: inline-block; }
+  .demo-label { font-size: var(--text-xs); color: var(--color-text-3); margin-block-end: var(--space-2); }
+  .modal-demo { position: relative; block-size: 300px; border-radius: var(--radius-3); overflow: hidden; }
+  .modal-demo .modal-backdrop { position: absolute; }
+  .toast-demo { position: relative; block-size: 80px; }
+  .toast-demo .toast-region { position: absolute; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="meta"><span class="ar">نظام التصميم · وردية ليل</span><span class="en">Design system · Night shift</span></span>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" data-lang="ar" aria-pressed="true">عربي</button>
+    <button type="button" data-lang="en" aria-pressed="false">English</button>
+  </div>
+</div>
+<main class="page">
+  <header class="page-header">
+    <div>
+      <h1><span class="ar">مكونات ContentOS</span><span class="en">ContentOS components</span></h1>
+      <p><span class="ar">كل مكون بالعربي (من اليمين للشمال) وبالإنجليزي. الأرقام إنجليزي في اللغتين.</span><span class="en">Every component in Arabic (RTL) and English (LTR). Western digits in both.</span></p>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2><span class="ar">الألوان</span><span class="en">Color</span></h2>
+    <div class="grid grid-4">
+      <div class="swatch"><i style="background:var(--color-navy-900)"></i>Navy 900 #0F1B2D</div>
+      <div class="swatch"><i style="background:var(--color-sand-100)"></i>Sand 100 #F6F1E9</div>
+      <div class="swatch"><i style="background:var(--color-accent)"></i>Orange 500 #F26A1B</div>
+      <div class="swatch"><i style="background:var(--color-surface)"></i>Surface #FFFFFF</div>
+      <div class="swatch"><i style="background:var(--color-info-bg);border-color:var(--color-info)"></i><span class="ar">معلومة</span><span class="en">Info</span></div>
+      <div class="swatch"><i style="background:var(--color-warn-bg);border-color:var(--color-warn)"></i><span class="ar">تنبيه</span><span class="en">Warn</span></div>
+      <div class="swatch"><i style="background:var(--color-stop-bg);border-color:var(--color-stop)"></i><span class="ar">محتاج موافقة</span><span class="en">Needs approval</span></div>
+      <div class="swatch"><i style="background:var(--color-ok-bg);border-color:var(--color-ok)"></i><span class="ar">تمام</span><span class="en">OK</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2><span class="ar">الخطوط</span><span class="en">Type</span></h2>
+    <div class="card stack">
+      <h1><span class="ar">خطة شهر ديسمبر</span><span class="en">December plan</span> · 28</h1>
+      <h2><span class="ar">استوديو السكريبت</span><span class="en">Script Studio</span> · 22</h2>
+      <h3><span class="ar">مبتدئين في الجيم</span><span class="en">Gym beginners</span> · 18</h3>
+      <p><span class="ar">أول مرة تدخل الجيم ومش عارف تبدأ بإيه؟ التمرين ده أسهل بداية لضهرك. 3 مجموعات، 10 عدات.</span><span class="en">First time in the gym and no idea where to start? This is the easiest start for your back. 3 sets of 10.</span> · 15</p>
+      <span class="meta">IBM Plex Sans Arabic · OFL 1.1</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Button</h2>
+    <div class="row">
+      <button class="btn btn-primary"><span class="ar">ابعت للمراجعة</span><span class="en">Send for review</span></button>
+      <button class="btn btn-secondary"><span class="ar">احفظ كمسودة</span><span class="en">Save draft</span></button>
+      <button class="btn btn-ghost"><span class="ar">إلغاء</span><span class="en">Cancel</span></button>
+      <button class="btn btn-approve"><span class="ar">موافق</span><span class="en">Approve</span></button>
+      <button class="btn btn-danger"><span class="ar">اطلب تعديل</span><span class="en">Request changes</span></button>
+      <button class="btn btn-secondary">
+        <svg class="icon icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        <span class="ar">التالي</span><span class="en">Next</span>
+      </button>
+      <button class="btn btn-primary" disabled><span class="ar">مش متاح</span><span class="en">Disabled</span></button>
+      <button class="btn btn-secondary btn-sm"><span class="ar">صغير</span><span class="en">Small</span></button>
+    </div>
+    <p class="meta"><span class="ar">سهم "التالي" بيتقلب في العربي؛ أيقونات زي التشغيل والصح مبتتقلبش.</span><span class="en">The "Next" arrow mirrors in Arabic; icons like play and check never do.</span></p>
+  </section>
+
+  <section class="section">
+    <h2>Badge</h2>
+    <div class="row">
+      <span class="badge badge-niche"><span class="ar">فيتنس</span><span class="en">Fitness</span></span>
+      <span class="badge badge-soon"><span class="ar">مطاعم · قريب</span><span class="en">Restaurants · soon</span></span>
+      <span class="badge badge-info"><span class="ar">مسودة</span><span class="en">Draft</span></span>
+      <span class="badge badge-warn"><span class="ar">مستني الكوتش</span><span class="en">With coach</span></span>
+      <span class="badge badge-stop"><span class="ar">مطلوب تعديل</span><span class="en">Changes requested</span></span>
+      <span class="badge badge-ok"><span class="ar">اتوافق عليه</span><span class="en">Approved</span></span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Banner · Toast</h2>
+    <div class="stack">
+      <div class="banner" role="status"><p><span class="ar">باكدج الفيتنس اتحدثت لنسخة 0.2. العميل لسه على 0.1 لحد ما تحدثه.</span><span class="en">The Fitness pack has a new version, 0.2. This client stays on 0.1 until you update it.</span></p></div>
+      <div class="banner banner-warn" role="status"><p><span class="ar">في 3 سكريبتات فيها تنبيهات محدش شافها.</span><span class="en">3 scripts have warnings nobody has looked at.</span></p></div>
+      <div class="banner banner-stop" role="alert"><p><span class="ar">الرصيد قرب يخلص: فاضل 20 من 500.</span><span class="en">Credits are almost gone: 20 of 500 left.</span></p></div>
+      <div class="toast-demo"><div class="toast-region"><div class="toast" role="status"><span><span class="ar">اتبعت للكوتش</span><span class="en">Sent to the coach</span></span><button class="btn btn-ghost btn-sm"><span class="ar">تراجع</span><span class="en">Undo</span></button></div></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Modal · Popover</h2>
+    <div class="grid grid-2">
+      <div class="modal-demo"><div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="m1">
+        <h3 id="m1"><span class="ar">تبعت مع التنبيه؟</span><span class="en">Send with a warning?</span></h3>
+        <p class="muted"><span class="ar">السكريبت فيه تنبيه واحد مش محلول. الكوتش هيشوفه هو كمان.</span><span class="en">This script has one open warning. The coach will see it too.</span></p>
+        <div class="modal-actions"><button class="btn btn-ghost"><span class="ar">ارجع</span><span class="en">Go back</span></button><button class="btn btn-primary"><span class="ar">ابعت برضه</span><span class="en">Send anyway</span></button></div>
+      </div></div></div>
+      <div>
+        <div class="popover-anchor"><button class="btn btn-secondary"><span class="ar">كلمة "دايت"</span><span class="en">The word "diet"</span></button>
+          <div class="popover" style="inset-block-start: 52px; inset-inline-start: 0;"><b><span class="ar">من قاموس المجال</span><span class="en">From the field dictionary</span></b><p class="muted" style="margin:4px 0 0"><span class="ar">جمهورك بيقول "أكل صحي" أكتر من "دايت".</span><span class="en">Your audience says "healthy eating" more than "diet".</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Tabs</h2>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true"><span class="ar">المحاور</span><span class="en">Pillars</span></button>
+      <button class="tab" role="tab" aria-selected="false"><span class="ar">أشكال السكريبت</span><span class="en">Script formats</span></button>
+      <button class="tab" role="tab" aria-selected="false"><span class="ar">القاموس</span><span class="en">Dictionary</span></button>
+      <button class="tab" role="tab" aria-selected="false"><span class="ar">قواعد المراجعة</span><span class="en">Review rules</span></button>
+      <button class="tab" role="tab" aria-selected="false"><span class="ar">مسار الموافقات</span><span class="en">Approval path</span></button>
+      <button class="tab" role="tab" aria-selected="false"><span class="ar">مقاييس النجاح</span><span class="en">Success metrics</span></button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Index table</h2>
+    <div class="filters">
+      <input class="input" placeholder="ابحث" aria-label="Search">
+      <select class="select" aria-label="Status"><option>كل الحالات · All</option></select>
+      <select class="select" aria-label="Segment"><option>كل الشرايح · All segments</option></select>
+    </div>
+    <div class="table-wrap"><table class="index">
+      <thead><tr><th><span class="ar">السكريبت</span><span class="en">Script</span></th><th><span class="ar">الشريحة</span><span class="en">Segment</span></th><th><span class="ar">تنبيهات</span><span class="en">Warnings</span></th><th><span class="ar">الحالة</span><span class="en">Status</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="ar">أسهل بداية لضهرك</span><span class="en">The easiest start for your back</span></td><td><span class="ar">مبتدئين</span><span class="en">Beginners</span></td><td><span class="badge badge-warn">1</span></td><td><span class="badge badge-warn"><span class="ar">مستني الكوتش</span><span class="en">With coach</span></span></td></tr>
+        <tr><td><span class="ar">تمرين 20 دقيقة في البيت</span><span class="en">A 20-minute home workout</span></td><td><span class="ar">مشغولين</span><span class="en">Busy</span></td><td>0</td><td><span class="badge badge-ok"><span class="ar">اتوافق عليه</span><span class="en">Approved</span></span></td></tr>
+        <tr><td><bdi>#ScienceBased</bdi> <span class="ar">مع كابتن أحمد</span><span class="en">with Coach Ahmed</span></td><td><span class="ar">مبتدئين</span><span class="en">Beginners</span></td><td>0</td><td><span class="badge badge-info"><span class="ar">مسودة</span><span class="en">Draft</span></span></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="section">
+    <h2>Empty state · Skeleton</h2>
+    <div class="grid grid-2">
+      <div class="empty"><h3><span class="ar">لسه مفيش أفكار</span><span class="en">No ideas yet</span></h3><p><span class="ar">ابدأ من أسئلة الكومنتات أو حوّل برنامج تمرين لسلسلة ريلز.</span><span class="en">Start from comment questions or turn a workout program into a reel series.</span></p><button class="btn btn-primary"><span class="ar">ضيف فكرة</span><span class="en">Add an idea</span></button></div>
+      <div class="card stack" aria-busy="true" aria-label="Loading"><div class="skeleton" style="inline-size:60%"></div><div class="skeleton"></div><div class="skeleton" style="inline-size:85%"></div><div class="skeleton" style="inline-size:40%"></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Comment thread · Timestamped video comment</h2>
+    <div class="grid grid-2">
+      <div class="card thread">
+        <div class="comment"><span class="avatar">ك</span><div class="comment-body"><div class="comment-head"><b><span class="ar">كوتش أحمد</span><span class="en">Coach Ahmed</span></b><span class="meta">10:42</span></div><p><span class="ar">الكوع لازم يفضل جنب الجسم، مش مفرود.</span><span class="en">The elbow should stay close to the body, not flared.</span></p></div></div>
+        <div class="comment comment-internal"><span class="avatar">س</span><div class="comment-body"><div class="comment-head"><b><span class="ar">سارة</span><span class="en">Sara</span></b><span class="badge badge-info"><span class="ar">داخلي</span><span class="en">Internal</span></span></div><p><span class="ar">هعدل السطر التاني وأبعت تاني.</span><span class="en">I'll fix line 2 and resend.</span></p></div></div>
+      </div>
+      <div class="card">
+        <div class="timeline" aria-label="Video timeline"><span class="played" style="inline-size:35%"></span><span class="pin" style="inset-inline-start:22%"></span><span class="pin" style="inset-inline-start:61%"></span></div>
+        <div class="comment"><span class="avatar">ك</span><div class="comment-body"><div class="comment-head"><span class="timecode">0:07</span><b><span class="ar">كوتش أحمد</span><span class="en">Coach Ahmed</span></b></div><p><span class="ar">هنا الضهر مقوس. صوّر الحركة من الجنب.</span><span class="en">The back is rounded here. Film it from the side.</span></p></div></div>
+      </div>
+    </div>
+    <p class="meta"><span class="ar">شريط الفيديو دايمًا من الشمال لليمين، حتى في العربي.</span><span class="en">The video timeline always runs left to right, even in Arabic.</span></p>
+  </section>
+
+  <section class="section">
+    <h2>Approval stepper</h2>
+    <ol class="stepper">
+      <li data-state="done">✓ <span class="ar">موافقة الفريق</span><span class="en">Team sign-off</span></li>
+      <li data-state="current" aria-current="step"><span class="ar">الكوتش</span><span class="en">Coach</span></li>
+      <li data-state="pending"><span class="ar">العميل</span><span class="en">Client</span></li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>Script block editor · Segment chips · Rule warning</h2>
+    <div class="chips" role="group" aria-label="Segments" style="margin-block-end:12px">
+      <button class="chip" aria-pressed="true"><span class="ar">مبتدئين في الجيم</span><span class="en">Gym beginners</span> <span class="chip-meta"><span class="ar">مصري · مذكر</span><span class="en">Egyptian · masc.</span></span></button>
+      <button class="chip" aria-pressed="false"><span class="ar">مشغولين وعايزين نتيجة</span><span class="en">Busy, want results</span> <span class="chip-meta"><span class="ar">مصري · مذكر</span><span class="en">Egyptian · masc.</span></span></button>
+      <button class="chip" aria-pressed="false"><span class="ar">ستات بعد الولادة</span><span class="en">Postpartum women</span> <span class="chip-meta"><span class="ar">مصري · مؤنث</span><span class="en">Egyptian · fem.</span></span></button>
+    </div>
+    <div class="script">
+      <div class="script-block"><div class="script-block-label"><span><span class="ar">الهوك</span><span class="en">Hook</span></span><span>0-3s</span></div><p><span class="ar">أول مرة تدخل الجيم ومش عارف تبدأ بإيه؟</span><span class="en">First time in the gym and no idea where to start?</span></p></div>
+      <div class="script-block"><div class="script-block-label"><span><span class="ar">المحتوى</span><span class="en">Body</span></span><span>3-25s</span></div><p><span class="ar">اسحب البار ناحية صدرك وإنت ضهرك مفرود. <mark class="flag">هتنزل 5 كيلو في أسبوع</mark> لو كملت.</span><span class="en">Pull the bar to your chest with a straight back. <mark class="flag">You'll lose 5 kg in a week</mark> if you keep going.</span></p></div>
+      <div class="script-block"><div class="script-block-label"><span><span class="ar">الكول تو أكشن</span><span class="en">CTA</span></span><span>25-30s</span></div><p><span class="ar">ابعتلي "ضهر" على الواتساب وهبعتلك البرنامج.</span><span class="en">Send me "back" on WhatsApp and I'll send you the program.</span></p></div>
+    </div>
+    <div class="stack" style="margin-block-start:12px">
+      <div class="rule" data-severity="warn" role="note">
+        <div class="rule-head"><span><span class="ar">تنبيه: وعد برقم في نزول الوزن</span><span class="en">Warning: numeric weight-loss promise</span></span><span class="mono">fit-promise-weight-001</span></div>
+        <p><span class="ar">الجملة بتوعد بنتيجة محددة في وقت قصير. ده ممكن يضلل المتابع.</span><span class="en">This promises a specific result in a short time. It can mislead followers.</span></p>
+        <div class="rule-rewrite"><span class="ar">اقتراح: «لو كملت هتحس بفرق، والنتيجة بتختلف من حد للتاني.»</span><span class="en">Suggestion: "Keep going and you'll feel a difference; results differ from person to person."</span></div>
+        <div class="rule-foot"><span><span class="ar">المصدر</span><span class="en">Source</span>: <a href="#">Meta Advertising Standards</a> · 2026-12-02</span><button class="btn btn-secondary btn-sm"><span class="ar">استخدم الاقتراح</span><span class="en">Use suggestion</span></button></div>
+      </div>
+      <div class="rule" data-severity="info" role="note"><div class="rule-head"><span><span class="ar">معلومة: كلمة من القاموس</span><span class="en">Info: dictionary word</span></span><span class="mono">fit-dict-004</span></div><p><span class="ar">جمهورك بيقول "عدات" مش "تكرارات".</span><span class="en">Your audience says "عدات", not "تكرارات" (reps).</span></p></div>
+      <div class="rule" data-severity="needs-approval" role="note"><div class="rule-head"><span><span class="ar">محتاج موافقة: صورة قبل وبعد</span><span class="en">Needs approval: before-and-after photo</span></span><span class="mono">fit-consent-002</span></div><p><span class="ar">مفيش موافقة مكتوبة مسجلة للشخص اللي في الصورة.</span><span class="en">No written consent is on record for the person in the photo.</span></p></div>
+      <p class="not-legal"><span class="ar">التنبيهات دي للمساعدة ومش استشارة قانونية.</span><span class="en">Warnings help you review. They are not legal advice.</span></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Credits meter · Language switch</h2>
+    <div class="row" style="gap:32px">
+      <div class="credits"><span class="ar">الرصيد 310 من 500</span><span class="en">Credits 310 of 500</span><div class="credits-bar"><span style="inline-size:62%"></span></div></div>
+      <div class="credits" data-low="true"><span class="ar">الرصيد 20 من 500</span><span class="en">Credits 20 of 500</span><div class="credits-bar"><span style="inline-size:4%"></span></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2><span class="ar">نص طويل ونص مخلوط</span><span class="en">Long and mixed text</span></h2>
+    <div class="card stack">
+      <p><span class="ar">ده تعليق طويل جدًا من متابع: </span><span class="en">A very long comment from a follower: </span><bdi>«أنا بقالي سنتين بتمرن في البيت وعايز أبدأ جيم بس خايف أتعور في الضهر لأني عندي انزلاق غضروفي خفيف والدكتور قالي أبعد عن الرفع التقيل، فأعمل إيه بالظبط في أول أسبوع؟»</bdi></p>
+      <p><bdi>@coach.ahmed.fit</bdi> · <bdi>#ضهر_قوي</bdi> · <bdi>https://wa.me/201000000000?text=BACK-12</bdi> · <bdi>3x10 @ 40kg</bdi></p>
+    </div>
+  </section>
+</main>
+<script>
+  document.querySelectorAll(".lang-switch button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var lang = b.getAttribute("data-lang");
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll(".lang-switch button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    });
+  });
+</script>
+</body>
+</html>

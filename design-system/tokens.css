@@ -1,0 +1,82 @@
+/* ContentOS design tokens: Direction A, "Night shift". Source of truth is tokens.json; keep both in step.
+   Contrast notes (WCAG 2.2 AA): text tokens are >= 4.5:1 on --color-bg and --color-surface.
+   --color-accent is a fill only; text on it uses --color-on-accent (navy), never white. */
+
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/IBMPlexSansArabic-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/IBMPlexSansArabic-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/IBMPlexSansArabic-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Color: brand */
+  --color-navy-900: #0F1B2D;
+  --color-navy-700: #1E2E47;
+  --color-navy-500: #3A4D6B;
+  --color-orange-500: #F26A1B;
+  --color-orange-600: #D95A10;
+  --color-orange-100: #FDE6D6;
+  --color-sand-50: #FBF8F3;
+  --color-sand-100: #F6F1E9;
+  --color-sand-200: #EFE8DC;
+  --color-sand-300: #E2D9CA;
+
+  /* Color: roles */
+  --color-bg: var(--color-sand-100);
+  --color-surface: #FFFFFF;
+  --color-surface-2: var(--color-sand-200);
+  --color-surface-inverse: var(--color-navy-900);
+  --color-text: #0F1B2D;
+  --color-text-2: #4A5568;      /* 7.2:1 on white */
+  --color-text-3: #66707F;      /* 4.7:1 on white, use for meta only */
+  --color-text-inverse: #F6F1E9;
+  --color-line: var(--color-sand-300);
+  --color-line-strong: #C9BDA8;
+  --color-accent: var(--color-orange-500);
+  --color-accent-hover: var(--color-orange-600);
+  --color-on-accent: var(--color-navy-900);
+  --color-focus: #1F5FAD;
+
+  /* Color: semantic, also used for review-rule severity */
+  --color-info: #1F5FAD;        --color-info-bg: #E6EEF8;      /* severity: info */
+  --color-warn: #8A5A00;        --color-warn-bg: #FFF1D6;      /* severity: warn */
+  --color-stop: #B42318;        --color-stop-bg: #FDE7E4;      /* severity: needs-approval, errors */
+  --color-ok: #1E7B4B;          --color-ok-bg: #E3F4EA;        /* approved, success */
+
+  /* Type: one family for both scripts; Western digits everywhere */
+  --font-sans: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --text-xs: 0.75rem;    /* 12 */
+  --text-sm: 0.8125rem;  /* 13 */
+  --text-md: 0.9375rem;  /* 15, body */
+  --text-lg: 1.125rem;   /* 18 */
+  --text-xl: 1.375rem;   /* 22 */
+  --text-2xl: 1.75rem;   /* 28 */
+  --leading-tight: 1.35;
+  --leading-body: 1.75;  /* Arabic needs room for marks */
+  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+
+  /* Space: 4 px base */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+
+  /* Radius */
+  --radius-1: 6px; --radius-2: 10px; --radius-3: 14px; --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgba(15, 27, 45, 0.08);
+  --shadow-2: 0 4px 12px rgba(15, 27, 45, 0.10);
+  --shadow-3: 0 12px 32px rgba(15, 27, 45, 0.18);
+
+  /* Motion */
+  --duration-fast: 120ms; --duration-base: 200ms; --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout */
+  --touch-min: 44px;
+  --sidebar-width: 248px;
+  --content-max: 1200px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
+}
