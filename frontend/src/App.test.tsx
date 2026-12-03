@@ -168,26 +168,80 @@ describe('Fitness pack screen', () => {
   })
 })
 
+const next = () => userEvent.click(screen.getByRole('button', { name: 'التالي' }))
+
+/** Steps: 1 niche, 2 audience segments, 3 goal, 4 platforms, 5 tone, 6 reference accounts, 7 approvers. Ends on step 4. */
+async function toPlatforms() {
+  window.history.pushState({}, '', '/clients/new')
+  render(<App />)
+  await userEvent.type(screen.getByLabelText('اسم العميل'), 'جيم تجربة')
+  await userEvent.click(await screen.findByRole('button', { name: /فيتنس/ }))
+  await next()
+  await next()
+  await userEvent.click(screen.getByRole('radio', { name: 'رسايل واستفسارات' }))
+  await next()
+}
+
 describe('new client wizard', () => {
   it('loads niches, keeps unpublished ones disabled, and says nothing was saved without a database', async () => {
     mockApi()
     window.history.pushState({}, '', '/clients/new')
     render(<App />)
     expect(await screen.findByRole('button', { name: /دكاترة وعيادات/ })).toBeDisabled()
-    await userEvent.type(screen.getByLabelText('اسم العميل'), 'جيم تجربة')
-    await userEvent.click(screen.getByRole('button', { name: /فيتنس/ }))
-    for (let i = 0; i < 4; i++) await userEvent.click(screen.getByRole('button', { name: 'التالي' }))
+    cleanup()
+    await toPlatforms()
+    for (let i = 0; i < 3; i++) await next()
     await userEvent.click(screen.getByRole('button', { name: 'خلّص واحفظ العميل' }))
     expect(await screen.findByText('مقدرناش نحفظ: قاعدة البيانات لسه مش متوصلة. مفيش حاجة اتحفظت.')).toBeInTheDocument()
   })
 
-  it('counts the coach top words and phrases only after consent, lets you remove one, and sends them on save', async () => {
-    const fetchMock = mockApi()
+  it('needs the client goal before going on', async () => {
+    mockApi()
     window.history.pushState({}, '', '/clients/new')
     render(<App />)
     await userEvent.type(screen.getByLabelText('اسم العميل'), 'جيم تجربة')
     await userEvent.click(await screen.findByRole('button', { name: /فيتنس/ }))
-    for (let i = 0; i < 3; i++) await userEvent.click(screen.getByRole('button', { name: 'التالي' }))
+    await next()
+    await next()
+    await next()
+    expect(screen.getByRole('alert')).toHaveTextContent('اختار هدف العميل الأول.')
+  })
+
+  it('keeps the three kinds of reference accounts apart, checks links, and sends goal and references on save', async () => {
+    const fetchMock = mockApi()
+    await toPlatforms()
+    await next()
+    await next()
+    const own = screen.getByRole('region', { name: 'حساب العميل' })
+    const rivals = screen.getByRole('region', { name: 'منافسين محليين' })
+    const inspo = screen.getByRole('region', { name: 'حسابات إلهام' })
+    expect(inspo).toHaveTextContent('مش طريقة الكلام')
+
+    await userEvent.type(within(own).getByRole('textbox'), 'instagram.com/client{Enter}')
+    expect(within(own).getByText('https://instagram.com/client')).toBeInTheDocument()
+    await userEvent.type(within(rivals).getByRole('textbox'), 'https://www.tiktok.com/@rival{Enter}')
+    await userEvent.type(within(rivals).getByRole('textbox'), 'https://tiktok.com/@rival/{Enter}')
+    expect(within(rivals).getByRole('alert')).toHaveTextContent('الرابط ده متضاف قبل كده.')
+    await userEvent.type(within(inspo).getByRole('textbox'), 'javascript:alert(1){Enter}')
+    expect(within(inspo).getByRole('alert')).toHaveTextContent('الرابط ده مش صح.')
+    await userEvent.clear(within(inspo).getByRole('textbox'))
+    await userEvent.type(within(inspo).getByRole('textbox'), 'youtube.com/@foreign{Enter}')
+    expect(within(inspo).getByText('YouTube')).toBeInTheDocument()
+
+    await next()
+    await userEvent.click(screen.getByRole('button', { name: 'خلّص واحفظ العميل' }))
+    const post = fetchMock.mock.calls.find(([, init]) => init?.method === 'POST')
+    const body = JSON.parse(String(post?.[1]?.body))
+    expect(body.goal).toMatchObject({ type: 'leads', period: 'month' })
+    expect(body.references.own).toEqual([{ url: 'https://instagram.com/client', platform: 'instagram' }])
+    expect(body.references.competitors).toHaveLength(1)
+    expect(body.references.inspiration).toEqual([{ url: 'https://youtube.com/@foreign', platform: 'youtube' }])
+  })
+
+  it('counts the coach top words and phrases only after consent, lets you remove one, and sends them on save', async () => {
+    const fetchMock = mockApi()
+    await toPlatforms()
+    await next()
     const box = screen.getByLabelText('روابط آخر بوستات أو كابشنز ملزوقة')
     await userEvent.click(box)
     await userEvent.paste('يلا بينا نتمرن. يلا بينا نتمرن! الكارديو مهم والكارديو حلو https://instagram.com/p/x')
@@ -205,7 +259,8 @@ describe('new client wizard', () => {
     expect(within(words).getAllByRole('button')[0]).toHaveFocus()
     expect(screen.getByRole('status')).toHaveTextContent('اتشالت: يلا')
 
-    await userEvent.click(screen.getByRole('button', { name: 'التالي' }))
+    await next()
+    await next()
     await userEvent.click(screen.getByRole('button', { name: 'خلّص واحفظ العميل' }))
     const post = fetchMock.mock.calls.find(([, init]) => init?.method === 'POST')
     const body = JSON.parse(String(post?.[1]?.body))

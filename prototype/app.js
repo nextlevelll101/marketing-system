@@ -4,6 +4,35 @@
   "use strict";
   var D = window.DATA;
 
+  // Wizard step 3: the client's goal for the whole strategy (sample).
+  function goalStep() {
+    var g = D.goal;
+    var goals = [["leads", T("رسايل واستفسارات", "Inquiries and leads")], ["sales", T("بيع برنامج أو عرض", "Selling a program or offer")], ["growth", T("زيادة المتابعين", "Follower growth")], ["trust", T("ثقة ومعرفة بالبراند", "Trust and awareness")], ["launch", T("إطلاق حاجة جديدة", "A launch")]];
+    return '<div class="stack"><p class="muted">' + T("العميل شغال على إيه طول الاستراتيجية دي؟ كل السكريبتات هتخدم الهدف ده: الهوك والكول تو أكشن والمحاور اللي تتقدم.", "What is the client working towards for this strategy? Every script serves this goal: the hook, the call to action and which pillars lead.") + '</p>' +
+      '<b>' + T("الهدف الأساسي", "Main goal") + '</b><div class="chips">' + goals.map(function (x) {
+        return '<button type="button" class="chip" aria-pressed="' + (g.type === x[0]) + '">' + x[1] + '</button>';
+      }).join("") + '</div><div class="grid grid-2">' +
+      '<label class="field">' + T("تفاصيل الهدف", "Goal details") + '<input class="input" dir="auto" value="' + L(g.detail) + '"></label>' +
+      '<label class="field">' + T("رقم مستهدف (اختياري)", "Target number (optional)") + '<input class="input" dir="auto" value="' + L(g.target) + '"></label>' +
+      '<label class="field">' + T("مدة الاستراتيجية", "Strategy period") + '<select class="select"><option>' + T("الشهر ده", "This month") + '</option><option selected>' + T("3 شهور", "3 months") + '</option><option>' + T("6 شهور", "6 months") + '</option></select></label></div></div>';
+  }
+
+  // Wizard step 6: three lists of reference accounts, each with its own job (sample links).
+  function refsStep() {
+    var kinds = [
+      ["own", T("حساب العميل", "The client's account"), T("منه ناخد طريقة الكلام والكلمات. ده أقوى مصدر.", "Its voice and words. The strongest source.")],
+      ["competitors", T("منافسين محليين", "Local competitors"), T("نفس المجال ونفس السوق. منهم طريقة الكلام وكلمات الجمهور ونسب المحاور، ويدعموا صوت العميل.", "Same niche, same market. Their way of talking, the audience's words and the pillar shares; they back up the client's voice.")],
+      ["inspiration", T("حسابات إلهام", "Inspiration accounts"), T("أجانب في نفس المجال أو مصريين في مجال تاني. منهم الهيكل والهوكات وتكنيك الماركتنج بس، مش طريقة الكلام.", "Foreign accounts in the niche, or Egyptian accounts in other niches. Structure, hooks and marketing technique only, never their way of talking.")]
+    ];
+    return '<div class="stack"><p class="muted">' + T("حط روابط بس. هنحلل المحتوى العام من غير ما ندخل على أي حساب.", "Links only. We analyse public content without logging in to any account.") + '</p>' +
+      '<div class="banner"><p>' + T("أي حاجة ناخدها من الحسابات دي لازم تناسب الجمهور المستهدف وهدف العميل، واللي مش مناسب مش هيتاخد.", "Anything taken from these accounts must fit the target audience and the client's goal; anything that doesn't is dropped.") + '</p></div>' +
+      kinds.map(function (k) {
+        return '<section class="card stack"><div><h3 class="tone-head">' + k[1] + '</h3><p class="meta">' + k[2] + '</p></div><ul class="ref-list">' + D.references[k[0]].map(function (r) {
+          return '<li class="spread"><span class="row"><span class="badge"><bdi>' + esc(r.platform) + '</bdi></span><bdi dir="ltr" class="ref-url">' + esc(r.url) + '</bdi></span><button type="button" class="btn btn-ghost btn-sm">' + T("شيل", "Remove") + '</button></li>';
+        }).join("") + '</ul><div class="row"><input class="input" dir="ltr" placeholder="https://" aria-label="' + k[1] + '"><button type="button" class="btn btn-secondary btn-sm">' + T("ضيف", "Add") + '</button></div></section>';
+      }).join("") + '</div>';
+  }
+
   // Sample counts of the coach's most used words and repeated phrases (the real system counts pasted captions).
   function toneCountCard() {
     function list(title, items) {
@@ -124,7 +153,7 @@
 
   /* ---------- S2 New client wizard ---------- */
   function newClient() {
-    var steps = [T("التخصص", "Niche"), T("الشرايح", "Segments"), T("المنصات", "Platforms"), T("نبرة الصوت", "Tone"), T("المراجعين", "Approvers")];
+    var steps = [T("التخصص", "Niche"), T("الشرايح", "Segments"), T("الهدف", "Goal"), T("المنصات", "Platforms"), T("نبرة الصوت", "Tone"), T("الحسابات المرجعية", "Reference accounts"), T("المراجعين", "Approvers")];
     var stepper = '<ol class="wizard-steps">' + steps.map(function (s, i) {
       var n = i + 1; return '<li' + (n === S.wizardStep ? ' aria-current="step"' : "") + (n < S.wizardStep ? ' class="done"' : "") + '>' + n + '. ' + s + '</li>';
     }).join("") + '</ol>';
@@ -137,7 +166,7 @@
         }).join("") + '</div>' +
         (S.wizardNiche === "fitness" ? '<div class="banner banner-ok" style="margin-block-start:16px" role="status"><p>' + T("باكدج الفيتنس 0.1 اتحملت: 4 محاور، 6 أشكال سكريبت، 48 كلمة في القاموس، 7 قواعد مراجعة، مسار موافقة، 3 مقاييس.", "Fitness pack 0.1 loaded: 4 pillars, 6 script formats, 48 dictionary words, 7 review rules, an approval path, 3 metrics.") + '</p></div>' : "");
     } else if (S.wizardStep === 2) {
-      body = '<p class="muted">' + T("كل شريحة ليها 5 أبعاد. الذكاء الاصطناعي بيغير النبرة والهوك والشكل على حسبهم.", "Each segment has 5 dimensions. The AI changes the tone, hook and format to fit them.") + '</p><div class="stack">' + D.segments.map(function (s) {
+      body = '<p class="muted">' + T("كل شريحة ليها 5 أبعاد. الذكاء الاصطناعي بيغير النبرة والهوك والشكل على حسبهم.", "Each segment has 5 dimensions. The AI changes the tone, hook and format to fit them.") + '</p><p class="meta">' + T("الشرايح دي هي الجمهور المستهدف. كل حاجة بعد كده لازم تناسبهم.", "These segments are the target audience. Everything after this must fit them.") + '</p><div class="stack">' + D.segments.map(function (s) {
         return '<div class="card"><div class="spread"><b>' + L(s.name) + '</b><span class="badge">' + dialectLabel(s.dialect) + ' · ' + genderLabel(s.gender) + '</span></div><dl class="dims" style="margin-block:12px 0">' +
           '<div><dt>' + T("السن والمرحلة", "Age and life stage") + '</dt><dd>' + L(s.life) + '</dd></div>' +
           '<div><dt>' + T("اللهجة", "Dialect") + '</dt><dd>' + dialectLabel(s.dialect) + '</dd></div>' +
@@ -146,21 +175,25 @@
           '<div><dt>' + T("الدافع", "Motivation") + '</dt><dd>' + ({ looks: T("الشكل", "Looks"), health: T("الصحة", "Health"), money: T("الفلوس", "Money"), time: T("الوقت", "Time") })[s.motivation] + '</dd></div></dl></div>';
       }).join("") + '<button class="btn btn-secondary" type="button" data-proto="1">+ ' + T("شريحة جديدة", "New segment") + '</button></div>';
     } else if (S.wizardStep === 3) {
+      body = goalStep();
+    } else if (S.wizardStep === 4) {
       body = '<div class="chips">' + Object.keys(S.platforms).map(function (p) {
         return '<button type="button" class="chip" data-platform="' + p + '" aria-pressed="' + S.platforms[p] + '"><bdi>' + p + '</bdi></button>';
       }).join("") + '</div><p class="meta" style="margin-block-start:12px">' + T("ContentOS مبينشرش. بيصدّر السكريبتات المتوافق عليها للأداة اللي بتستخدموها.", "ContentOS doesn't publish. It exports approved scripts to the tool you already use.") + '</p>';
-    } else if (S.wizardStep === 4) {
+    } else if (S.wizardStep === 5) {
       body = '<label class="field">' + T("روابط آخر بوستات أو كابشنز ملزوقة", "Links to recent posts, or pasted captions") + '<textarea class="input" rows="5">https://www.instagram.com/p/EXAMPLE1/\nأول يوم ليا في الجيم وأنا مش فاهم أي حاجة 😅 بس قررت أكمل...</textarea></label>' +
         '<label class="row" style="margin-block-start:12px"><input type="checkbox" id="consent"' + (S.consent ? " checked" : "") + '> ' + T("صاحب الحساب وافق إننا نستخدم بوستاته عشان نتعلم نبرته.", "The account owner agreed we can use their posts to learn their tone.") + '</label>' +
         (!S.consent ? '<p class="meta">' + T("من غير الموافقة دي مش هنتعلم النبرة. ممكن تكمّل وتضيفها بعدين.", "Without this consent we won't learn the tone. You can go on and add it later.") + '</p>' :
         '<div class="card" style="margin-block-start:16px"><b>' + T("نبرة الصوت (معاينة)", "Tone profile (preview)") + '</b><ul class="muted"><li>' + T("جمل قصيرة، بيكلم المتابع بـ\"إنت\"", "Short sentences, talks to the follower as \"you\"") + '</li><li>' + T("هزار خفيف على نفسه", "Light self-deprecating humor") + '</li><li>' + T("بيخلط كلمات جيم إنجليزي: reps, cardio", "Mixes English gym words: reps, cardio") + '</li></ul><span class="meta">' + T("حوالي 2 كريدت", "about 2 credits") + '</span></div>' + toneCountCard());
+    } else if (S.wizardStep === 6) {
+      body = refsStep();
     } else {
       body = '<div class="stack"><div class="card spread"><div><b>' + T("الكوتش: أنا (صاحب القناة)", "Coach: me (channel owner)") + '</b><div class="meta">' + T("مراجع متخصص · بالرابط من غير تسجيل", "Expert reviewer · by link, no login") + '</div></div><button class="btn btn-secondary btn-sm" type="button" data-copy="1">' + T("انسخ الرابط", "Copy link") + '</button></div>' +
         '<div class="banner" role="status"><p>' + T("مسار الموافقات في باكدج الفيتنس: لو الكوتش هو نفسه العميل، خطوة العميل بتتدمج مع خطوة الكوتش، فالكوتش بيوافق مرة واحدة بس. شيل العلامة لو العميل شخص تاني.", "The Fitness pack's approval path: when the coach is also the client, the client step merges into the coach step, so the coach approves once. Untick if the client is someone else.") + '</p></div>' +
         '<label class="row"><input type="checkbox" checked> ' + T("الكوتش هو نفسه العميل", "The coach is also the client") + '</label></div>';
     }
     var nav = '<div class="row" style="margin-block-start:24px">' + (S.wizardStep > 1 ? '<button class="btn btn-ghost" type="button" data-wiz="-1">' + ICON_BACK + T("رجوع", "Back") + '</button>' : "") +
-      (S.wizardStep < 5 ? '<button class="btn btn-primary" type="button" data-wiz="1">' + T("التالي", "Next") + ICON_NEXT + '</button>' : '<a class="btn btn-primary" href="#/plan">' + T("خلّص وافتح خطة الشهر", "Finish and open the month plan") + '</a>') +
+      (S.wizardStep < 7 ? '<button class="btn btn-primary" type="button" data-wiz="1">' + T("التالي", "Next") + ICON_NEXT + '</button>' : '<a class="btn btn-primary" href="#/plan">' + T("خلّص وافتح خطة الشهر", "Finish and open the month plan") + '</a>') +
       '<span class="kbd-note">' + T("هدف: أقل من 10 دقايق", "Target: under 10 minutes") + '</span></div>';
     return header(T("عميل جديد", "New client")) + stepper + '<div class="card">' + body + nav + '</div>';
   }
@@ -445,7 +478,7 @@
     };
     var regen = document.getElementById("regen"); if (regen) regen.onclick = function () { toast(T("في البروتوتايب: النسخة الجديدة مش بتتولد فعلًا", "In the prototype: no real generation happens")); };
     root.querySelectorAll("[data-niche]").forEach(function (b) { b.onclick = function () { S.wizardNiche = b.getAttribute("data-niche"); render(); }; });
-    root.querySelectorAll("[data-wiz]").forEach(function (b) { b.onclick = function () { S.wizardStep = Math.min(5, Math.max(1, S.wizardStep + Number(b.getAttribute("data-wiz")))); render(); }; });
+    root.querySelectorAll("[data-wiz]").forEach(function (b) { b.onclick = function () { S.wizardStep = Math.min(7, Math.max(1, S.wizardStep + Number(b.getAttribute("data-wiz")))); render(); }; });
     root.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { S.packTab = b.getAttribute("data-tab"); render(); }; });
     root.querySelectorAll("[data-decide]").forEach(function (b) { b.onclick = function () {
       var d = b.getAttribute("data-decide");

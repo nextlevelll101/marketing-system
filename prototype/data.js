@@ -119,6 +119,22 @@ window.DATA = {
     { "name": { "ar": "كريم", "en": "Karim" }, "role": { "ar": "مونتير", "en": "Video editor" }, "kind": "member" },
     { "name": { "ar": "أنا (صاحب القناة)", "en": "Me (channel owner)" }, "role": { "ar": "مراجع متخصص (كوتش) بالرابط", "en": "Expert reviewer (coach), by link" }, "kind": "reviewer" }
   ],
+  "goal": {
+    "type": "leads",
+    "detail": { "ar": "برنامج أونلاين 8 أسابيع للمبتدئين", "en": "An 8-week online program for beginners" },
+    "target": { "ar": "40 استفسار في الشهر", "en": "40 inquiries a month" }
+  },
+  "references": {
+    "own": [{ "url": "https://www.instagram.com/example.client", "platform": "Instagram" }],
+    "competitors": [
+      { "url": "https://www.instagram.com/example.rival.one", "platform": "Instagram" },
+      { "url": "https://www.tiktok.com/@example.rival.two", "platform": "TikTok" }
+    ],
+    "inspiration": [
+      { "url": "https://www.youtube.com/@example.foreign.coach", "platform": "YouTube" },
+      { "url": "https://www.instagram.com/example.egyptian.food", "platform": "Instagram" }
+    ]
+  },
   "toneCount": {
     "words": [["يلا", 14], ["الجيم", 11], ["reps", 9], ["كارديو", 8], ["البروتين", 7], ["جسمك", 7], ["تمرين", 6], ["النهارده", 6], ["بطّل", 5], ["خطوة", 5]],
     "phrases": [["يلا بينا نبدأ", 6], ["متستعجلش النتيجة", 4], ["خطوة خطوة", 4], ["اكتبلي في الكومنتس", 3], ["الجيم مش عقاب", 3]]

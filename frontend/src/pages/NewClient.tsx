@@ -6,9 +6,13 @@ import { useI18n } from '../i18n/I18nProvider'
 import type { MessageKey } from '../i18n/messages'
 import { countTone } from '../tone/countTone'
 import { DataGate, PageHeader } from '../ui'
+import { EMPTY_GOAL, EMPTY_REFS, type Goal, type References } from '../clients/references'
+import { GoalStep, ReferencesStep } from './ClientInputs'
 import { ToneCount } from './ToneCount'
 
-const STEPS: MessageKey[] = ['wiz.stepNiche', 'wiz.stepSegments', 'wiz.stepPlatforms', 'wiz.stepTone', 'wiz.stepApprovers']
+// Audience first, then the goal: every later step and every script must fit both.
+const STEPS: MessageKey[] = ['wiz.stepNiche', 'wiz.stepSegments', 'wiz.stepGoal', 'wiz.stepPlatforms', 'wiz.stepTone', 'wiz.stepRefs', 'wiz.stepApprovers']
+const LAST = STEPS.length
 const PLATFORMS = ['Instagram Reels', 'TikTok', 'YouTube Shorts', 'Facebook', 'LinkedIn']
 const DIALECTS = ['egyptian', 'gulf', 'msa', 'english'] as const
 const AWARENESS = ['discovering', 'comparing', 'ready'] as const
@@ -90,6 +94,8 @@ export function NewClient() {
   const topWords = counted.words.filter((w) => !removed.has(w.key))
   const topPhrases = counted.phrases.filter((p) => !removed.has(p.key))
   const [coachIsClient, setCoachIsClient] = useState(true)
+  const [goal, setGoal] = useState<Goal>(EMPTY_GOAL)
+  const [refs, setRefs] = useState<References>(EMPTY_REFS)
   const [message, setMessage] = useState<MessageKey | null>(null)
   const [saving, setSaving] = useState(false)
 
@@ -106,7 +112,11 @@ export function NewClient() {
       setMessage('wiz.needName')
       return
     }
-    setStep((s) => Math.min(5, s + 1))
+    if (step === 3 && !goal.type) {
+      setMessage('wiz.needGoal')
+      return
+    }
+    setStep((s) => Math.min(LAST, s + 1))
   }
 
   const save = async () => {
@@ -117,6 +127,8 @@ export function NewClient() {
         name: name.trim(),
         niche,
         segments,
+        goal: { ...goal, detail: goal.detail.trim(), target: goal.target.trim() },
+        references: refs,
         platforms: Object.keys(platforms).filter((p) => platforms[p]),
         tone: consent
           ? { samples, consent: true, top_words: topWords.map((w) => w.text), top_phrases: topPhrases.map((p) => p.text) }
@@ -140,6 +152,7 @@ export function NewClient() {
         {STEPS.map((s, i) => (
           <li key={s} aria-current={i + 1 === step ? 'step' : undefined} className={i + 1 < step ? 'done' : undefined}>
             {i + 1}. {t(s)}
+            {i + 1 < step ? <span className="visually-hidden"> ({t('wiz.stepDone')})</span> : null}
           </li>
         ))}
       </ol>
@@ -178,6 +191,7 @@ export function NewClient() {
         {step === 2 && (
           <div className="stack">
             <p className="muted">{t('wiz.segmentsHelp')}</p>
+            <p className="meta">{t('wiz.audienceNote')}</p>
             {segments.length === 0 ? <p className="meta">{t('wiz.noSegments')}</p> : null}
             {segments.map((s, i) => (
               <div className="card" key={`${s.name}-${i}`}>
@@ -273,7 +287,9 @@ export function NewClient() {
           </div>
         )}
 
-        {step === 3 && (
+        {step === 3 && <GoalStep goal={goal} setGoal={setGoal} />}
+
+        {step === 4 && (
           <>
             <div className="chips">
               {PLATFORMS.map((p) => (
@@ -288,7 +304,7 @@ export function NewClient() {
           </>
         )}
 
-        {step === 4 && (
+        {step === 5 && (
           <>
             <label className="field">
               {t('wiz.toneSamples')}
@@ -310,10 +326,12 @@ export function NewClient() {
           </>
         )}
 
-        {step === 5 && <ApprovalPath coachIsClient={coachIsClient} setCoachIsClient={setCoachIsClient} />}
+        {step === 6 && <ReferencesStep refs={refs} setRefs={setRefs} />}
+
+        {step === LAST && <ApprovalPath coachIsClient={coachIsClient} setCoachIsClient={setCoachIsClient} />}
 
         {message ? (
-          <div className={`banner ${message === 'wiz.needName' ? 'banner-warn' : 'banner-stop'}`} role="alert" style={{ marginBlockStart: 16 }}>
+          <div className={`banner wiz-alert ${message === 'wiz.needName' || message === 'wiz.needGoal' ? 'banner-warn' : 'banner-stop'}`} role="alert">
             <p>{t(message)}</p>
           </div>
         ) : null}
@@ -324,7 +342,7 @@ export function NewClient() {
               {t('wiz.back')}
             </button>
           ) : null}
-          {step < 5 ? (
+          {step < LAST ? (
             <button className="btn btn-primary" type="button" onClick={next}>
               {t('wiz.next')}
             </button>

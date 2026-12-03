@@ -1,5 +1,21 @@
 # Review reports
 
+## Goal and reference-accounts steps, 3 Dec 2026
+
+Scope: wizard steps 3 (goal for the whole strategy) and 6 (three lists of reference accounts), the prototype copy of both, and page classes copied from prototype.css. Reviewers: ui-ux-designer, arabic-content-reviewer, security-engineer. git status unchanged by reviewers.
+
+| Severity | Where | Finding | Verdict | Action |
+|---|---|---|---|---|
+| MAJOR | index.css | .client-row copied without its 860 px rule | Confirmed | Rule added |
+| MINOR | clients/references.ts | Raw typed string stored; credentials and IP hosts passed | Confirmed | Store u.href; reject user:pass and IP literals (tests). Server must repeat the checks before any fetch (slice 3) |
+| MINOR | prototype/app.js | Sample links not escaped | Confirmed | esc() |
+| MINOR | ClientInputs.tsx | Error stayed while typing; no invalid border | Confirmed | Cleared on change; stop-colour border |
+| MINOR | index.css | Focus ring fallback; :has() support | Confirmed / accepted | Fallback removed; :has() kept (current browsers) |
+| MINOR | NewClient.tsx | Done steps shown by colour only; inline px | Confirmed | Hidden "done" label; token class |
+| MINOR | messages.ts, prototype | "موجود قبل كده", "الحد الأقصى", audience note missing in prototype | Confirmed | Copy fixed; note added |
+
+Checks: 396 frontend tests, lint, build, check_parity, check_tokens; browser walk of both steps in the real system and the prototype.
+
 ## Prototype port and tone word counts, 3 Dec 2026
 
 Scope: the real system takes the prototype's MVP screens (real data only), the prototype demo banner, /api/niches and /api/packs/{niche}, and the wizard step 4 word and phrase counts. Branch `stage-5-build`, uncommitted. Reviewers: code-review (low), ui-ux-designer, arabic-content-reviewer, security-engineer. git status was the same before and after; no reviewer changed files.
