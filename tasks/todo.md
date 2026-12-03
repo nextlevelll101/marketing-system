@@ -98,6 +98,16 @@ User: "انا عايز النسب دي تبقا بناء علي حسابات ل�
 Limits to say out loud: engagement is not inquiries or sales; 30 posts per account is a small sample; the classification is my judgement and the user should spot-check 10 posts.
 Reviewers: product-strategist, niche-compliance-reviewer, arabic-content-reviewer.
 
+### Plan (proposed 3 Dec 2026, waiting for the user's OK): three kinds of reference accounts per client
+User: "عايزك تقسم و تحط حسابات المنافسين اللي هتاخدم طريقة كلامهم ... و تعمل مكان تاني لحسابات اللي شغالين في نفس المجال بس مش منافسين ... عشان ناخد منهم طريقتهم في كتابة الاسكربت و الهوكات و تكنيك الmarketing ... بس مش هناخد طريقتهم في الكلام ... و ندمج كل ده عشان نعمل اسكربت قوي"
+Per client, three separate lists, each with a different job:
+1. **The client's own account** (with consent): voice. Their words, phrases, sentence length, how they address the follower. Strongest weight.
+2. **Local competitors** (same niche, same market and dialect): voice too, plus the shared audience vocabulary and the pillar shares (the plan above). Weaker than the client's own voice; never copied word for word.
+3. **Inspiration accounts** (foreign accounts in the same niche, or Egyptian accounts in other niches): structure only. Hook types, script shape (hook, problem, proof, CTA), length, pacing, marketing techniques (open loops, objection handling, social proof, offer framing). Their words and tone are never used.
+The script generator then merges them: structure and hook from list 3, the client's voice from list 1 (topped up from list 2), the pillar and rules from the pack, and the segment's dialect and gender. Every script shows which reference it leaned on ("hook pattern: question + number, from inspiration"). Nothing from list 3 reaches the text as wording.
+Where it lives: a "Reference accounts" step in the new-client wizard and a tab on the client, three sections with an explanation for each. Analysis of lists 2 and 3 is research I run now on public pages (results to research/, raw to research/raw/), and later an in-app job.
+Ethics and limits: public content only, no logins; no copying of scripts, captions or names into outputs (a test checks generated text against stored reference captions for long matching runs); copyrighted text is summarised into patterns, not stored in the product.
+
 - [ ] Slice 1 agency accounts (needs the dev and test databases)
 
 Branch `stage-5-build`, cut from `stage-4-validation`. Each slice works end to end in the browser, is written test-first, and ends with the code-review skill plus 2 or 3 lens reviewers, with the report in tasks/review.md.
