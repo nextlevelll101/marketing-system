@@ -84,6 +84,9 @@ Needs the user:
 - `lean-ctx allow` lines for any blocked commands;
 - the Anthropic key in `backend/.env` only when they want real generation.
 
+- [x] Redesign "Quiet green" (3 Dec 2026): user kit plus design/reference/DESIGN-apple.md and DESIGN-REFERENCE.md; Granite is the one action colour. ADR 0004. Check: `python -I -B tools/check_tokens.py`. Reviewed; see tasks/review.md.
+- [x] awesome-design-md cloned to .reference/ (gitignored) as a pattern library; only Linear and NerdWallet patterns used.
+
 ## Open questions for the next gate
 - The full reel transcript sits in research/raw/pacehaus-reel-transcript.md, not in research/pacehaus-reel.md, because hard rule 3 keeps competitor transcripts in the gitignored folder. 7.2 asked for it in the main file. Recommend keeping it in raw/.
 - Folder is not a git repo yet. Recommend `git init` here (the folder is empty and dedicated to ContentOS).

@@ -1,84 +1,102 @@
-/* ContentOS design tokens: Direction A, "Night shift". Source of truth is tokens.json; keep both in step.
-   Contrast notes (WCAG 2.2 AA): text tokens are >= 4.5:1 on --color-bg and --color-surface.
-   --color-accent is a fill only; text on it uses --color-on-accent (navy), never white. */
+/* ContentOS design tokens, "Quiet green" (ADR 0004).
+   Structure and restraint from design/reference/DESIGN-apple.md, rules from design/reference/DESIGN-REFERENCE.md,
+   colours from the owner's kit (Charcoal Brown, Pine Teal, Granite, Jungle Teal, Celadon).
+   Source of truth is tokens.json; keep both in step. Contrast (WCAG 2.2 AA) checked by tools/check_tokens.py.
+   One action colour: Granite. Celadon is a highlight on dark surfaces only (1.25:1 on white). */
 
 @font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/IBMPlexSansArabic-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/IBMPlexSansArabic-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "IBM Plex Sans Arabic"; src: url("fonts/IBMPlexSansArabic-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 
 :root {
-  /* Color: brand */
-  --color-navy-900: #0F1B2D;
-  --color-navy-700: #1E2E47;
-  --color-navy-500: #3A4D6B;
-  --color-orange-500: #F26A1B;
-  --color-orange-600: #D95A10;
-  --color-orange-100: #FDE6D6;
-  --color-sand-50: #FBF8F3;
-  --color-sand-100: #F6F1E9;
-  --color-sand-200: #EFE8DC;
-  --color-sand-300: #E2D9CA;
+  /* Color: the owner's kit */
+  --color-charcoal: #212922;
+  --color-pine: #294936;
+  --color-granite: #3E6259;
+  --color-jungle: #5B8266;
+  --color-celadon: #AEF6C7;
+
+  /* Color: neutrals, tinted with the brand hue (no pure black anywhere) */
+  --color-white: #FFFFFF;
+  --color-parchment: #F5F7F6;   /* page canvas */
+  --color-pearl: #FAFBFA;       /* subtle fills: table head, hover rows, comment bubbles */
+  --color-mist: #E9EEEB;        /* secondary surface, chips, tracks */
+  --color-hairline: #DFE5E1;    /* 1px card and divider lines */
+  --color-celadon-50: #EEFCF3;  /* selected and drop-target tint */
 
   /* Color: roles */
-  --color-bg: var(--color-sand-100);
-  --color-surface: #FFFFFF;
-  --color-surface-2: var(--color-sand-200);
-  --color-surface-inverse: var(--color-navy-900);
-  --color-text: #0F1B2D;
-  --color-text-2: #4A5568;      /* 7.2:1 on white */
-  --color-text-3: #5B6573;      /* 5.3:1 on bg, 4.9:1 on surface-2; meta only */
-  --color-text-inverse-2: #B9C2D0; /* 9.6:1 on navy-900 */
-  --color-text-inverse: #F6F1E9;
-  --color-line: var(--color-sand-300);
-  --color-line-strong: #C9BDA8;
-  --color-accent: var(--color-orange-500);
-  --color-accent-hover: var(--color-orange-600);
-  --color-on-accent: var(--color-navy-900);
-  --color-focus: #1F5FAD;
-  --color-focus-inverse: #F6F1E9; /* focus ring on navy surfaces */
+  --color-bg: var(--color-parchment);
+  --color-surface: var(--color-white);
+  --color-surface-2: var(--color-mist);
+  --color-surface-subtle: var(--color-pearl);
+  --color-surface-inverse: var(--color-charcoal);
+  --color-surface-inverse-2: var(--color-pine);   /* hover and current item on dark */
+  --color-text: var(--color-charcoal);            /* 14.9:1 on white */
+  --color-text-2: #44514A;                        /* 8.3:1 on white */
+  --color-text-3: #4F5B55;                        /* 6.5:1 on bg, 5.9:1 on mist; meta only */
+  --color-text-inverse: #F5F7F6;
+  --color-text-inverse-2: #B9C7BE;                /* 8.5:1 on charcoal */
+  --color-line: var(--color-hairline);
+  --color-line-strong: #7E9187;                   /* input and control borders, >= 3:1 on white */
+  --color-data: var(--color-granite);             /* avatars, planned bars, neutral chart series */
 
-  /* Color: semantic, also used for review-rule severity */
+  /* Interactive: one action colour */
+  --color-accent: var(--color-granite);           /* primary buttons, links, current tab, progress */
+  --color-accent-hover: var(--color-pine);
+  --color-on-accent: var(--color-white);          /* 6.8:1 on granite */
+  --color-accent-subtle: var(--color-celadon-50);
+  --color-accent-on-dark: var(--color-celadon);   /* current-page marker and brand mark on dark */
+  --color-focus: var(--color-granite);            /* 2px ring, >= 3:1 on every light surface */
+  --color-focus-inverse: var(--color-celadon);
+
+  /* Color: semantic, also used for review-rule severity. Not accents. */
   --color-info: #1F5FAD;        --color-info-bg: #E6EEF8;      /* severity: info */
   --color-warn: #8A5A00;        --color-warn-bg: #FFF1D6;      /* severity: warn */
   --color-stop: #B42318;        --color-stop-bg: #FDE7E4;      /* severity: needs-approval, errors */
-  --color-ok: #1E7B4B;          --color-ok-bg: #E3F4EA;        /* approved, success */
+  --color-ok: var(--color-pine); --color-ok-bg: #E4F4EA;       /* approved, success: the brand green doubles as success */
 
-  /* Type: one family for both scripts; Western digits everywhere */
+  /* Type: one family for both scripts; Western digits everywhere.
+     SF Pro is Apple's licensed system font and is not bundled. IBM Plex Sans Arabic covers Arabic and Latin. */
   --font-sans: "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
-  --text-xs: 0.75rem;    /* 12 */
-  --text-sm: 0.8125rem;  /* 13 */
-  --text-md: 0.9375rem;  /* 15, body */
-  --text-lg: 1.125rem;   /* 18 */
-  --text-xl: 1.375rem;   /* 22 */
-  --text-2xl: 1.75rem;   /* 28 */
-  --leading-tight: 1.35;
-  --leading-body: 1.75;  /* Arabic needs room for marks */
-  --weight-regular: 400; --weight-medium: 500; --weight-semibold: 600; --weight-bold: 700;
+  --text-xs: 0.75rem;    /* 12, fine print */
+  --text-sm: 0.875rem;   /* 14, captions, tables, buttons */
+  --text-md: 1.0625rem;  /* 17, body */
+  --text-lg: 1.3125rem;  /* 21, tagline, card titles */
+  --text-xl: 1.75rem;    /* 28, page titles */
+  --text-2xl: 2.5rem;    /* 40, display: empty states and hero only */
+  --leading-tight: 1.2;
+  --leading-body: 1.7;   /* Arabic needs room for marks */
+  --leading-body-latin: 1.47;
+  --tracking-display-latin: -0.01em; /* tight headlines, Latin only: tracking breaks Arabic joining */
+  --weight-regular: 400; --weight-semibold: 600; --weight-bold: 700; /* no 500 */
 
-  /* Space: 4 px base */
+  /* Space: 4 px base, 8 px rhythm. Named by purpose below. */
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
-  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-20: 80px;
+  --space-page: var(--space-8);      /* page padding */
+  --space-section: var(--space-10);  /* between sections */
+  --space-card: var(--space-6);      /* inside cards */
 
-  /* Radius */
-  --radius-1: 6px; --radius-2: 10px; --radius-3: 14px; --radius-pill: 999px;
+  /* Radius: utility 8, inputs 11, cards 18, pills for actions */
+  --radius-1: 8px; --radius-2: 11px; --radius-3: 18px; --radius-pill: 9999px;
 
-  /* Elevation */
-  --shadow-1: 0 1px 2px rgba(15, 27, 45, 0.08);
-  --shadow-2: 0 4px 12px rgba(15, 27, 45, 0.10);
-  --shadow-3: 0 12px 32px rgba(15, 27, 45, 0.18);
+  /* Elevation: flat UI. Hairlines, not shadows. One soft shadow for floating layers only (modal, toast, popover). */
+  --shadow-float: 0 12px 40px rgba(33, 41, 34, 0.16);
+  --blur-bar: saturate(180%) blur(20px);
 
-  /* Motion */
+  /* Motion: short and quiet; press state on every pressable */
   --duration-fast: 120ms; --duration-base: 200ms; --duration-slow: 320ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --press-scale: 0.97;
 
   /* Layout */
   --touch-min: 44px;
   --sidebar-width: 248px;
+  --topbar-height: 52px;
   --content-max: 1200px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; --press-scale: 1; }
 }

@@ -138,3 +138,16 @@ Reviewers:
 
 The reviewer's scan of all commits found no secrets. The only credential-like string is the local placeholder `contentos:contentos` from the old Docker setup, which is now gone from .env.example and config.py.
 **Before the first push:** check research/interview-kit/ and research/pilot-blind-test.md for real names. The reviewer did not read them in full.
+
+## Review: design system "Quiet green" (3 Dec 2026)
+Reviewers: code-review skill (low), ui-ux-designer. git status matched before and after; no reviewer edits.
+
+| Sev | Finding | Status |
+|---|---|---|
+| MAJOR | Mobile current-page marker used Granite on Charcoal (about 2.2:1, below 3:1) | Confirmed, fixed: uses accent-on-dark (Celadon) |
+| MAJOR | Frosted top bar had no opaque fallback without backdrop-filter | Confirmed, fixed: opaque base, blur inside @supports |
+| MINOR | Raw #FFFFFF and #000 in .btn-approve and .video | Fixed with tokens |
+| MINOR | Press transition only on .btn | Fixed for chip, tab, language switch |
+| MINOR | Swatch labels in preview.html without bdi | Fixed |
+| MINOR | ADR 0004 understated Celadon uses and the check claim | Fixed |
+| - | code-review: no findings | - |

@@ -24,7 +24,7 @@
 @media (max-width: 860px) { .side-by-side { grid-template-columns: 1fr; } }
 .weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
 @media (max-width: 860px) { .weeks { grid-template-columns: 1fr 1fr; } }
-.week.drop-over { border-color: var(--color-accent); background: var(--color-orange-100); }
+.week.drop-over { border-color: var(--color-accent); background: var(--color-accent-subtle); }
 .source-tag { font-size: var(--text-xs); color: var(--color-text-3); }
 .phone-wrap { padding: var(--space-6) var(--space-4); }
 @media (max-width: 480px) { .phone-wrap { padding: var(--space-2) 0 0; } }
