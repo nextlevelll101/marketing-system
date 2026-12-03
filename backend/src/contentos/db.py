@@ -20,7 +20,10 @@ class Base(DeclarativeBase):
 
 
 def make_engine(url: str | None = None):
-    return create_engine(url or get_settings().database_url, pool_pre_ping=True)
+    url = url or get_settings().database_url
+    if not url:
+        raise RuntimeError("DATABASE_URL is not set. Put the hosted Postgres connection string in backend/.env.")
+    return create_engine(url, pool_pre_ping=True)
 
 
 _engine = None

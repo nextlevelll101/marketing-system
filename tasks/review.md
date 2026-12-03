@@ -119,3 +119,22 @@ Verification:
 - Backend: 6 passed, and 1 migration test skipped (no Postgres yet).
 - Frontend: 43 tests pass; lint and build are clean.
 - Browser: ar and en at desktop and 375px, with no overflow; the frontend reaches the backend through the proxy.
+
+## Hosting switch review (Vercel and hosted Postgres), 3 Dec 2026
+
+Reviewers:
+- the code-review skill (low effort): no findings;
+- security-engineer: approved with 5 minors.
+
+`git status --porcelain` was the same before and after the reviews.
+
+| # | Finding | Check | Status |
+|---|---|---|---|
+| 1 | The test-database guard misses Neon's "-pooler" host for the same database | Confirmed | **Fixed.** The host is normalised before comparing (test) |
+| 2 | Only one file is guarded; a dev database put in TEST_DATABASE_URL by mistake would be wiped | Confirmed | **Fixed.** The test database name must contain "test" (test). The ADR says TEST_DATABASE_URL is never set in Vercel |
+| 3 | `.vercelignore` matches only `backend/.env` | Confirmed | **Fixed.** Now `backend/.env*` |
+| 4 | API docs are public on preview URLs | Confirmed | **Fixed.** Off unless CONTENTOS_API_DOCS is set (test). The ADR asks the user to turn on Deployment Protection |
+| 5 | No CSP or HSTS on frontend routes | Confirmed, nothing to exploit yet | **Deferred** to the first screen that renders client or AI text (ADR 0003) |
+
+The reviewer's scan of all commits found no secrets. The only credential-like string is the local placeholder `contentos:contentos` from the old Docker setup, which is now gone from .env.example and config.py.
+**Before the first push:** check research/interview-kit/ and research/pilot-blind-test.md for real names. The reviewer did not read them in full.

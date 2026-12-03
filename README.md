@@ -7,24 +7,20 @@ Nothing here is deployed. Competitor material lives only in research/raw/, which
 
 ## Run it locally
 
-You need Python 3.12, Node 22 or later, and Docker (for Postgres only). All commands run from the repo root unless a folder is named.
+You need Python 3.12, Node 22 or later, and a hosted Postgres from Vercel Storage (Neon) with separate dev and test databases (docs/adr/0003-hosting-vercel.md). No Docker. All commands run from the repo root unless a folder is named.
 
 ### First time
-```powershell
-docker compose up -d db
-```
 ```powershell
 cd backend; python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -e ".[dev]"; copy .env.example .env
 ```
 ```powershell
 cd frontend; npm install
 ```
-`backend/.env` is yours to fill in. The app runs without an Anthropic key, using a fake generator that costs nothing.
+`backend/.env` is yours to fill in: `DATABASE_URL` (dev database) and `TEST_DATABASE_URL` (test database). The app runs without an Anthropic key, using a fake generator that costs nothing.
 
 ### Every day
 | What | Command (folder) |
 |---|---|
-| Database | `docker compose up -d db` (root) |
 | Migrate | `.\.venv\Scripts\python.exe -m alembic upgrade head` (backend) |
 | Backend | `.\.venv\Scripts\python.exe -m uvicorn contentos.main:app --app-dir src --host 127.0.0.1 --port 8000 --reload` (backend) |
 | Frontend | `npm run dev` (frontend), then open http://127.0.0.1:5173 |
@@ -32,4 +28,5 @@ cd frontend; npm install
 | Frontend tests | `npm test` (frontend) |
 | Lint | `npm run lint` (frontend) |
 | Typecheck and build | `npm run build` (frontend) |
+| Deploy | Vercel builds from GitHub. Feature branches get preview URLs; main is production and is merged only when the owner says so |
 | Pack check | `python -I -B tools/check_pack.py packs/fitness/pack.json` (root) |

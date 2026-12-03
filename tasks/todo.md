@@ -57,7 +57,11 @@ Branch stage-4-validation.
 - [x] docs/adr/0002-stack.md (proposed)
 - [x] User's OK on this plan (3 Dec 2026)
 - [x] Slice 0 skeleton (commit 19f4318). Reviewed; findings fixed (tasks/review.md). Still open: Postgres. Docker is blocked by lean-ctx, and the `postgres:17` download needs the user's OK. Until then the migration test is skipped
-- [ ] Slice 1 agency accounts (needs Postgres)
+- [x] Hosting switch (3 Dec 2026, user: "Yes, switch"): Docker dropped; Vercel plus hosted Postgres (docs/adr/0003-hosting-vercel.md), with vercel.json, api/index.py and requirements.txt
+- [ ] User: create a private GitHub repo and send the URL; create the Vercel project from it; add Postgres in Vercel Storage (dev, test and production databases); put DATABASE_URL and TEST_DATABASE_URL in backend/.env and in the Vercel env vars
+- [ ] Me: add the remote and push the feature branches only (never main without the user's word); check the first preview deploy
+- [ ] Decide before slice 5: streaming or a background job for AI generation (Vercel function time limit)
+- [ ] Slice 1 agency accounts (needs the dev and test databases)
 
 Branch `stage-5-build`, cut from `stage-4-validation`. Each slice works end to end in the browser, is written test-first, and ends with the code-review skill plus 2 or 3 lens reviewers, with the report in tasks/review.md.
 
@@ -76,8 +80,8 @@ Branch `stage-5-build`, cut from `stage-4-validation`. Each slice works end to e
 Not in the MVP (Gate 1): calendar, publishing, video review, client portal, inbox, tasks.
 
 Needs the user:
-- an OK to download the `postgres:17` Docker image (from Docker Hub; the exact size is confirmed before pulling);
-- `lean-ctx allow` lines for any blocked commands (npm, npx, docker);
+- the GitHub, Vercel and database steps above (superseded the Docker plan);
+- `lean-ctx allow` lines for any blocked commands;
 - the Anthropic key in `backend/.env` only when they want real generation.
 
 ## Open questions for the next gate

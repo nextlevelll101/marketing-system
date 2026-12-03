@@ -1,7 +1,7 @@
-"""Runs only when a test database is reachable (TEST_DATABASE_URL).
+"""Runs only when a test database is set (TEST_DATABASE_URL in backend/.env or the environment).
 
 Without it these tests are skipped with a visible reason, never passed silently.
-Start one with `docker compose up -d db` (see README).
+A URL equal to DATABASE_URL is refused (see safe_test_database_url).
 """
 import os
 
@@ -10,8 +10,11 @@ from alembic import command
 from alembic.config import Config
 from sqlalchemy import create_engine, inspect, text
 
-URL = os.environ.get("TEST_DATABASE_URL")
-pytestmark = pytest.mark.skipif(not URL, reason="TEST_DATABASE_URL not set: no Postgres for migration tests")
+from contentos.config import Settings, safe_test_database_url
+
+_s = Settings()
+URL = safe_test_database_url(_s.test_database_url, _s.database_url)
+pytestmark = pytest.mark.skipif(not URL, reason="TEST_DATABASE_URL not set: no test database for migration tests")
 
 
 def alembic_cfg():

@@ -1,0 +1,9 @@
+# Runtime deps for the Vercel Python function. Keep in step with backend/pyproject.toml
+# (backend/tests/test_vercel_entry.py fails when they differ).
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
+alembic==1.20.1
+pydantic==2.14.4
+pydantic-settings==2.16.3

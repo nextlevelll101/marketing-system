@@ -48,11 +48,11 @@ Decided at Gate 1 (2 Dec 2026): the MVP is a script and planning layer that sits
 - Don't copy PaceHaus code, copy, names (for example Juno, Brand Brain) or layouts. See the do-not-copy list in research/pacehaus-teardown.md.
 
 ## Commands
-Stack: React + Vite (frontend/), FastAPI (backend/), Postgres in Docker (docs/adr/0002-stack.md). Full table in README.md.
+Stack: React + Vite (frontend/), FastAPI (backend/, served on Vercel from api/index.py), hosted Postgres from Vercel Storage (docs/adr/0002-stack.md, 0003-hosting-vercel.md). No Docker. Full table in README.md.
 - Backend tests: `cd backend; .\.venv\Scripts\python.exe -m pytest`
 - Backend dev: `cd backend; .\.venv\Scripts\python.exe -m uvicorn contentos.main:app --app-dir src --host 127.0.0.1 --port 8000 --reload`
 - Frontend: `cd frontend; npm test`, `npm run lint`, `npm run build` (typecheck plus build), `npm run dev`
-- Database: `docker compose up -d db`, then `cd backend; .\.venv\Scripts\python.exe -m alembic upgrade head`
+- Database: set DATABASE_URL and TEST_DATABASE_URL in backend/.env (the user does this), then `cd backend; .\.venv\Scripts\python.exe -m alembic upgrade head`
 - End-to-end: not set up yet (slice 8)
 
 ## Environment
