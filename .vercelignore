@@ -1,6 +1,10 @@
 # Not needed to build or run the app; keeps research and drafts out of deployments.
 research/
-prototype/
+prototype/*
+!prototype/index.html
+!prototype/app.js
+!prototype/data.js
+!prototype/prototype.css
 design/
 evals/
 tasks/

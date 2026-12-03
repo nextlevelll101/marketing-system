@@ -58,9 +58,46 @@ Branch stage-4-validation.
 - [x] User's OK on this plan (3 Dec 2026)
 - [x] Slice 0 skeleton (commit 19f4318). Reviewed; findings fixed (tasks/review.md). Still open: Postgres. Docker is blocked by lean-ctx, and the `postgres:17` download needs the user's OK. Until then the migration test is skipped
 - [x] Hosting switch (3 Dec 2026, user: "Yes, switch"): Docker dropped; Vercel plus hosted Postgres (docs/adr/0003-hosting-vercel.md), with vercel.json, api/index.py and requirements.txt
-- [ ] User: create a private GitHub repo and send the URL; create the Vercel project from it; add Postgres in Vercel Storage (dev, test and production databases); put DATABASE_URL and TEST_DATABASE_URL in backend/.env and in the Vercel env vars
-- [ ] Me: add the remote and push the feature branches only (never main without the user's word); check the first preview deploy
+- [x] GitHub repo (public by the user's choice, 3 Dec 2026): https://github.com/nextlevelll101/marketing-system; all feature branches pushed, default branch stage-5-build
+- [ ] User: create the Vercel project from it; add Postgres in Vercel Storage (dev, test and production databases); put DATABASE_URL and TEST_DATABASE_URL in backend/.env and in the Vercel env vars
+- [x] Me: remote added, feature branches pushed (3 Dec 2026). Vercel project import started; waiting on the user's email verification code
 - [ ] Decide before slice 5: streaming or a background job for AI generation (Vercel function time limit)
+
+### Plan (proposed 3 Dec 2026, waiting for the user's OK): real system takes the prototype's screens
+User: "Change the real system to the prototype and make sure the prototype is the same as the real system and put fake data in the prototype while the real data keep it in the system."
+
+What changes:
+1. **UI port (slice 0.5).** Every MVP screen in prototype/app.js becomes a React route in frontend/: Home (S1), Clients and the new-client wizard (S2), Pack view, Month plan (S4), Script Studio (S5), Approval path and export (S6), Review by link (S7, /r/:token), Settings. Same markup classes from design-system/components.css, the same Arabic and English copy (moved into messages.ts), and every state (loading, empty, error, long Arabic).
+2. **Data rule.** The prototype keeps its fake data (prototype/data.js) and gets a visible "Demo, sample data" banner. The real system never imports data.js: each screen reads from the API through frontend/src/api/client.ts. A test fails if anything under frontend/src imports from prototype/.
+3. **Until the database exists** the API answers 503 "database not connected" for client, plan and script routes, and each screen shows an empty state that says so. The only real data shown before then is the Fitness pack (pillars, formats, rules), served read-only from packs/fitness/pack.json by a new GET /api/packs/fitness.
+4. **Parity check.** tools/check_parity.py lists the prototype's routes and the React routes and fails if a screen exists in one and not the other. Both keep loading the same tokens.css and components.css.
+5. **Prototype online.** Vercel also serves the prototype at /prototype so people can click the full flow with fake data.
+
+Order after that is unchanged: slice 1 (accounts and login) comes before any real client data, because the site is public. Slices 2 to 7 then fill each ported screen with real data.
+
+Tests first: route render tests in ar and en, the no-prototype-import test, the pack endpoint test, the 503 test, and the parity check. Reviewers: code-review skill, ui-ux-designer, arabic-content-reviewer, security-engineer (new public endpoint).
+Status: approved ("Yes, go ahead"), built, browser-checked in ar (9 routes, no overflow). Reviews and commit pending.
+
+### Plan (proposed 3 Dec 2026, waiting for the user's OK): coach's top words and phrases in the tone step
+User: "انا عايزك هنا تكتب اكتر عشر كلمات و اكتر جمل بيقولها عشان تستخدمهم في كتابة الاسكربتات" (in the tone step).
+1. **Real system (wizard step 4).** When consent is ticked and captions are pasted, count them in the browser, no AI and no credits: the 10 most used words (Arabic normalised: alef forms, taa marbuta, tashkeel and tatweel removed; a short Egyptian stop-word list; numbers and links dropped) and the 5 most repeated phrases (2 to 4 words, said at least twice). Shown as "أكتر 10 كلمات بيقولها" and "جمل بيكررها", each with its count. Links are not fetched (no scraping, no Instagram login); the screen says only pasted text is counted.
+2. **Saved with the client.** The tone payload sends topWords and topPhrases; the agency can remove any word before saving. Script Studio (slice 5) puts them in the generation prompt as "use these naturally, do not force them".
+3. **Prototype.** The tone preview card gets the same two lists with sample words from data.js, under the demo banner.
+4. **Without consent** nothing is counted or shown.
+Tests first: the counter (normalisation, stop words, ties, empty text, English mixed in, links ignored) and the wizard showing both lists only after consent. Reviewers: code-review, arabic-content-reviewer, ui-ux-designer.
+
+Status: approved ("أيوه، نفّذ"), built test-first, browser-checked in the real system (ar, 1280 and 375 px) and the prototype. Reviews running.
+
+### Plan (proposed 3 Dec 2026, waiting for the user's OK and the account list): pillar shares from competitor accounts
+User: "انا عايز النسب دي تبقا بناء علي حسابات لمنافسين انا هديهملك تدرسهم و تحلل محتواهم و علي أساس كدا تطلعلي النتايج دي" (the Fitness pack's suggested pillar shares: 35, 25, 20, 20, which today are my estimate, not data).
+1. **Input from the user.** 5 to 10 competitor coach accounts (links), the platform for each, and which one is closest to the client.
+2. **Collect, public pages only.** No login to Instagram or any account. Instagram hides most posts without a login, so for Instagram the user either sends screenshots or exports of the last 30 posts, or I read only what the public page shows. TikTok and YouTube public pages are read in the built-in browser. Raw captions, numbers and screenshots go to research/raw/competitors/ (gitignored); nothing of theirs is copied into the product.
+3. **Classify.** Each post gets one pillar (technique, journey, myths, interviews, or "other"), its format, hook type, and its views, likes and comments where shown. A pillar that shows up often in "other" becomes a proposal for a new pillar, not an automatic one.
+4. **Two numbers per pillar.** What competitors post (share of posts) and what works (share of engagement per post, compared with the account's own median so a big account doesn't dominate). The suggested share is the second one, rounded to 5, with no pillar under 10.
+5. **Write it down.** research/competitor-content.md: accounts, dates, method, per-account table, limits. packs/fitness/pack.json gets the new shares, a `shares_basis` (accounts counted, posts counted, date checked) and version 0.2.0. The pack screen shows "based on N accounts, M posts, checked <date>" in both languages, in the real system and the prototype.
+Limits to say out loud: engagement is not inquiries or sales; 30 posts per account is a small sample; the classification is my judgement and the user should spot-check 10 posts.
+Reviewers: product-strategist, niche-compliance-reviewer, arabic-content-reviewer.
+
 - [ ] Slice 1 agency accounts (needs the dev and test databases)
 
 Branch `stage-5-build`, cut from `stage-4-validation`. Each slice works end to end in the browser, is written test-first, and ends with the code-review skill plus 2 or 3 lens reviewers, with the report in tasks/review.md.

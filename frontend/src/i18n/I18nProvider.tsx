@@ -4,7 +4,13 @@ import { messages, type MessageKey } from './messages'
 export type Lang = 'ar' | 'en'
 const STORAGE_KEY = 'contentos.lang'
 
-type I18n = { lang: Lang; setLang: (l: Lang) => void; t: (key: MessageKey) => string }
+type I18n = {
+  lang: Lang
+  setLang: (l: Lang) => void
+  t: (key: MessageKey) => string
+  /** Picks the current language from bilingual API data (pack text). */
+  pick: (text: { ar: string; en: string } | undefined) => string
+}
 const I18nContext = createContext<I18n | null>(null)
 
 function initialLang(): Lang {
@@ -34,7 +40,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const t = useCallback((key: MessageKey) => messages[key][lang], [lang])
-  const value = useMemo(() => ({ lang, setLang, t }), [lang, setLang, t])
+  const pick = useCallback((text: { ar: string; en: string } | undefined) => (text ? text[lang] : ''), [lang])
+  const value = useMemo(() => ({ lang, setLang, t, pick }), [lang, setLang, t, pick])
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
 

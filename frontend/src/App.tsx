@@ -1,93 +1,23 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useEffect, useRef, type RefObject } from 'react'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { apiGet } from './api/client'
-import { I18nProvider, useI18n, type Lang } from './i18n/I18nProvider'
-import type { MessageKey } from './i18n/messages'
+import { I18nProvider, useI18n } from './i18n/I18nProvider'
+import { LangSwitch } from './LangSwitch'
+import { NewClient } from './pages/NewClient'
+import { PackPage } from './pages/Pack'
+import { Review } from './pages/Review'
+import { Settings } from './pages/Settings'
+import { Approval, Home, Plan, Studio } from './pages/Work'
+import { NAV, REVIEW_ROUTE } from './routes'
+import { PROTOTYPE_URL } from './ui'
 
-const NAV: { to: string; label: MessageKey }[] = [
-  { to: '/', label: 'nav.home' },
-  { to: '/clients', label: 'nav.clients' },
-  { to: '/plan', label: 'nav.plan' },
-  { to: '/studio', label: 'nav.studio' },
-  { to: '/reviews', label: 'nav.reviews' },
-]
-
-function LangSwitch() {
-  const { lang, setLang, t } = useI18n()
-  const options: { value: Lang; label: string }[] = [
-    { value: 'ar', label: 'عربي' },
-    { value: 'en', label: 'English' },
-  ]
-  return (
-    <div className="lang-switch" role="group" aria-label={t('lang.label')}>
-      {options.map((o) => (
-        <button key={o.value} type="button" lang={o.value} aria-pressed={lang === o.value} onClick={() => setLang(o.value)}>
-          {o.label}
-        </button>
-      ))}
-    </div>
-  )
-}
-
-type Health = 'checking' | 'ok' | 'down'
-
-function HealthBanner() {
-  const { t } = useI18n()
-  const [health, setHealth] = useState<Health>('checking')
-  useEffect(() => {
-    const ac = new AbortController()
-    apiGet<{ status: string }>('/health', ac.signal)
-      .then((r) => setHealth(r.status === 'ok' ? 'ok' : 'down'))
-      .catch((e: unknown) => {
-        if (!(e instanceof DOMException && e.name === 'AbortError')) setHealth('down')
-      })
-    return () => ac.abort()
-  }, [])
-  if (health === 'checking') return <p className="meta" role="status">{t('health.checking')}</p>
-  if (health === 'ok')
-    return (
-      <div className="banner banner-ok" role="status">
-        <p>{t('health.ok')}</p>
-      </div>
-    )
-  return (
-    <div className="banner banner-stop" role="alert">
-      <div>
-        <p><b>{t('health.down')}</b></p>
-        <p>{t('health.downHelp')}</p>
-      </div>
-    </div>
-  )
-}
-
-function Home() {
-  const { t } = useI18n()
-  return (
-    <>
-      <div className="page-header">
-        <div>
-          <h1>{t('home.title')}</h1>
-          <p>{t('home.sub')}</p>
-        </div>
-      </div>
-      <HealthBanner />
-    </>
-  )
-}
-
-function Soon({ title }: { title: MessageKey }) {
-  const { t } = useI18n()
-  return (
-    <>
-      <div className="page-header">
-        <h1>{t(title)}</h1>
-      </div>
-      <div className="empty">
-        <h2>{t('soon.title')}</h2>
-        <p>{t('soon.body')}</p>
-      </div>
-    </>
-  )
+const PAGES: Record<string, () => React.JSX.Element> = {
+  '/': Home,
+  '/clients/new': NewClient,
+  '/packs/fitness': PackPage,
+  '/plan': Plan,
+  '/studio': Studio,
+  '/approval': Approval,
+  '/settings': Settings,
 }
 
 function NotFound() {
@@ -141,6 +71,9 @@ function Shell() {
               {t(n.label)}
             </NavLink>
           ))}
+          <a className="nav-link nav-demo" href={PROTOTYPE_URL}>
+            {t('nav.demo')}
+          </a>
         </nav>
         <div className="main-col">
           <div className="topbar">
@@ -148,10 +81,10 @@ function Shell() {
           </div>
           <main className="page" id="main" tabIndex={-1} ref={mainRef}>
             <Routes>
-              <Route path="/" element={<Home />} />
-              {NAV.filter((n) => n.to !== '/').map((n) => (
-                <Route key={n.to} path={n.to} element={<Soon title={n.label} />} />
-              ))}
+              {NAV.map((n) => {
+                const Page = PAGES[n.to] ?? NotFound
+                return <Route key={n.to} path={n.to} element={<Page />} />
+              })}
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
@@ -165,7 +98,10 @@ export default function App() {
   return (
     <I18nProvider>
       <BrowserRouter>
-        <Shell />
+        <Routes>
+          <Route path={REVIEW_ROUTE.to} element={<Review />} />
+          <Route path="*" element={<Shell />} />
+        </Routes>
       </BrowserRouter>
     </I18nProvider>
   )

@@ -2,14 +2,15 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm --prefix frontend ci",
-  "buildCommand": "npm --prefix frontend run build",
+  "buildCommand": "npm --prefix frontend run build && node frontend/scripts/copy-prototype.mjs",
   "outputDirectory": "frontend/dist",
   "functions": {
     "api/index.py": { "includeFiles": "{backend/src/**,packs/**}" }
   },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index" },
-    { "source": "/((?!api/).*)", "destination": "/index.html" }
+    { "source": "/prototype", "destination": "/prototype/index.html" },
+    { "source": "/((?!api/|prototype/|design-system/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

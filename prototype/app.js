@@ -3,6 +3,19 @@
 (function () {
   "use strict";
   var D = window.DATA;
+
+  // Sample counts of the coach's most used words and repeated phrases (the real system counts pasted captions).
+  function toneCountCard() {
+    function list(title, items) {
+      return '<h3 class="tone-head">' + title + '</h3><ul class="chips tone-list" aria-label="' + title + '">' + items.map(function (w) {
+        return '<li class="chip"><bdi dir="auto">' + w[0] + '</bdi><span class="badge">' + w[1] + '</span></li>';
+      }).join("") + '</ul>';
+    }
+    return '<div class="card stack" style="margin-block-start:16px">' +
+      list(T("أكتر الكلمات اللي بتتكرر", "Most used words"), D.toneCount.words) +
+      list(T("جمل بتتكرر", "Repeated phrases"), D.toneCount.phrases) +
+      '<p class="meta">' + T("بنعدّ الكلام الملزوق بس. الروابط مش بتتفتح. استوديو السكريبت هيستخدمهم في الكتابة في مكانهم.", "Only pasted text is counted. Links are not opened. Script Studio will use these naturally when writing.") + '</p></div>';
+  }
   var S = {
     lang: localStorage.getItem("cos-lang") || "ar",
     segment: "beginners", compare: "busy", dialect: "egyptian", fixed: {},
@@ -73,7 +86,12 @@
     return '<div class="app"><nav class="sidebar" aria-label="' + T("التنقل", "Navigation") + '"><div class="brand"><span class="brand-mark">C</span>ContentOS</div>' +
       '<div class="nav-section">' + L(D.agency.name) + '</div>' + nav + '</nav>' +
       '<div class="main-col"><div class="topbar"><span class="muted">' + L(D.user.name) + ' · ' + L(D.user.role) + '</span><span class="spacer"></span>' + credits() + langSwitch() + '</div>' +
-      '<main class="page" id="main" tabindex="-1">' + body + '</main></div></div>';
+      '<main class="page" id="main" tabindex="-1">' + demoBanner() + body + '</main></div></div>';
+  }
+  /* The prototype runs on sample data only; the real system (frontend/) never loads data.js. */
+  function demoBanner() {
+    return '<div class="banner banner-warn demo-banner" role="note"><p><b>' + T("نسخة تجريبية ببيانات وهمية.", "Demo with sample data.") + '</b> ' +
+      T("مفيش حاجة بتتحفظ، والأسماء والأرقام متألفة.", "Nothing is saved; names and numbers are made up.") + ' <a href="/">' + T("افتح النظام الحقيقي", "Open the real system") + '</a></p></div>';
   }
   function header(title, sub, actions) {
     return '<header class="page-header"><div><h1>' + title + '</h1>' + (sub ? '<p>' + sub + '</p>' : "") + '</div>' + (actions ? '<div class="row">' + actions + '</div>' : "") + '</header>';
@@ -135,7 +153,7 @@
       body = '<label class="field">' + T("روابط آخر بوستات أو كابشنز ملزوقة", "Links to recent posts, or pasted captions") + '<textarea class="input" rows="5">https://www.instagram.com/p/EXAMPLE1/\nأول يوم ليا في الجيم وأنا مش فاهم أي حاجة 😅 بس قررت أكمل...</textarea></label>' +
         '<label class="row" style="margin-block-start:12px"><input type="checkbox" id="consent"' + (S.consent ? " checked" : "") + '> ' + T("صاحب الحساب وافق إننا نستخدم بوستاته عشان نتعلم نبرته.", "The account owner agreed we can use their posts to learn their tone.") + '</label>' +
         (!S.consent ? '<p class="meta">' + T("من غير الموافقة دي مش هنتعلم النبرة. ممكن تكمّل وتضيفها بعدين.", "Without this consent we won't learn the tone. You can go on and add it later.") + '</p>' :
-        '<div class="card" style="margin-block-start:16px"><b>' + T("نبرة الصوت (معاينة)", "Tone profile (preview)") + '</b><ul class="muted"><li>' + T("جمل قصيرة، بيكلم المتابع بـ\"إنت\"", "Short sentences, talks to the follower as \"you\"") + '</li><li>' + T("هزار خفيف على نفسه", "Light self-deprecating humor") + '</li><li>' + T("بيخلط كلمات جيم إنجليزي: reps, cardio", "Mixes English gym words: reps, cardio") + '</li></ul><span class="meta">' + T("حوالي 2 كريدت", "about 2 credits") + '</span></div>');
+        '<div class="card" style="margin-block-start:16px"><b>' + T("نبرة الصوت (معاينة)", "Tone profile (preview)") + '</b><ul class="muted"><li>' + T("جمل قصيرة، بيكلم المتابع بـ\"إنت\"", "Short sentences, talks to the follower as \"you\"") + '</li><li>' + T("هزار خفيف على نفسه", "Light self-deprecating humor") + '</li><li>' + T("بيخلط كلمات جيم إنجليزي: reps, cardio", "Mixes English gym words: reps, cardio") + '</li></ul><span class="meta">' + T("حوالي 2 كريدت", "about 2 credits") + '</span></div>' + toneCountCard());
     } else {
       body = '<div class="stack"><div class="card spread"><div><b>' + T("الكوتش: أنا (صاحب القناة)", "Coach: me (channel owner)") + '</b><div class="meta">' + T("مراجع متخصص · بالرابط من غير تسجيل", "Expert reviewer · by link, no login") + '</div></div><button class="btn btn-secondary btn-sm" type="button" data-copy="1">' + T("انسخ الرابط", "Copy link") + '</button></div>' +
         '<div class="banner" role="status"><p>' + T("مسار الموافقات في باكدج الفيتنس: لو الكوتش هو نفسه العميل، خطوة العميل بتتدمج مع خطوة الكوتش، فالكوتش بيوافق مرة واحدة بس. شيل العلامة لو العميل شخص تاني.", "The Fitness pack's approval path: when the coach is also the client, the client step merges into the coach step, so the coach approves once. Untick if the client is someone else.") + '</p></div>' +
@@ -294,7 +312,7 @@
     }
     var sticky = (!state && !S.reviewDecision) ? '<div class="phone-sticky"><button class="btn btn-danger" style="flex:1" type="button" data-decide="changes">' + T("طلب تعديل", "Request changes") + '</button><button class="btn btn-approve" style="flex:1" type="button" data-decide="approve">' + T("موافقة", "Approve") + '</button></div>' : "";
     return '<div class="phone-wrap"><div class="row" style="justify-content:center;margin-block-end:12px"><a class="btn btn-ghost btn-sm" href="#/approval">' + ICON_BACK + T("رجوع للبروتوتايب", "Back to prototype") + '</a>' + langSwitch() + '</div>' +
-      '<div class="phone" role="region" aria-label="' + T("شاشة موبايل", "Phone screen") + '"><div class="phone-inner"><div class="spread" style="margin-block-end:12px"><b>' + L(D.agency.name) + '</b><span class="badge badge-niche">' + T("فيتنس", "Fitness") + '</span></div>' + inner + '<div style="block-size:16px"></div></div>' + sticky + '</div>' +
+      '<div class="phone" role="region" aria-label="' + T("شاشة موبايل", "Phone screen") + '"><div class="phone-inner">' + demoBanner() + '<div class="spread" style="margin-block-end:12px"><b>' + L(D.agency.name) + '</b><span class="badge badge-niche">' + T("فيتنس", "Fitness") + '</span></div>' + inner + '<div style="block-size:16px"></div></div>' + sticky + '</div>' +
       '<p class="kbd-note" style="text-align:center">' + T("الهدف: الكوتش يوافق في أقل من دقيقة", "Target: the coach approves in under 1 minute") + '</p></div>';
   }
 

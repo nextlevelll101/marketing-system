@@ -1,5 +1,25 @@
 # Review reports
 
+## Prototype port and tone word counts, 3 Dec 2026
+
+Scope: the real system takes the prototype's MVP screens (real data only), the prototype demo banner, /api/niches and /api/packs/{niche}, and the wizard step 4 word and phrase counts. Branch `stage-5-build`, uncommitted. Reviewers: code-review (low), ui-ux-designer, arabic-content-reviewer, security-engineer. git status was the same before and after; no reviewer changed files.
+
+| Severity | Where | Finding | Verdict | Action |
+|---|---|---|---|---|
+| MAJOR | pages/ToneCount.tsx | Removing a word dropped keyboard focus | Confirmed | Focus moves to the next chip or the heading; a polite status says what was removed (test) |
+| MAJOR | pages/Pack.tsx | Tabs had no roving tabindex or arrow keys | Confirmed | One tab stop; arrow keys follow reading direction, Home and End (test) |
+| MAJOR | tone/countTone.ts | Stop words missed يا، ليا، أي، بقى، خالص and others | Confirmed | Added 30 words (test) |
+| MINOR | tone/countTone.ts | والجيم and الجيم counted apart | Confirmed | Only و before the article is folded, so وجبة and وزن stay (test) |
+| MINOR | tone/countTone.ts | Shadda removed from the shown word | Confirmed | Kept in the shown form, removed in the key (test) |
+| MINOR | messages.ts | روابط and اللينكات on one step; "10" in the title when fewer show; "بشكل طبيعي"; English "repeated twice"; "كابشنز 10" | Confirmed | Copy fixed in the system and prototype |
+| MINOR | pages/Pack.tsx | Source href not scheme-checked; all links named "Source" | Confirmed | safeHttpsUrl; aria-label with the rule id |
+| MINOR | ui.tsx, Review.tsx | Skeleton not announced; no h1 while loading | Confirmed | role=status with hidden text; hidden h1 |
+| MINOR | main.py | Placeholder routes have no auth | Plausible later | Auth and scoping land with the real handlers (slice 1 and 6) |
+| MINOR | vercel.json | No CSP on the SPA and /prototype | Plausible | Deferred to slice 1 with the login work |
+| MINOR | inline px spacing, wizard error focus | Token drift; error not focused | Confirmed | Deferred; tone card uses a token |
+
+Checks after fixes: 308 frontend tests, lint clean, build, backend pytest, check_parity (8 screens), check_tokens.
+
 ## Stage 3 design review, 2 Dec 2026
 
 Scope: design-system/ and prototype/ on branch `stage-3-design` (commit f1d724b plus the uncommitted handoff).

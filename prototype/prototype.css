@@ -40,3 +40,8 @@
 .later-note { border: 1px dashed var(--color-line-strong); border-radius: var(--radius-2); padding: var(--space-2) var(--space-3); font-size: var(--text-sm); color: var(--color-text-2); margin-block-end: var(--space-4); }
 .error-box { text-align: center; padding: var(--space-8); }
 .long-text { overflow-wrap: anywhere; }
+.demo-banner { margin-block-end: var(--space-4); }
+
+.tone-head { font-size: var(--text-sm); margin: 0; }
+.tone-list { list-style: none; padding: 0; margin: 0; }
+.tone-list .chip { cursor: default; }

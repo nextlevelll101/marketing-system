@@ -8,3 +8,12 @@
 .skip-link:focus { transform: none; }
 /* main only takes focus from code (skip link, navigation); no ring around the whole page. */
 #main:focus { outline: none; }
+/* Link to the clickable prototype, set apart from the real screens. */
+.nav-demo { margin-block-start: auto; opacity: 0.85; font-size: var(--text-xs); }
+
+.tone-head { font-size: var(--text-sm); margin: 0; }
+.tone-list { list-style: none; padding: 0; margin: 0; }
+.tone-list .chip { cursor: default; }
+.tone-remove { font: inherit; border: 0; background: transparent; color: var(--color-text-2); cursor: pointer; min-inline-size: 24px; min-block-size: 24px; border-radius: var(--radius-pill); }
+.tone-remove:hover, .tone-remove:focus-visible { background: var(--color-surface-2); color: var(--color-text); }
+.tone-card { margin-block-start: var(--space-4); }

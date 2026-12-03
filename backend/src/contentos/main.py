@@ -3,6 +3,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from contentos.config import get_settings
+from contentos.packs import NICHES, load_pack
 
 # The API serves JSON only, so the strictest policy fits: nothing may load from it.
 SECURITY_HEADERS = {
@@ -38,6 +39,30 @@ def create_app() -> FastAPI:
     @app.get("/api/health")
     def health():
         return {"status": "ok"}
+
+    @app.get("/api/niches")
+    def niches():
+        return NICHES
+
+    @app.get("/api/packs/{niche}")
+    def pack(niche: str):
+        view = load_pack(niche)
+        if view is None:
+            raise StarletteHTTPException(404, "pack_not_found")
+        return view
+
+    def needs_database() -> None:
+        """Client, plan, script and review data live in Postgres only; there is no sample data here."""
+        if not get_settings().database_url:
+            raise StarletteHTTPException(503, "database_not_connected")
+        raise StarletteHTTPException(501, "not_built_yet")
+
+    for path, methods in (
+        ("/api/agency", ["GET"]),
+        ("/api/clients", ["GET", "POST"]),
+        ("/api/review/{token}", ["GET"]),
+    ):
+        app.add_api_route(path, needs_database, methods=methods, include_in_schema=False)
 
     return app
 
