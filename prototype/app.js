@@ -108,12 +108,25 @@
     ["video", "S8", "مراجعة الفيديو (بعدين)", "Video review (later)", "out"], ["portal", "S9", "بوابة العميل (مش مخططة)", "Client portal (not planned)", "out"],
     ["report", "S10", "تقرير الشهر (بعدين)", "Month report (later)", "out"]
   ];
+  // Sidebar groups, in the order the work flows; the real system uses the same first three.
+  var NAV_GROUPS = [
+    [T("الشغل اليومي", "Daily work"), ["home", "plan", "studio", "approval", "review"]],
+    [T("العملاء", "Clients"), ["new-client", "pack"]],
+    [T("الحساب", "Account"), ["settings"]],
+    [T("للعرض بس", "Demo only"), ["states"]],
+    [T("مش في الـMVP", "Not in the MVP"), ["video", "portal", "report"]]
+  ];
   function shell(route, body) {
-    var nav = NAV.map(function (n, i) {
-      return (n[4] && !NAV[i - 1][4] ? '<div class="nav-section">' + T("مش في الـMVP", "Not in the MVP") + '</div>' : "") + '<a class="nav-link" href="#/' + n[0] + '"' + (n[0] === route ? ' aria-current="page"' : "") + '><span class="screen-tag">' + n[1] + '</span> ' + T(n[2], n[3]) + '</a>';
+    var byId = {};
+    NAV.forEach(function (n) { byId[n[0]] = n; });
+    var nav = NAV_GROUPS.map(function (g, gi) {
+      return '<div class="nav-group" role="group" aria-labelledby="nav-g' + gi + '"><div class="nav-section" id="nav-g' + gi + '">' + g[0] + '</div>' + g[1].map(function (id) {
+        var n = byId[id];
+        return '<a class="nav-link" href="#/' + n[0] + '"' + (n[0] === route ? ' aria-current="page"' : "") + '><span class="screen-tag">' + n[1] + '</span> ' + T(n[2], n[3]) + '</a>';
+      }).join("") + '</div>';
     }).join("");
     return '<div class="app"><nav class="sidebar" aria-label="' + T("التنقل", "Navigation") + '"><div class="brand"><span class="brand-mark">C</span>ContentOS</div>' +
-      '<div class="nav-section">' + L(D.agency.name) + '</div>' + nav + '</nav>' +
+      nav + '</nav>' +
       '<div class="main-col"><div class="topbar"><span class="muted">' + L(D.user.name) + ' · ' + L(D.user.role) + '</span><span class="spacer"></span>' + credits() + '</div>' +
       '<main class="page" id="main" tabindex="-1">' + body + '</main></div></div>';
   }
@@ -127,6 +140,11 @@
   }
 
   /* ---------- S1 Agency home ---------- */
+  // One shape for every stat tile: label, number, and a note or a link.
+  function stat(label, value, foot, href) {
+    return '<div class="card stat"><span class="stat-label" title="' + label + '">' + label + '</span><b>' + value + '</b>' +
+      (href ? '<a class="stat-foot" href="' + href + '">' + foot + '</a>' : '<span class="stat-foot">' + foot + '</span>') + '</div>';
+  }
   function home(state) {
     if (state === "empty") return header(T("صباح الخير يا سارة", "Good morning, Sara")) +
       '<div class="empty"><h3>' + T("لسه مفيش عملاء", "No clients yet") + '</h3><p>' + T("ضيف أول عميل واختار تخصصه، والباكدج بتتحمل لوحدها.", "Add your first client and pick their niche; the pack loads itself.") + '</p><a class="btn btn-primary" href="#/new-client">' + T("ضيف عميل", "Add a client") + '</a></div>';
@@ -134,21 +152,21 @@
     if (state === "error") return header(T("صباح الخير يا سارة", "Good morning, Sara")) + errorBox();
     var rows = D.clients.map(function (c) {
       var m = c.month, tot = Math.max(m.ideas, 1), n = niche(c.niche);
-      return '<div class="card client-row"><div class="row"><span class="avatar avatar-lg" aria-hidden="true">' + esc(c.name[S.lang].charAt(0)) + '</span><div><b>' + L(c.name) + '</b><div class="meta"><bdi>' + esc(c.handle) + '</bdi> · ' + T("باكدج ", "pack ") + esc(c.pack) + '</div></div></div>' +
-        '<div><span class="badge badge-niche">' + L(n.name) + '</span></div>' +
-        '<div><div class="progress" aria-hidden="true"><span style="inline-size:' + (m.approved / tot * 100) + '%;background:var(--color-ok)"></span><span style="inline-size:' + (m.waiting / tot * 100) + '%;background:var(--color-warn)"></span><span style="inline-size:' + ((m.scripts - m.approved - m.waiting) / tot * 100) + '%;background:var(--color-data)"></span></div>' +
-        '<div class="meta">' + count(m.ideas, N_IDEA[0], N_IDEA[1]) + ' · ' + count(m.scripts, N_SCRIPT[0], N_SCRIPT[1]) + ' · ' + m.waiting + T(m.waiting === 1 ? " مستني موافقة" : " مستنيين موافقة", " waiting") + ' · ' + m.approved + T(m.approved === 1 ? " اتوافق عليه" : " اتوافق عليهم", " approved") + '</div></div>' +
-        '<div>' + (c.warnings ? '<span class="badge badge-warn">' + count(c.warnings, N_WARN[0], N_WARN[1]) + '</span>' : '<span class="badge badge-ok">' + T("مفيش تنبيهات", "No warnings") + '</span>') + '</div>' +
-        '<a class="btn btn-secondary btn-sm" href="#/plan">' + T("افتح", "Open") + ICON_NEXT + '</a></div>';
+      return '<tr><td><div class="row"><span class="avatar" aria-hidden="true">' + esc(c.name[S.lang].charAt(0)) + '</span><div><b>' + L(c.name) + '</b><div class="meta"><bdi>' + esc(c.handle) + '</bdi> · ' + T("باكدج ", "pack ") + esc(c.pack) + '</div></div></div></td>' +
+        '<td><span class="badge badge-niche">' + L(n.name) + '</span></td>' +
+        '<td class="cell-month"><div class="progress" aria-hidden="true"><span style="inline-size:' + (m.approved / tot * 100) + '%;background:var(--color-ok)"></span><span style="inline-size:' + (m.waiting / tot * 100) + '%;background:var(--color-warn)"></span><span style="inline-size:' + ((m.scripts - m.approved - m.waiting) / tot * 100) + '%;background:var(--color-data)"></span></div>' +
+        '<div class="meta">' + count(m.ideas, N_IDEA[0], N_IDEA[1]) + ' · ' + count(m.scripts, N_SCRIPT[0], N_SCRIPT[1]) + ' · ' + m.waiting + T(m.waiting === 1 ? " مستني موافقة" : " مستنيين موافقة", " waiting") + ' · ' + m.approved + T(m.approved === 1 ? " اتوافق عليه" : " اتوافق عليهم", " approved") + '</div></td>' +
+        '<td>' + (c.warnings ? '<span class="badge badge-warn">' + count(c.warnings, N_WARN[0], N_WARN[1]) + '</span>' : '<span class="badge badge-ok">' + T("مفيش تنبيهات", "No warnings") + '</span>') + '</td>' +
+        '<td class="cell-action"><a class="btn btn-secondary btn-sm" href="#/plan" aria-label="' + T("افتح ", "Open ") + L(c.name) + '">' + T("افتح", "Open") + ICON_NEXT + '</a></td></tr>';
     }).join("");
     return header(T("صباح الخير يا سارة", "Good morning, Sara"), T("4 عملاء · 3 حاجات محتاجة انتباهك النهارده.", "4 clients · 3 things need your attention today."), '<a class="btn btn-primary" href="#/new-client">' + T("عميل جديد", "New client") + '</a>') +
       '<div class="grid grid-4 section">' +
-      '<div class="card stat"><span class="muted">' + T("اتوافق عليها ومستنية تتصدّر", "Approved, not exported yet") + '</span><b>' + (S.approved && !S.exported ? 4 : 3) + '</b><a href="#/approval" class="meta">' + T("صدّرها لأداتكم", "Export to your tool") + '</a></div>' +
-      '<div class="card stat"><span class="muted">' + T("مستني الكوتش أو العميل", "Waiting on coach or client") + '</span><b>6</b><span class="meta">' + T("أقدمهم من يومين", "oldest 2 days") + '</span></div>' +
-      '<div class="card stat"><span class="muted">' + T("سكريبتات فيها تنبيهات", "Scripts with warnings") + '</span><b>4</b><a href="#/studio" class="meta">' + T("افتح أول واحد", "Open the first one") + '</a></div>' +
-      '<div class="card stat"><span class="muted">' + T("الكريدت الفاضل", "Credits left") + '</span><b>310</b><span class="meta">' + T("بيتجدد 1 يناير", "renews 1 January") + '</span></div></div>' +
+      stat(T("جاهزة للتصدير", "Ready to export"), S.approved && !S.exported ? 4 : 3, T("صدّرها لأداتكم", "Export to your tool"), "#/approval") +
+      stat(T("مستنية موافقة", "Awaiting approval"), 6, T("أقدمها من يومين", "oldest 2 days")) +
+      stat(T("فيها تنبيهات", "With warnings"), 4, T("افتح أول واحدة", "Open the first one"), "#/studio") +
+      stat(T("الكريدت الفاضل", "Credits left"), 310, T("بيتجدد 1 يناير", "renews 1 January")) + '</div>' +
       '<div class="banner banner-warn section" role="status"><p>' + T("باور زون: سكريبت فيه صورة قبل وبعد، ومفيش موافقة مكتوبة مسجلة للشخص اللي فيها. مينفعش يتوافق عليه لحد ما الموافقة تتسجل.", "Power Zone: a script uses a before-and-after photo with no written consent on record. It cannot be approved until consent is recorded.") + '</p></div>' +
-      '<section class="section"><div class="spread"><h2>' + T("العملاء · ديسمبر", "Clients · December") + '</h2><div class="legend"><span><i class="dot" style="background:var(--color-ok)"></i> ' + T("اتوافق عليه", "approved") + '</span><span><i class="dot" style="background:var(--color-warn)"></i> ' + T("مستني", "waiting") + '</span><span><i class="dot" style="background:var(--color-data)"></i> ' + T("مسودة", "draft") + '</span></div></div><div class="stack" style="margin-block-start:12px">' + rows + '</div></section>';
+      '<section class="section"><div class="spread"><h2>' + T("العملاء · ديسمبر", "Clients · December") + '</h2><div class="legend"><span><i class="dot" style="background:var(--color-ok)"></i> ' + T("اتوافق عليه", "approved") + '</span><span><i class="dot" style="background:var(--color-warn)"></i> ' + T("مستني", "waiting") + '</span><span><i class="dot" style="background:var(--color-data)"></i> ' + T("مسودة", "draft") + '</span></div></div><div class="table-wrap" style="margin-block-start:12px"><table class="index client-table"><caption class="visually-hidden">' + T("العملاء", "Clients") + '</caption><thead><tr><th scope="col">' + T("العميل", "Client") + '</th><th scope="col">' + T("التخصص", "Niche") + '</th><th scope="col">' + T("شغل الشهر", "This month") + '</th><th scope="col">' + T("التنبيهات", "Warnings") + '</th><th scope="col"><span class="visually-hidden">' + T("إجراءات", "Actions") + '</span></th></tr></thead><tbody>' + rows + '</tbody></table></div></section>';
   }
 
   /* ---------- S2 New client wizard ---------- */

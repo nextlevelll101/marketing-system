@@ -47,3 +47,10 @@
 .tone-list .chip { cursor: default; }
 .ref-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
 .ref-url { font-size: var(--text-sm); overflow-wrap: anywhere; }
+.nav-group { display: flex; flex-direction: column; gap: var(--space-1); }
+@media (max-width: 860px) { .nav-group { flex-direction: row; } }
+.client-table .cell-action { text-align: end; inline-size: 1%; white-space: nowrap; }
+.client-table .cell-month { min-inline-size: 180px; }
+.client-table .cell-month .meta { margin-block-start: var(--space-1); }
+.client-table td:first-child .row { flex-wrap: nowrap; }
+.client-table td:first-child b, .client-table td:first-child .meta { white-space: nowrap; }

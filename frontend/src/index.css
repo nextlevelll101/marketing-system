@@ -9,7 +9,7 @@
 /* main only takes focus from code (skip link, navigation); no ring around the whole page. */
 #main:focus { outline: none; }
 /* Link to the clickable prototype, set apart from the real screens. */
-.nav-demo { margin-block-start: auto; opacity: 0.85; font-size: var(--text-xs); }
+.nav-demo { opacity: 0.85; font-size: var(--text-xs); }
 
 .tone-head { font-size: var(--text-sm); margin: 0; }
 .tone-list { list-style: none; padding: 0; margin: 0; }
@@ -44,3 +44,9 @@
 .error-box { text-align: center; padding: var(--space-8); }
 .wiz-alert { margin-block-start: var(--space-4); }
 .input[aria-invalid="true"] { border-color: var(--color-stop); }
+.nav-group { display: flex; flex-direction: column; gap: var(--space-1); }
+.nav-group:last-child { margin-block-start: auto; }
+@media (max-width: 860px) { .nav-group { flex-direction: row; } .nav-group:last-child { margin-block-start: 0; } }
+.client-table .cell-action { text-align: end; inline-size: 1%; white-space: nowrap; }
+.client-table td:first-child .row { flex-wrap: nowrap; }
+.client-table td:first-child b, .client-table td:first-child .meta { white-space: nowrap; }

@@ -5,14 +5,23 @@ import type { MessageKey } from './i18n/messages'
  * tools/check_parity.py reads this file and prototype/app.js and fails when an MVP screen
  * exists in one and not the other. S7 (review by link) lives outside the shell at /r/:token.
  */
-export const NAV: { to: string; screen: string; label: MessageKey }[] = [
-  { to: '/', screen: 'S1', label: 'nav.home' },
-  { to: '/clients/new', screen: 'S2', label: 'nav.newClient' },
-  { to: '/packs/fitness', screen: 'S3', label: 'nav.pack' },
-  { to: '/plan', screen: 'S4', label: 'nav.plan' },
-  { to: '/studio', screen: 'S5', label: 'nav.studio' },
-  { to: '/approval', screen: 'S6', label: 'nav.approval' },
-  { to: '/settings', screen: 'S11', label: 'nav.settings' },
+export type NavGroup = 'work' | 'clients' | 'account'
+
+/** Sidebar groups, in the order the work flows. The prototype uses the same groups. */
+export const NAV_GROUPS: { id: NavGroup; label: MessageKey }[] = [
+  { id: 'work', label: 'nav.groupWork' },
+  { id: 'clients', label: 'nav.groupClients' },
+  { id: 'account', label: 'nav.groupAccount' },
+]
+
+export const NAV: { to: string; screen: string; label: MessageKey; group: NavGroup }[] = [
+  { to: '/', screen: 'S1', label: 'nav.home', group: 'work' },
+  { to: '/plan', screen: 'S4', label: 'nav.plan', group: 'work' },
+  { to: '/studio', screen: 'S5', label: 'nav.studio', group: 'work' },
+  { to: '/approval', screen: 'S6', label: 'nav.approval', group: 'work' },
+  { to: '/clients/new', screen: 'S2', label: 'nav.newClient', group: 'clients' },
+  { to: '/packs/fitness', screen: 'S3', label: 'nav.pack', group: 'clients' },
+  { to: '/settings', screen: 'S11', label: 'nav.settings', group: 'account' },
 ]
 
 export const REVIEW_ROUTE = { to: '/r/:token', screen: 'S7' }

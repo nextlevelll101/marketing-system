@@ -41,7 +41,7 @@ const NICHES = [
   { id: 'medical', name: { ar: 'دكاترة وعيادات', en: 'Doctors and clinics' }, live: false, note: { ar: 'بايلوت بس', en: 'Pilot only' } },
 ]
 
-type Mode = 'nodb' | 'down'
+type Mode = 'nodb' | 'down' | 'clients'
 function mockApi(mode: Mode = 'nodb') {
   const json = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } })
@@ -51,6 +51,8 @@ function mockApi(mode: Mode = 'nodb') {
     if (url.endsWith('/api/packs/fitness')) return json(PACK)
     if (url.endsWith('/api/niches')) return json(NICHES)
     if (url.endsWith('/api/health')) return json({ status: 'ok' })
+    if (mode === 'clients' && url.endsWith('/api/clients'))
+      return json([{ id: 'c1', name: 'جيم الاختبار', niche: 'fitness', handle: '@test.gym' }])
     return json({ error: 'database_not_connected' }, 503)
   })
   vi.stubGlobal('fetch', fetchMock)
@@ -102,6 +104,19 @@ describe('app shell', () => {
     }
   })
 
+  it('groups the sidebar by job, in the order the work flows', () => {
+    mockApi()
+    render(<App />)
+    const nav = screen.getByRole('navigation', { name: 'التنقل' })
+    const links = (group: string) =>
+      within(within(nav).getByRole('group', { name: group }))
+        .getAllByRole('link')
+        .map((a) => a.textContent)
+    expect(links('الشغل اليومي')).toEqual(['الرئيسية', 'خطة الشهر', 'استوديو السكريبت', 'مسار الموافقات'])
+    expect(links('العملاء')).toEqual(['عميل جديد', 'باكدج الفيتنس'])
+    expect(links('الحساب')).toEqual(['الإعدادات', 'البروتوتايب (بيانات تجريبية)'])
+  })
+
   it('marks the current page, names it in the h1 and tab title, and moves focus to main', async () => {
     mockApi()
     render(<App />)
@@ -131,6 +146,19 @@ describe('real data only', () => {
     render(<App />)
     expect(await screen.findByRole('heading', { name: 'قاعدة البيانات لسه مش متوصلة' })).toBeInTheDocument()
     expect(screen.queryByText(/سارة|استوديو الحركة|باور زون/)).not.toBeInTheDocument()
+  })
+
+  it('lists clients in a table with a header row', async () => {
+    mockApi('clients')
+    render(<App />)
+    const table = await screen.findByRole('table', { name: 'العملاء' })
+    const headers = within(table).getAllByRole('columnheader').map((h) => h.textContent)
+    expect(headers.slice(0, 2)).toEqual(['العميل', 'التخصص'])
+    const row = within(table).getAllByRole('row')[1]!
+    expect(within(row).getByText('جيم الاختبار')).toBeInTheDocument()
+    expect(within(row).getByText('@test.gym')).toBeInTheDocument()
+    expect(within(row).getByText('فيتنس')).toBeInTheDocument()
+    expect(within(row).getByRole('link', { name: 'افتح جيم الاختبار' })).toBeInTheDocument()
   })
 
   it('offers a retry when the server is unreachable', async () => {

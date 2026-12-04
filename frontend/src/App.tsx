@@ -6,7 +6,7 @@ import { PackPage } from './pages/Pack'
 import { Review } from './pages/Review'
 import { Settings } from './pages/Settings'
 import { Approval, Home, Plan, Studio } from './pages/Work'
-import { NAV, REVIEW_ROUTE } from './routes'
+import { NAV, NAV_GROUPS, REVIEW_ROUTE } from './routes'
 import { PROTOTYPE_URL } from './ui'
 
 const PAGES: Record<string, () => React.JSX.Element> = {
@@ -65,14 +65,23 @@ function Shell() {
             <span className="brand-mark" aria-hidden="true">C</span>
             <span lang="en">ContentOS</span>
           </div>
-          {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} end={n.to === '/'} className="nav-link">
-              {t(n.label)}
-            </NavLink>
+          {NAV_GROUPS.map((g) => (
+            <div className="nav-group" role="group" aria-labelledby={`nav-${g.id}`} key={g.id}>
+              <div className="nav-section" id={`nav-${g.id}`}>
+                {t(g.label)}
+              </div>
+              {NAV.filter((n) => n.group === g.id).map((n) => (
+                <NavLink key={n.to} to={n.to} end={n.to === '/'} className="nav-link">
+                  {t(n.label)}
+                </NavLink>
+              ))}
+              {g.id === 'account' ? (
+                <a className="nav-link nav-demo" href={PROTOTYPE_URL}>
+                  {t('nav.demo')}
+                </a>
+              ) : null}
+            </div>
           ))}
-          <a className="nav-link nav-demo" href={PROTOTYPE_URL}>
-            {t('nav.demo')}
-          </a>
         </nav>
         <div className="main-col">
           {/* Language lives in Settings; the bar keeps the frame. */}

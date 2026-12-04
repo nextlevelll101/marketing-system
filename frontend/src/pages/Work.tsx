@@ -38,24 +38,50 @@ export function Home() {
           clients.length === 0 ? (
             <NoClients />
           ) : (
-            <div className="stack">
-              {clients.map((c) => (
-                <div className="card client-row" key={c.id}>
-                  <div className="row">
-                    <span className="avatar avatar-lg" aria-hidden="true">
-                      {c.name.charAt(0)}
-                    </span>
-                    <div>
-                      <b>{c.name}</b>
-                      {c.handle ? (
-                        <div className="meta">
-                          <bdi>{c.handle}</bdi>
+            <div className="table-wrap">
+              <table className="index client-table" aria-labelledby="clients-caption">
+                <caption id="clients-caption" className="visually-hidden">
+                  {t('home.clients')}
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{t('home.colClient')}</th>
+                    <th scope="col">{t('home.colNiche')}</th>
+                    <th scope="col">
+                      <span className="visually-hidden">{t('home.colActions')}</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {clients.map((c) => (
+                    <tr key={c.id}>
+                      <td>
+                        <div className="row">
+                          <span className="avatar" aria-hidden="true">
+                            {c.name.charAt(0)}
+                          </span>
+                          <div>
+                            <b dir="auto">{c.name}</b>
+                            {c.handle ? (
+                              <div className="meta">
+                                <bdi>{c.handle}</bdi>
+                              </div>
+                            ) : null}
+                          </div>
                         </div>
-                      ) : null}
-                    </div>
-                  </div>
-                </div>
-              ))}
+                      </td>
+                      <td>
+                        <span className="badge badge-niche">{c.niche === 'fitness' ? t('niche.fitness') : <bdi>{c.niche}</bdi>}</span>
+                      </td>
+                      <td className="cell-action">
+                        <Link className="btn btn-secondary btn-sm" to="/plan" aria-label={`${t('home.open')} ${c.name}`}>
+                          {t('home.open')}
+                        </Link>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           )
         }
