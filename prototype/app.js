@@ -115,7 +115,7 @@
     return '<div class="app"><nav class="sidebar" aria-label="' + T("التنقل", "Navigation") + '"><div class="brand"><span class="brand-mark">C</span>ContentOS</div>' +
       '<div class="nav-section">' + L(D.agency.name) + '</div>' + nav + '</nav>' +
       '<div class="main-col"><div class="topbar"><span class="muted">' + L(D.user.name) + ' · ' + L(D.user.role) + '</span><span class="spacer"></span>' + credits() + langSwitch() + '</div>' +
-      '<main class="page" id="main" tabindex="-1">' + demoBanner() + body + '</main></div></div>';
+      '<main class="page" id="main" tabindex="-1">' + body + '</main></div></div>';
   }
   /* The prototype runs on sample data only; the real system (frontend/) never loads data.js. */
   function demoBanner() {
@@ -345,7 +345,7 @@
     }
     var sticky = (!state && !S.reviewDecision) ? '<div class="phone-sticky"><button class="btn btn-danger" style="flex:1" type="button" data-decide="changes">' + T("طلب تعديل", "Request changes") + '</button><button class="btn btn-approve" style="flex:1" type="button" data-decide="approve">' + T("موافقة", "Approve") + '</button></div>' : "";
     return '<div class="phone-wrap"><div class="row" style="justify-content:center;margin-block-end:12px"><a class="btn btn-ghost btn-sm" href="#/approval">' + ICON_BACK + T("رجوع للبروتوتايب", "Back to prototype") + '</a>' + langSwitch() + '</div>' +
-      '<div class="phone" role="region" aria-label="' + T("شاشة موبايل", "Phone screen") + '"><div class="phone-inner">' + demoBanner() + '<div class="spread" style="margin-block-end:12px"><b>' + L(D.agency.name) + '</b><span class="badge badge-niche">' + T("فيتنس", "Fitness") + '</span></div>' + inner + '<div style="block-size:16px"></div></div>' + sticky + '</div>' +
+      '<div class="phone" role="region" aria-label="' + T("شاشة موبايل", "Phone screen") + '"><div class="phone-inner"><div class="spread" style="margin-block-end:12px"><b>' + L(D.agency.name) + '</b><span class="badge badge-niche">' + T("فيتنس", "Fitness") + '</span></div>' + inner + '<div style="block-size:16px"></div></div>' + sticky + '</div>' +
       '<p class="kbd-note" style="text-align:center">' + T("الهدف: الكوتش يوافق في أقل من دقيقة", "Target: the coach approves in under 1 minute") + '</p></div>';
   }
 
@@ -381,7 +381,7 @@
 
   /* ---------- S11 Settings ---------- */
   function settings() {
-    return header(T("الإعدادات", "Settings")) +
+    return header(T("الإعدادات", "Settings")) + demoBanner() +
       '<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">' + T("الفريق والمراجعين", "Team and reviewers") + '</button><button class="tab" role="tab" aria-selected="false">' + T("الكريدت", "Credits") + '</button><button class="tab" role="tab" aria-selected="false">' + T("اللغات", "Languages") + '</button></div>' +
       '<div class="grid grid-2"><div class="table-wrap"><table class="index"><thead><tr><th>' + T("الاسم", "Name") + '</th><th>' + T("الدور", "Role") + '</th><th>' + T("النوع", "Type") + '</th></tr></thead><tbody>' +
       D.team.map(function (m) { return '<tr><td>' + L(m.name) + '</td><td>' + L(m.role) + '</td><td>' + (m.kind === "reviewer" ? '<span class="badge badge-ok">' + T("مجاني", "Free") + '</span>' : '<span class="badge">' + T("مقعد", "Seat") + '</span>') + '</td></tr>'; }).join("") + '</tbody></table></div>' +
