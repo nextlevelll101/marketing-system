@@ -66,6 +66,13 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+/** Language lives in Settings, under the Languages tab. */
+async function toEnglish() {
+  await userEvent.click(screen.getByRole('link', { name: 'الإعدادات' }))
+  await userEvent.click(screen.getByRole('tab', { name: 'اللغات' }))
+  await userEvent.click(screen.getByRole('button', { name: 'English' }))
+}
+
 describe('app shell', () => {
   it('starts in Arabic, right to left', async () => {
     mockApi()
@@ -73,12 +80,13 @@ describe('app shell', () => {
     expect(document.documentElement.lang).toBe('ar')
     expect(document.documentElement.dir).toBe('rtl')
     expect(screen.getByRole('navigation', { name: 'التنقل' })).toBeInTheDocument()
+    expect(screen.queryByRole('group', { name: 'لغة الواجهة' })).not.toBeInTheDocument()
   })
 
   it('switches to English, left to right, and remembers it', async () => {
     mockApi()
     render(<App />)
-    await userEvent.click(screen.getByRole('button', { name: 'English' }))
+    await toEnglish()
     expect(document.documentElement.lang).toBe('en')
     expect(document.documentElement.dir).toBe('ltr')
     expect(screen.getByRole('navigation', { name: 'Navigation' })).toBeInTheDocument()
@@ -103,7 +111,8 @@ describe('app shell', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'استوديو السكريبت' })).toBeInTheDocument()
     expect(document.title).toBe('استوديو السكريبت · ContentOS')
     expect(document.activeElement).toBe(screen.getByRole('main'))
-    await userEvent.click(screen.getByRole('button', { name: 'English' }))
+    await toEnglish()
+    await userEvent.click(screen.getByRole('link', { name: 'Script Studio' }))
     expect(document.title).toBe('Script Studio · ContentOS')
   })
 

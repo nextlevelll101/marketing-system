@@ -34,11 +34,11 @@ a { color: var(--color-accent); }
 .page { padding: var(--space-page); max-inline-size: var(--content-max); inline-size: 100%; }
 .page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); margin-block-end: var(--space-8); flex-wrap: wrap; }
 .page-header p { margin-block: var(--space-2) 0; color: var(--color-text-2); }
-/* Frosted bar: parchment at 80% with blur, sticky over content. */
-.topbar { position: sticky; inset-block-start: 0; z-index: 20; display: flex; align-items: center; justify-content: flex-end; gap: var(--space-3); min-block-size: var(--topbar-height); padding: var(--space-2) var(--space-page); border-block-end: 1px solid var(--color-line); background: var(--color-bg); }
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  .topbar { background: rgba(245, 247, 246, 0.8); -webkit-backdrop-filter: var(--blur-bar); backdrop-filter: var(--blur-bar); }
-}
+/* Top bar: the same charcoal as the sidebar, so the chrome reads as one frame around the page. Opaque, sticky. */
+.topbar { position: sticky; inset-block-start: 0; z-index: 20; display: flex; align-items: center; justify-content: flex-end; gap: var(--space-3); min-block-size: var(--topbar-height); padding: var(--space-2) var(--space-page); background: var(--color-surface-inverse); color: var(--color-text-inverse); }
+.topbar .muted, .topbar .credits { color: var(--color-text-inverse-2); }
+.topbar .credits-bar { background: var(--color-surface-inverse-2); }
+.topbar .credits-bar > span { background: var(--color-accent-on-dark); }
 @media (max-width: 860px) {
   .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
   .sidebar { flex-direction: row; overflow-x: auto; padding: var(--space-2); }
@@ -161,7 +161,7 @@ table.index tr:hover td { background: var(--color-surface-subtle); }
 html:lang(en) .script-block-label { text-transform: uppercase; letter-spacing: 0.02em; }
 .script-block [contenteditable], .script-block p { margin: 0; font-size: var(--text-md); line-height: var(--leading-body); }
 .script-block [contenteditable]:focus { background: var(--color-surface-subtle); border-radius: var(--radius-1); outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.sidebar :focus-visible, .toast :focus-visible, .portal-head :focus-visible { outline-color: var(--color-focus-inverse); }
+.sidebar :focus-visible, .topbar :focus-visible, .toast :focus-visible, .portal-head :focus-visible { outline-color: var(--color-focus-inverse); }
 .script-line { display: block; padding-inline: var(--space-1); border-radius: var(--radius-1); }
 .script-line:hover { background: var(--color-surface-subtle); }
 mark.flag { background: var(--color-warn-bg); color: inherit; border-block-end: 2px solid var(--color-warn); padding-inline: 2px; }

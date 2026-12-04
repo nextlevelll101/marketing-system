@@ -17,7 +17,7 @@ Open preview.html in a browser (no server needed). Use the switch at the top to 
 - Celadon (--color-accent-on-dark) only on Charcoal or Pine. It is 1.25:1 on white, so never text or a fill on light surfaces.
 - Jungle Teal is not used for text (4.35:1 on white).
 - Flat: hairlines and tinted washes (.panel-wash) separate things. Shadows only on floating layers (modal, toast, popover).
-- Pill buttons, press state scales to 0.97 (off with reduced motion). Frosted sticky top bar.
+- Pill buttons, press state scales to 0.97 (off with reduced motion). Sticky top bar in charcoal, the same as the sidebar (changed 4 Dec 2026 at the user's request; the frosted bar is gone). The language switch lives in Settings, and on the no-login review page.
 - Weights 400, 600, 700. No 500.
 - Never letter-space Arabic; it breaks joining. Latin tracking and line height apply only under `html:lang(en)`.
 - Stats put the label above the figure. Tables and figures use fixed-width Western digits.

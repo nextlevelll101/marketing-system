@@ -114,7 +114,7 @@
     }).join("");
     return '<div class="app"><nav class="sidebar" aria-label="' + T("التنقل", "Navigation") + '"><div class="brand"><span class="brand-mark">C</span>ContentOS</div>' +
       '<div class="nav-section">' + L(D.agency.name) + '</div>' + nav + '</nav>' +
-      '<div class="main-col"><div class="topbar"><span class="muted">' + L(D.user.name) + ' · ' + L(D.user.role) + '</span><span class="spacer"></span>' + credits() + langSwitch() + '</div>' +
+      '<div class="main-col"><div class="topbar"><span class="muted">' + L(D.user.name) + ' · ' + L(D.user.role) + '</span><span class="spacer"></span>' + credits() + '</div>' +
       '<main class="page" id="main" tabindex="-1">' + body + '</main></div></div>';
   }
   /* The prototype runs on sample data only; the real system (frontend/) never loads data.js. */

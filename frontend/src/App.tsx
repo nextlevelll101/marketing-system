@@ -1,7 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { I18nProvider, useI18n } from './i18n/I18nProvider'
-import { LangSwitch } from './LangSwitch'
 import { NewClient } from './pages/NewClient'
 import { PackPage } from './pages/Pack'
 import { Review } from './pages/Review'
@@ -76,9 +75,8 @@ function Shell() {
           </a>
         </nav>
         <div className="main-col">
-          <div className="topbar">
-            <LangSwitch />
-          </div>
+          {/* Language lives in Settings; the bar keeps the frame. */}
+          <div className="topbar" />
           <main className="page" id="main" tabIndex={-1} ref={mainRef}>
             <Routes>
               {NAV.map((n) => {

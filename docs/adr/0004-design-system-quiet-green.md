@@ -35,3 +35,6 @@ Date: 3 Dec 2026. Status: accepted by the user ("Yes, apply it" for the colour k
 - tokens.css and tokens.json are rewritten. Old names (navy, orange, sand) are gone; the checker fails if one comes back.
 - directions.html is kept for history only.
 - The Medium (500) font file stays only because directions.html loads it; the app no longer does.
+
+## Amendment, 4 Dec 2026
+The user asked for the top bar to match the sidebar. It is now opaque charcoal (`--color-surface-inverse`) with inverse text; the frosted bar in point 6 is dropped. The language switch moved from the top bar to Settings (the review page keeps its own, since reviewers have no Settings).
