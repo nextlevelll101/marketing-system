@@ -104,6 +104,23 @@ describe('app shell', () => {
     }
   })
 
+  it('collapses the sidebar to icons, keeps link names, and remembers it', async () => {
+    mockApi()
+    render(<App />)
+    const toggle = screen.getByRole('button', { name: 'صغّر القايمة الجانبية' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    await userEvent.click(toggle)
+    const expand = screen.getByRole('button', { name: 'كبّر القايمة الجانبية' })
+    expect(expand).toHaveAttribute('aria-expanded', 'false')
+    expect(document.querySelector('.app')).toHaveAttribute('data-collapsed', 'true')
+    const nav = screen.getByRole('navigation', { name: 'التنقل' })
+    expect(within(nav).getByRole('link', { name: 'خطة الشهر' })).toBeInTheDocument()
+    expect(localStorage.getItem('contentos.sidebar')).toBe('collapsed')
+    cleanup()
+    render(<App />)
+    expect(screen.getByRole('button', { name: 'كبّر القايمة الجانبية' })).toBeInTheDocument()
+  })
+
   it('groups the sidebar by job, in the order the work flows', () => {
     mockApi()
     render(<App />)

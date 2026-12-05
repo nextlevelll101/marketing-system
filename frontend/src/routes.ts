@@ -1,4 +1,5 @@
 import type { MessageKey } from './i18n/messages'
+import type { IconName } from './icons'
 
 /**
  * The agency screens, tagged with the prototype's screen ids (S1...).
@@ -14,14 +15,14 @@ export const NAV_GROUPS: { id: NavGroup; label: MessageKey }[] = [
   { id: 'account', label: 'nav.groupAccount' },
 ]
 
-export const NAV: { to: string; screen: string; label: MessageKey; group: NavGroup }[] = [
-  { to: '/', screen: 'S1', label: 'nav.home', group: 'work' },
-  { to: '/plan', screen: 'S4', label: 'nav.plan', group: 'work' },
-  { to: '/studio', screen: 'S5', label: 'nav.studio', group: 'work' },
-  { to: '/approval', screen: 'S6', label: 'nav.approval', group: 'work' },
-  { to: '/clients/new', screen: 'S2', label: 'nav.newClient', group: 'clients' },
-  { to: '/packs/fitness', screen: 'S3', label: 'nav.pack', group: 'clients' },
-  { to: '/settings', screen: 'S11', label: 'nav.settings', group: 'account' },
+export const NAV: { to: string; screen: string; label: MessageKey; group: NavGroup; icon: IconName }[] = [
+  { to: '/', screen: 'S1', label: 'nav.home', group: 'work', icon: 'home' },
+  { to: '/plan', screen: 'S4', label: 'nav.plan', group: 'work', icon: 'plan' },
+  { to: '/studio', screen: 'S5', label: 'nav.studio', group: 'work', icon: 'studio' },
+  { to: '/approval', screen: 'S6', label: 'nav.approval', group: 'work', icon: 'approval' },
+  { to: '/clients/new', screen: 'S2', label: 'nav.newClient', group: 'clients', icon: 'newClient' },
+  { to: '/packs/fitness', screen: 'S3', label: 'nav.pack', group: 'clients', icon: 'pack' },
+  { to: '/settings', screen: 'S11', label: 'nav.settings', group: 'account', icon: 'settings' },
 ]
 
 export const REVIEW_ROUTE = { to: '/r/:token', screen: 'S7' }

@@ -226,3 +226,25 @@ mark.flag-stop { background: var(--color-stop-bg); border-block-end-color: var(-
 .pillar-track { position: relative; block-size: 10px; background: var(--color-surface-2); border-radius: var(--radius-pill); }
 .pillar-track .plan { position: absolute; inset-block: 0; inset-inline-start: 0; background: var(--color-data); border-radius: var(--radius-pill); }
 .pillar-track .target { position: absolute; inset-block: -3px; inline-size: 2px; background: var(--color-text); }
+
+/* Collapsible sidebar: a 64 px icon rail. Labels stay in the DOM (visually hidden) so links keep their names. */
+.app { transition: grid-template-columns var(--duration-base) var(--ease-standard); }
+.app[data-collapsed="true"] { grid-template-columns: 4rem 1fr; }
+.sidebar .brand { position: relative; }
+.sidebar-toggle { margin-inline-start: auto; display: grid; place-items: center; inline-size: 32px; block-size: 32px; border: 0; border-radius: var(--radius-1); background: transparent; color: var(--color-text-inverse-2); cursor: pointer; }
+.sidebar-toggle:hover { background: var(--color-surface-inverse-2); color: var(--color-text-inverse); }
+.app[data-collapsed="true"] .sidebar { padding-inline: var(--space-2); align-items: center; }
+.app[data-collapsed="true"] .sidebar .brand { flex-direction: column; gap: var(--space-2); }
+.app[data-collapsed="true"] .sidebar-toggle { margin-inline-start: 0; }
+.app[data-collapsed="true"] .nav-label, .app[data-collapsed="true"] .nav-section, .app[data-collapsed="true"] .screen-tag, .app[data-collapsed="true"] .sidebar-user-text { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.app[data-collapsed="true"] .nav-group { align-items: center; padding-block-start: var(--space-3); border-block-start: 1px solid var(--color-surface-inverse-2); }
+.app[data-collapsed="true"] .nav-link { justify-content: center; inline-size: 44px; block-size: 44px; padding: 0; }
+.app[data-collapsed="true"] .nav-link .icon { inline-size: 20px; block-size: 20px; }
+/* The signed-in person, at the foot of the sidebar. */
+.sidebar-user { margin-block-start: auto; display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3); border-block-start: 1px solid var(--color-surface-inverse-2); color: var(--color-text-inverse); font-size: var(--text-sm); }
+.sidebar-user .meta { color: var(--color-text-inverse-2); }
+@media (prefers-reduced-motion: reduce) { .app { transition: none; } }
+@media (max-width: 860px) {
+  .sidebar-toggle, .sidebar-user { display: none; }
+  .app[data-collapsed="true"] { grid-template-columns: 1fr; }
+}

@@ -43,6 +43,14 @@ def main() -> int:
         if f"../../{f}" not in app_css:
             problems.append(f"frontend/src/index.css does not import {f}")
 
+    react_icons = dict(re.findall(r"^  (\w+): '([^']+)',$", (ROOT / "frontend" / "src" / "icons.tsx").read_text(encoding="utf-8"), re.M))
+    proto_src = (ROOT / "prototype" / "app.js").read_text(encoding="utf-8")
+    block = proto_src.split("var ICON_PATHS = {", 1)[-1].split("};", 1)[0]
+    proto_icons = dict(re.findall(r'^    (\w+): "([^"]+)"', block, re.M))
+    for name in sorted(set(react_icons) | set(proto_icons)):
+        if react_icons.get(name) != proto_icons.get(name):
+            problems.append(f"icon {name} differs between frontend/src/icons.tsx and prototype/app.js")
+
     for p in problems:
         print("MISMATCH", p)
     print("OK" if not problems else f"{len(problems)} problem(s)", f"- {len(proto)} MVP screens:", ", ".join(sorted(proto, key=lambda s: int(s[1:]))))

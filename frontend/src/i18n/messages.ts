@@ -18,6 +18,8 @@ export const messages = {
   'nav.groupWork': { ar: 'الشغل اليومي', en: 'Daily work' },
   'nav.groupClients': { ar: 'العملاء', en: 'Clients' },
   'nav.groupAccount': { ar: 'الحساب', en: 'Account' },
+  'nav.collapse': { ar: 'صغّر القايمة الجانبية', en: 'Collapse sidebar' },
+  'nav.expand': { ar: 'كبّر القايمة الجانبية', en: 'Expand sidebar' },
   'nav.demo': { ar: 'البروتوتايب (بيانات تجريبية)', en: 'Prototype (sample data)' },
   'lang.label': { ar: 'لغة الواجهة', en: 'Interface language' },
   'skip.main': { ar: 'روح للمحتوى', en: 'Skip to content' },

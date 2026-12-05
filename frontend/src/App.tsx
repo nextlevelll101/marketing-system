@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { I18nProvider, useI18n } from './i18n/I18nProvider'
 import { NewClient } from './pages/NewClient'
@@ -6,6 +6,7 @@ import { PackPage } from './pages/Pack'
 import { Review } from './pages/Review'
 import { Settings } from './pages/Settings'
 import { Approval, Home, Plan, Studio } from './pages/Work'
+import { Icon } from './icons'
 import { NAV, NAV_GROUPS, REVIEW_ROUTE } from './routes'
 import { PROTOTYPE_URL } from './ui'
 
@@ -52,18 +53,45 @@ function usePageChange(mainRef: RefObject<HTMLElement | null>) {
   }, [pathname, mainRef])
 }
 
+const SIDEBAR_KEY = 'contentos.sidebar'
+
+/** Sidebar open or collapsed to an icon rail; remembered per browser. */
+function useSidebar(): [boolean, () => void] {
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem(SIDEBAR_KEY) === 'collapsed')
+  const toggle = () =>
+    setCollapsed((c) => {
+      localStorage.setItem(SIDEBAR_KEY, c ? 'open' : 'collapsed')
+      return !c
+    })
+  return [collapsed, toggle]
+}
+
 function Shell() {
   const { t } = useI18n()
   const mainRef = useRef<HTMLElement>(null)
   usePageChange(mainRef)
+  const [collapsed, toggleSidebar] = useSidebar()
   return (
     <>
       <a className="skip-link" href="#main">{t('skip.main')}</a>
-      <div className="app">
-        <nav className="sidebar" aria-label={t('nav.label')}>
+      <div className="app" data-collapsed={collapsed}>
+        <nav className="sidebar" id="sidebar" aria-label={t('nav.label')}>
           <div className="brand">
             <span className="brand-mark" aria-hidden="true">C</span>
-            <span lang="en">ContentOS</span>
+            <span lang="en" className="nav-label">
+              ContentOS
+            </span>
+            <button
+              type="button"
+              className="sidebar-toggle"
+              aria-expanded={!collapsed}
+              aria-controls="sidebar"
+              aria-label={t(collapsed ? 'nav.expand' : 'nav.collapse')}
+              title={t(collapsed ? 'nav.expand' : 'nav.collapse')}
+              onClick={toggleSidebar}
+            >
+              <Icon name="panel" />
+            </button>
           </div>
           {NAV_GROUPS.map((g) => (
             <div className="nav-group" role="group" aria-labelledby={`nav-${g.id}`} key={g.id}>
@@ -71,13 +99,15 @@ function Shell() {
                 {t(g.label)}
               </div>
               {NAV.filter((n) => n.group === g.id).map((n) => (
-                <NavLink key={n.to} to={n.to} end={n.to === '/'} className="nav-link">
-                  {t(n.label)}
+                <NavLink key={n.to} to={n.to} end={n.to === '/'} className="nav-link" title={collapsed ? t(n.label) : undefined}>
+                  <Icon name={n.icon} />
+                  <span className="nav-label">{t(n.label)}</span>
                 </NavLink>
               ))}
               {g.id === 'account' ? (
-                <a className="nav-link nav-demo" href={PROTOTYPE_URL}>
-                  {t('nav.demo')}
+                <a className="nav-link nav-demo" href={PROTOTYPE_URL} title={collapsed ? t('nav.demo') : undefined}>
+                  <Icon name="demo" />
+                  <span className="nav-label">{t('nav.demo')}</span>
                 </a>
               ) : null}
             </div>

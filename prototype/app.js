@@ -47,6 +47,7 @@
   }
   var S = {
     lang: localStorage.getItem("cos-lang") || "ar",
+    sidebarCollapsed: localStorage.getItem("cos-sidebar") === "collapsed",
     segment: "beginners", compare: "busy", dialect: "egyptian", fixed: {},
     wizardStep: 1, wizardNiche: "fitness", packTab: "pillars", reviewDecision: null, selectedLine: null,
     stateScreen: "S5", stateKind: "empty", sentToNext: false,
@@ -109,6 +110,27 @@
     ["report", "S10", "تقرير الشهر (بعدين)", "Month report (later)", "out"]
   ];
   // Sidebar groups, in the order the work flows; the real system uses the same first three.
+  // Line icons; the same paths as frontend/src/icons.tsx (tools/check_parity.py compares them).
+  var ICON_PATHS = {
+    home: "M3 10.5 12 3l9 7.5V21H3z M9 21v-6h6v6",
+    plan: "M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4",
+    studio: "M4 20h4L19 9l-4-4L4 16z M14 6l4 4",
+    approval: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M8 12l3 3 5-6",
+    review: "M7 2h10v20H7z M11 18h2",
+    newClient: "M15 20a6 6 0 0 0-12 0 M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M19 8v6 M16 11h6",
+    pack: "M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10",
+    settings: "M4 6h9 M17 6h3 M4 12h3 M11 12h9 M4 18h11 M19 18h1 M15 4v4 M9 10v4 M17 16v4",
+    states: "M12 3l9 5-9 5-9-5z M3 13l9 5 9-5",
+    video: "M3 6h13v12H3z M16 10l5-3v10l-5-3z",
+    portal: "M4 4h16v16H4z M4 9h16 M9 9v11",
+    report: "M4 20V11 M10 20V4 M16 20v-7 M3 20h18",
+    demo: "M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3",
+    panel: "M3 4h18v16H3z M9 4v16"
+  };
+  var NAV_ICON = { "home": "home", "new-client": "newClient", "pack": "pack", "plan": "plan", "studio": "studio", "approval": "approval", "review": "review", "settings": "settings", "states": "states", "video": "video", "portal": "portal", "report": "report" };
+  function icon(name) {
+    return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICON_PATHS[name] + '"/></svg>';
+  }
   var NAV_GROUPS = [
     [T("الشغل اليومي", "Daily work"), ["home", "plan", "studio", "approval", "review"]],
     [T("العملاء", "Clients"), ["new-client", "pack"]],
@@ -122,12 +144,15 @@
     var nav = NAV_GROUPS.map(function (g, gi) {
       return '<div class="nav-group" role="group" aria-labelledby="nav-g' + gi + '"><div class="nav-section" id="nav-g' + gi + '">' + g[0] + '</div>' + g[1].map(function (id) {
         var n = byId[id];
-        return '<a class="nav-link" href="#/' + n[0] + '"' + (n[0] === route ? ' aria-current="page"' : "") + '><span class="screen-tag">' + n[1] + '</span> ' + T(n[2], n[3]) + '</a>';
+        return '<a class="nav-link" href="#/' + n[0] + '"' + (n[0] === route ? ' aria-current="page"' : "") + (S.sidebarCollapsed ? ' title="' + T(n[2], n[3]) + '"' : "") + '>' + icon(NAV_ICON[n[0]]) + '<span class="nav-label">' + T(n[2], n[3]) + '</span><span class="screen-tag">' + n[1] + '</span></a>';
       }).join("") + '</div>';
     }).join("");
-    return '<div class="app"><nav class="sidebar" aria-label="' + T("التنقل", "Navigation") + '"><div class="brand"><span class="brand-mark">C</span>ContentOS</div>' +
-      nav + '</nav>' +
-      '<div class="main-col"><div class="topbar"><span class="muted">' + L(D.user.name) + ' · ' + L(D.user.role) + '</span><span class="spacer"></span>' + credits() + '</div>' +
+    var label = S.sidebarCollapsed ? T("كبّر القايمة الجانبية", "Expand sidebar") : T("صغّر القايمة الجانبية", "Collapse sidebar");
+    return '<div class="app" data-collapsed="' + S.sidebarCollapsed + '"><nav class="sidebar" id="sidebar" aria-label="' + T("التنقل", "Navigation") + '"><div class="brand"><span class="brand-mark">C</span><span class="nav-label">ContentOS</span>' +
+      '<button type="button" class="sidebar-toggle" data-sidebar-toggle aria-controls="sidebar" aria-expanded="' + !S.sidebarCollapsed + '" aria-label="' + label + '" title="' + label + '">' + icon("panel") + '</button></div>' +
+      nav +
+      '<div class="sidebar-user"><span class="avatar" aria-hidden="true">' + esc(D.user.name[S.lang].charAt(0)) + '</span><div class="sidebar-user-text"><b>' + L(D.user.name) + '</b><div class="meta">' + L(D.user.role) + '</div></div></div></nav>' +
+      '<div class="main-col"><div class="topbar">' + credits() + '</div>' +
       '<main class="page" id="main" tabindex="-1">' + body + '</main></div></div>';
   }
   /* The prototype runs on sample data only; the real system (frontend/) never loads data.js. */
@@ -470,6 +495,7 @@
   function bind() {
     var root = document.getElementById("root");
     root.querySelectorAll("[data-lang]").forEach(function (b) { b.onclick = function () { setLang(b.getAttribute("data-lang")); }; });
+    root.querySelectorAll("[data-sidebar-toggle]").forEach(function (b) { b.onclick = function () { S.sidebarCollapsed = !S.sidebarCollapsed; localStorage.setItem("cos-sidebar", S.sidebarCollapsed ? "collapsed" : "open"); render(); var t = document.querySelector("[data-sidebar-toggle]"); if (t) t.focus(); }; });
     root.querySelectorAll("[data-seg]").forEach(function (b) { b.onclick = function () { S.segment = b.getAttribute("data-seg"); if (S.compare === S.segment) S.compare = D.segments.filter(function (x) { return x.id !== S.segment; })[0].id; render(); }; });
     root.querySelectorAll("[data-dialect]").forEach(function (b) { b.onclick = function () { S.dialect = b.getAttribute("data-dialect"); render(); }; });
     var cmp = document.getElementById("compare"); if (cmp) cmp.onchange = function () { S.compare = cmp.value; render(); };
