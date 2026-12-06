@@ -49,7 +49,7 @@
     lang: localStorage.getItem("cos-lang") || "ar",
     sidebarCollapsed: localStorage.getItem("cos-sidebar") === "collapsed",
     segment: "beginners", compare: "busy", dialect: "egyptian", fixed: {},
-    wizardStep: 1, wizardNiche: "fitness", packTab: "pillars", reviewDecision: null, selectedLine: null,
+    wizardStep: 1, wizardNiche: "fitness", wizardSub: null, wizardAlert: false, packTab: "pillars", reviewDecision: null, selectedLine: null,
     stateScreen: "S5", stateKind: "empty", sentToNext: false,
     consent: false, edits: {}, notes: {}, sent: { segment: "beginners", dialect: "egyptian" }, approved: false, exported: false,
     platforms: { "Instagram Reels": true, "TikTok": true, "YouTube Shorts": true, "Facebook": false, "LinkedIn": false }
@@ -194,6 +194,41 @@
       '<section class="section"><div class="spread"><h2>' + T("العملاء · ديسمبر", "Clients · December") + '</h2><div class="legend"><span><i class="dot" style="background:var(--color-ok)"></i> ' + T("اتوافق عليه", "approved") + '</span><span><i class="dot" style="background:var(--color-warn)"></i> ' + T("مستني", "waiting") + '</span><span><i class="dot" style="background:var(--color-data)"></i> ' + T("مسودة", "draft") + '</span></div></div><div class="table-wrap" style="margin-block-start:12px"><table class="index client-table"><caption class="visually-hidden">' + T("العملاء", "Clients") + '</caption><thead><tr><th scope="col">' + T("العميل", "Client") + '</th><th scope="col">' + T("التخصص", "Niche") + '</th><th scope="col">' + T("شغل الشهر", "This month") + '</th><th scope="col">' + T("التنبيهات", "Warnings") + '</th><th scope="col"><span class="visually-hidden">' + T("إجراءات", "Actions") + '</span></th></tr></thead><tbody>' + rows + '</tbody></table></div></section>';
   }
 
+  /* ---------- S2 sub-niches (data from packs/sub-niches.json via sub-niches.js) ---------- */
+  var SUB = window.SUB_NICHES;
+  function subsOf(id) { return (SUB && SUB.niches[id]) || []; }
+  function ageRange(a) { return T("من", "From") + " " + a[0] + " " + T("لحد", "to") + " " + a[1] + " " + T("سنة", "years"); }
+  function subGender(g) { return g === "any" ? T("رجالة وستات", "Men and women") : g === "fem" ? T("ستات", "Women") : T("رجالة", "Men"); }
+  function subPicker(nicheId) {
+    var items = subsOf(nicheId);
+    if (!items.length) return "";
+    var name = "subniche-" + nicheId;
+    return '<fieldset class="plain-fieldset sub-niches"><legend class="field-legend">' + T("التخصصات الفرعية", "Sub-niches") + '</legend>' +
+      '<p class="meta">' + T("كل اختيار شخص واحد محدد تبني عليه البراند والمحتوى. اخترنا اللي محتواهم لسه قليل. اختياري.", "Each option is one exact person to build the brand and content on. We picked those whose content still looks thin. Optional.") + '</p>' +
+      '<p class="meta">' + L(SUB.notice) + ' ' + T("آخر مراجعة", "Last checked") + ': <bdi dir="ltr">' + esc(SUB.checked) + '</bdi></p>' +
+      '<label class="chip sub-general" data-checked="' + (S.wizardSub === null) + '"><input type="radio" name="' + name + '" data-sub=""' + (S.wizardSub === null ? " checked" : "") + '> ' + T("عام، من غير تخصص فرعي", "General, no sub-niche") + '</label>' +
+      '<ul class="sub-list">' + items.map(function (s) {
+        var on = S.wizardSub === s.id, id = name + "-" + s.id;
+        return '<li class="card sub-card" data-checked="' + on + '"><label class="sub-pick"><input type="radio" name="' + name + '" data-sub="' + esc(s.id) + '"' + (on ? " checked" : "") + ' aria-describedby="' + id + '-tags ' + id + '-who ' + id + '-promise"><b>' + L(s.name) + '</b>' +
+          '<span class="badge ' + (s.evidence === "source" ? "badge-ok" : "badge-soon") + '">' + (s.evidence === "source" ? T("عليه مصدر", "Has a source") : T("مالقيناش مصدر", "No source found")) + '</span>' +
+          (s.legal_review ? '<span class="badge badge-warn">' + T("محتاج مراجعة قانونية", "Needs legal review") + '</span>' : "") + '</label>' +
+          '<section class="sub-part" aria-labelledby="' + id + '-who-h"><h4 class="sub-h" id="' + id + '-who-h">' + T("مين بالظبط", "Exactly who") + '</h4>' +
+          '<ul class="sub-tags" id="' + id + '-tags"><li>' + ageRange(s.age) + '</li><li>' + subGender(s.gender) + '</li><li>' + dialectLabel(s.dialect) + '</li><li>' + L(s.place) + '</li></ul>' +
+          '<p class="sub-who" id="' + id + '-who">' + L(s.who) + '</p></section>' +
+          '<section class="sub-pitch" aria-labelledby="' + id + '-pitch-h"><h4 class="sub-h" id="' + id + '-pitch-h">' + T("تقدّم نفسك إزاي", "How you position yourself") + '</h4><p id="' + id + '-promise">' + L(s.promise) + '</p></section>' +
+          '<details class="sub-more"><summary>' + T("المشكلة والفرصة والمصادر", "Problem, opening and sources") + '</summary>' +
+          '<dl class="sub-facts"><dt>' + T("المشكلة", "Their problem") + '</dt><dd>' + L(s.pain) + '</dd><dt>' + T("ليه فرصة", "Why it is open") + '</dt><dd>' + L(s.gap) + '</dd></dl>' +
+          (s.sources.length ? '<ul class="sub-sources">' + s.sources.map(function (src) {
+            return /^https:\/\//.test(src.url) ? '<li><a href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer" dir="auto">' + esc(src.title) + '<span class="visually-hidden"> (' + T("بيفتح في تابة جديدة", "opens in a new tab") + ')</span></a></li>' : "";
+          }).join("") + '</ul>' : "") + '</details></li>';
+      }).join("") + '</ul></fieldset>';
+  }
+  function pickedSub() {
+    var items = subsOf(S.wizardNiche);
+    for (var i = 0; i < items.length; i++) if (items[i].id === S.wizardSub) return items[i];
+    return null;
+  }
+
   /* ---------- S2 New client wizard ---------- */
   function newClient() {
     var steps = [T("التخصص", "Niche"), T("الشرايح", "Segments"), T("الهدف", "Goal"), T("المنصات", "Platforms"), T("نبرة الصوت", "Tone"), T("الحسابات المرجعية", "Reference accounts"), T("المراجعين", "Approvers")];
@@ -204,12 +239,15 @@
     if (S.wizardStep === 1) {
       body = '<label class="field" style="max-inline-size:420px">' + T("اسم العميل", "Client name") + '<input class="input" value="' + L(D.clients[0].name) + '"></label>' +
         '<h3 style="margin-block:20px 8px">' + T("اختار التخصص", "Pick the niche") + '</h3><div class="grid grid-3">' + D.niches.map(function (n) {
-          return '<button type="button" class="card niche-card" data-niche="' + n.id + '" aria-pressed="' + (S.wizardNiche === n.id) + '"' + (n.live ? "" : " disabled") + '><b>' + L(n.name) + '</b>' +
+          return '<button type="button" class="card niche-card" data-niche="' + n.id + '" aria-pressed="' + (S.wizardNiche === n.id) + '" data-live="' + !!n.live + '"><b>' + L(n.name) + '</b>' +
             (n.live ? '<span class="badge badge-ok">' + T("متاح", "Live") + '</span>' : '<span class="badge badge-soon">' + T("قريب", "Coming soon") + '</span>') + (n.note ? '<span class="meta">' + L(n.note) + '</span>' : "") + '</button>';
         }).join("") + '</div>' +
+        subPicker(S.wizardNiche) +
         (S.wizardNiche === "fitness" ? '<div class="banner banner-ok" style="margin-block-start:16px" role="status"><p>' + T("باكدج الفيتنس 0.1 اتحملت: 4 محاور، 6 أشكال سكريبت، 48 كلمة في القاموس، 7 قواعد مراجعة، مسار موافقة، 3 مقاييس.", "Fitness pack 0.1 loaded: 4 pillars, 6 script formats, 48 dictionary words, 7 review rules, an approval path, 3 metrics.") + '</p></div>' : "");
     } else if (S.wizardStep === 2) {
-      body = '<p class="muted">' + T("كل شريحة ليها 5 أبعاد. الذكاء الاصطناعي بيغير النبرة والهوك والشكل على حسبهم.", "Each segment has 5 dimensions. The AI changes the tone, hook and format to fit them.") + '</p><p class="meta">' + T("الشرايح دي هي الجمهور المستهدف. كل حاجة بعد كده لازم تناسبهم.", "These segments are the target audience. Everything after this must fit them.") + '</p><div class="stack">' + D.segments.map(function (s) {
+      body = '<p class="muted">' + T("كل شريحة ليها 5 أبعاد. الذكاء الاصطناعي بيغير النبرة والهوك والشكل على حسبهم.", "Each segment has 5 dimensions. The AI changes the tone, hook and format to fit them.") + '</p><p class="meta">' + T("الشرايح دي هي الجمهور المستهدف. كل حاجة بعد كده لازم تناسبهم.", "These segments are the target audience. Everything after this must fit them.") + '</p>' + (pickedSub() ? '<p class="meta">' + T("ملينا أول شريحة من التخصص الفرعي اللي اخترته. عدّلها لو محتاج.", "We filled the first segment from the sub-niche you picked. Edit it if you need to.") + '</p>' : "") + '<div class="stack">' + (pickedSub() ? [(function (p) {
+        return { name: p.name, gender: p.gender === "fem" ? "fem" : "masc", dialect: p.dialect, life: { ar: "من " + p.age[0] + " لحد " + p.age[1] + " سنة، " + p.place.ar, en: "From " + p.age[0] + " to " + p.age[1] + " years, " + p.place.en }, awareness: "discovering", platform: "Reels, TikTok", motivation: "health" };
+      })(pickedSub())] : D.segments).map(function (s) {
         return '<div class="card"><div class="spread"><b>' + L(s.name) + '</b><span class="badge">' + dialectLabel(s.dialect) + ' · ' + genderLabel(s.gender) + '</span></div><dl class="dims" style="margin-block:12px 0">' +
           '<div><dt>' + T("السن والمرحلة", "Age and life stage") + '</dt><dd>' + L(s.life) + '</dd></div>' +
           '<div><dt>' + T("اللهجة", "Dialect") + '</dt><dd>' + dialectLabel(s.dialect) + '</dd></div>' +
@@ -235,7 +273,8 @@
         '<div class="banner" role="status"><p>' + T("مسار الموافقات في باكدج الفيتنس: لو الكوتش هو نفسه العميل، خطوة العميل بتتدمج مع خطوة الكوتش، فالكوتش بيوافق مرة واحدة بس. شيل العلامة لو العميل شخص تاني.", "The Fitness pack's approval path: when the coach is also the client, the client step merges into the coach step, so the coach approves once. Untick if the client is someone else.") + '</p></div>' +
         '<label class="row"><input type="checkbox" checked> ' + T("الكوتش هو نفسه العميل", "The coach is also the client") + '</label></div>';
     }
-    var nav = '<div class="row" style="margin-block-start:24px">' + (S.wizardStep > 1 ? '<button class="btn btn-ghost" type="button" data-wiz="-1">' + ICON_BACK + T("رجوع", "Back") + '</button>' : "") +
+    var nav = (S.wizardStep === 1 && S.wizardAlert ? '<p class="wiz-alert" role="alert">' + T("التخصص ده لسه مش متاح. تقدر تشوف تخصصاته الفرعية، بس اختار تخصص متاح عشان تكمل.", "This niche is not live yet. You can look at its sub-niches, but pick a live niche to go on.") + '</p>' : "") +
+      '<div class="row" style="margin-block-start:24px">' + (S.wizardStep > 1 ? '<button class="btn btn-ghost" type="button" data-wiz="-1">' + ICON_BACK + T("رجوع", "Back") + '</button>' : "") +
       (S.wizardStep < 7 ? '<button class="btn btn-primary" type="button" data-wiz="1">' + T("التالي", "Next") + ICON_NEXT + '</button>' : '<a class="btn btn-primary" href="#/plan">' + T("خلّص وافتح خطة الشهر", "Finish and open the month plan") + '</a>') +
       '<span class="kbd-note">' + T("هدف: أقل من 10 دقايق", "Target: under 10 minutes") + '</span></div>';
     return header(T("عميل جديد", "New client")) + stepper + '<div class="card">' + body + nav + '</div>';
@@ -455,7 +494,7 @@
   /* ---------- router and events ---------- */
   function route() { return (location.hash.replace(/^#\//, "") || "home").split("?")[0]; }
   var VIEWS = { home: home, "new-client": newClient, pack: pack, plan: plan, studio: studio, approval: approval, review: review, video: video, portal: portal, report: report, settings: settings, states: states };
-  var FOCUS_KEYS = ["data-seg", "data-dialect", "data-tab", "data-wiz", "data-niche", "data-line", "data-sscreen", "data-skind", "data-lang", "data-idea", "data-platform", "data-edit", "data-export"];
+  var FOCUS_KEYS = ["data-seg", "data-dialect", "data-tab", "data-wiz", "data-niche", "data-sub", "data-line", "data-sscreen", "data-skind", "data-lang", "data-idea", "data-platform", "data-edit", "data-export"];
   function focusKey() {
     var a = document.activeElement; if (!a || a === document.body) return null;
     for (var i = 0; i < FOCUS_KEYS.length; i++) if (a.hasAttribute(FOCUS_KEYS[i])) return "[" + FOCUS_KEYS[i] + '="' + a.getAttribute(FOCUS_KEYS[i]) + '"]';
@@ -521,8 +560,14 @@
       else go();
     };
     var regen = document.getElementById("regen"); if (regen) regen.onclick = function () { toast(T("في البروتوتايب: النسخة الجديدة مش بتتولد فعلًا", "In the prototype: no real generation happens")); };
-    root.querySelectorAll("[data-niche]").forEach(function (b) { b.onclick = function () { S.wizardNiche = b.getAttribute("data-niche"); render(); }; });
-    root.querySelectorAll("[data-wiz]").forEach(function (b) { b.onclick = function () { S.wizardStep = Math.min(7, Math.max(1, S.wizardStep + Number(b.getAttribute("data-wiz")))); render(); }; });
+    root.querySelectorAll("[data-niche]").forEach(function (b) { b.onclick = function () { var id = b.getAttribute("data-niche"); if (id !== S.wizardNiche) S.wizardSub = null; S.wizardNiche = id; S.wizardAlert = false; render(); }; });
+    root.querySelectorAll("[data-sub]").forEach(function (b) { b.onchange = function () { S.wizardSub = b.getAttribute("data-sub") || null; render(); }; });
+    root.querySelectorAll("[data-wiz]").forEach(function (b) { b.onclick = function () {
+      var dir = Number(b.getAttribute("data-wiz"));
+      if (dir > 0 && S.wizardStep === 1 && !(niche(S.wizardNiche) || {}).live) { S.wizardAlert = true; render(); return; }
+      S.wizardAlert = false;
+      S.wizardStep = Math.min(7, Math.max(1, S.wizardStep + dir)); render();
+    }; });
     root.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { S.packTab = b.getAttribute("data-tab"); render(); }; });
     root.querySelectorAll("[data-decide]").forEach(function (b) { b.onclick = function () {
       var d = b.getAttribute("data-decide");

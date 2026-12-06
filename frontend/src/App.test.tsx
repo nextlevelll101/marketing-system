@@ -36,10 +36,36 @@ const PACK = {
   metrics: [{ id: 'inquiries', name: { ar: 'رسايل استفسار', en: 'Inquiry messages' }, how: { ar: 'كود واتساب', en: 'WhatsApp code' } }],
 }
 
+const sub = (id: string, ar: string, evidence: 'source' | 'estimate', url?: string) => ({
+  id,
+  name: { ar, en: id },
+  who: { ar: `مين ${ar}`, en: 'who' },
+  age: [25, 35],
+  gender: 'fem',
+  dialect: 'egyptian',
+  place: { ar: 'القاهرة', en: 'Cairo' },
+  pain: { ar: `مشكلة ${ar}`, en: 'pain' },
+  promise: { ar: `بساعد ${ar}`, en: 'promise' },
+  gap: { ar: `فرصة ${ar}`, en: 'gap' },
+  evidence,
+  sources: url ? [{ title: `مصدر ${ar}`, url }] : [],
+})
 const NICHES = [
-  { id: 'fitness', name: { ar: 'فيتنس', en: 'Fitness' }, live: true },
-  { id: 'medical', name: { ar: 'دكاترة وعيادات', en: 'Doctors and clinics' }, live: false, note: { ar: 'بايلوت بس', en: 'Pilot only' } },
+  {
+    id: 'fitness',
+    name: { ar: 'فيتنس', en: 'Fitness' },
+    live: true,
+    subniches: [sub('women-only', 'تمرين للستات بس', 'source', 'https://example.com/women'), sub('postpartum', 'رجوع الجسم بعد الولادة', 'estimate')],
+  },
+  {
+    id: 'medical',
+    name: { ar: 'دكاترة وعيادات', en: 'Doctors and clinics' },
+    live: false,
+    note: { ar: 'بايلوت بس', en: 'Pilot only' },
+    subniches: [sub('hair-transplant', 'زراعة الشعر', 'estimate')],
+  },
 ]
+const SUB_META = { version: '0.1.0', checked: '2026-12-06', markets: ['EG'], notice: { ar: 'دي إشارات مش دراسة سوق', en: 'Signals, not a study' } }
 
 type Mode = 'nodb' | 'down' | 'clients'
 function mockApi(mode: Mode = 'nodb') {
@@ -50,6 +76,7 @@ function mockApi(mode: Mode = 'nodb') {
     const url = String(input)
     if (url.endsWith('/api/packs/fitness')) return json(PACK)
     if (url.endsWith('/api/niches')) return json(NICHES)
+    if (url.endsWith('/api/sub-niches/meta')) return json(SUB_META)
     if (url.endsWith('/api/health')) return json({ status: 'ok' })
     if (mode === 'clients' && url.endsWith('/api/clients'))
       return json([{ id: 'c1', name: 'جيم الاختبار', niche: 'fitness', handle: '@test.gym' }])
@@ -237,12 +264,66 @@ async function toPlatforms() {
 }
 
 describe('new client wizard', () => {
-  it('loads niches, keeps unpublished ones disabled, and says nothing was saved without a database', async () => {
+  it('lets you look at a niche that is not live yet but not go on with it', async () => {
     mockApi()
     window.history.pushState({}, '', '/clients/new')
     render(<App />)
-    expect(await screen.findByRole('button', { name: /دكاترة وعيادات/ })).toBeDisabled()
-    cleanup()
+    await userEvent.type(screen.getByLabelText('اسم العميل'), 'عيادة تجربة')
+    await userEvent.click(await screen.findByRole('button', { name: /دكاترة وعيادات/ }))
+    expect(screen.getByRole('group', { name: /التخصصات الفرعية/ })).toHaveTextContent('زراعة الشعر')
+    await next()
+    expect(screen.getByRole('alert')).toHaveTextContent('التخصص ده لسه مش متاح')
+  })
+
+  it('shows the sub-niches of the picked niche with their evidence, resets on change, and sends the pick on save', async () => {
+    const fetchMock = mockApi()
+    window.history.pushState({}, '', '/clients/new')
+    render(<App />)
+    await userEvent.type(screen.getByLabelText('اسم العميل'), 'جيم تجربة')
+    expect(screen.queryByRole('group', { name: /التخصصات الفرعية/ })).not.toBeInTheDocument()
+    await userEvent.click(await screen.findByRole('button', { name: /فيتنس/ }))
+    const group = screen.getByRole('group', { name: /التخصصات الفرعية/ })
+    expect(await within(group).findByText(/دي إشارات مش دراسة سوق/)).toBeInTheDocument()
+    expect(within(group).getByRole('radio', { name: /عام/ })).toBeChecked()
+    expect(within(group).getByText('عليه مصدر')).toBeInTheDocument()
+    expect(within(group).getByText('مالقيناش مصدر')).toBeInTheDocument()
+    expect(within(group).getByRole('link', { name: /مصدر تمرين للستات بس/ })).toHaveAttribute('href', 'https://example.com/women')
+    await userEvent.click(within(group).getByRole('radio', { name: /تمرين للستات بس/ }))
+    expect(within(group).getByRole('radio', { name: /تمرين للستات بس/ })).toBeChecked()
+
+    await userEvent.click(screen.getByRole('button', { name: /دكاترة وعيادات/ }))
+    await userEvent.click(screen.getByRole('button', { name: /فيتنس/ }))
+    expect(screen.getByRole('radio', { name: /عام/ })).toBeChecked()
+    await userEvent.click(screen.getByRole('radio', { name: /رجوع الجسم بعد الولادة/ }))
+    expect(screen.getByText('بساعد رجوع الجسم بعد الولادة')).toBeInTheDocument()
+
+    await next()
+    expect(screen.getByLabelText('اسم الشريحة')).toHaveValue('رجوع الجسم بعد الولادة')
+    expect(screen.getByText(/ملينا الشريحة من التخصص الفرعي/)).toBeInTheDocument()
+
+    // Going back and changing the pick refills the segment; "General" clears it.
+    await userEvent.click(screen.getByRole('button', { name: /رجوع/ }))
+    await userEvent.click(screen.getByRole('radio', { name: /تمرين للستات بس/ }))
+    await next()
+    expect(screen.getByLabelText('اسم الشريحة')).toHaveValue('تمرين للستات بس')
+    await userEvent.click(screen.getByRole('button', { name: /رجوع/ }))
+    await userEvent.click(screen.getByRole('radio', { name: /عام/ }))
+    await next()
+    expect(screen.getByLabelText('اسم الشريحة')).toHaveValue('')
+    expect(screen.queryByText(/ملينا الشريحة من التخصص الفرعي/)).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: /رجوع/ }))
+    await userEvent.click(screen.getByRole('radio', { name: /رجوع الجسم بعد الولادة/ }))
+    await next()
+    await next()
+    await userEvent.click(screen.getByRole('radio', { name: 'رسايل واستفسارات' }))
+    for (let i = 0; i < 4; i++) await next()
+    await userEvent.click(screen.getByRole('button', { name: 'خلّص واحفظ العميل' }))
+    const post = fetchMock.mock.calls.find(([u, init]) => String(u).endsWith('/api/clients') && init?.method === 'POST')
+    expect(JSON.parse(String(post?.[1]?.body))).toMatchObject({ niche: 'fitness', subniche: 'postpartum' })
+  })
+
+  it('says nothing was saved without a database', async () => {
+    mockApi()
     await toPlatforms()
     for (let i = 0; i < 3; i++) await next()
     await userEvent.click(screen.getByRole('button', { name: 'خلّص واحفظ العميل' }))

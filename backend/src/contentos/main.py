@@ -3,7 +3,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from contentos.config import get_settings
-from contentos.packs import NICHES, load_pack
+from contentos.packs import load_pack, niches_with_sub_niches, sub_niches_meta
 
 # The API serves JSON only, so the strictest policy fits: nothing may load from it.
 SECURITY_HEADERS = {
@@ -42,7 +42,11 @@ def create_app() -> FastAPI:
 
     @app.get("/api/niches")
     def niches():
-        return NICHES
+        return niches_with_sub_niches()
+
+    @app.get("/api/sub-niches/meta")
+    def sub_niches():
+        return sub_niches_meta()
 
     @app.get("/api/packs/{niche}")
     def pack(niche: str):

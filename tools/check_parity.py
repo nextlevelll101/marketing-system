@@ -51,6 +51,12 @@ def main() -> int:
         if react_icons.get(name) != proto_icons.get(name):
             problems.append(f"icon {name} differs between frontend/src/icons.tsx and prototype/app.js")
 
+    sys.path.insert(0, str(ROOT / "tools"))
+    from sync_sub_niches import render
+    generated = ROOT / "prototype" / "sub-niches.js"
+    if not generated.exists() or generated.read_text(encoding="utf-8") != render():
+        problems.append("prototype/sub-niches.js is out of date: run python -I -B tools/sync_sub_niches.py")
+
     for p in problems:
         print("MISMATCH", p)
     print("OK" if not problems else f"{len(problems)} problem(s)", f"- {len(proto)} MVP screens:", ", ".join(sorted(proto, key=lambda s: int(s[1:]))))

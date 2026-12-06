@@ -69,3 +69,29 @@ def test_data_routes_say_not_built_when_a_database_is_set(monkeypatch):
     r = TestClient(create_app()).get("/api/clients")
     assert r.status_code == 501
     assert r.json() == {"error": "not_built_yet"}
+
+
+def test_every_niche_lists_sub_niches_with_both_languages(no_db):
+    niches = no_db.get("/api/niches").json()
+    for n in niches:
+        subs = n["subniches"]
+        assert len(subs) >= 4, n["id"]
+        assert len({s["id"] for s in subs}) == len(subs)
+        for s in subs:
+            for k in ("name", "who", "place", "pain", "promise", "gap"):
+                assert s[k]["ar"] and s[k]["en"], (n["id"], s["id"], k)
+            lo, hi = s["age"]
+            assert 13 <= lo < hi <= 70, (n["id"], s["id"])
+            assert hi - lo <= 15, ("too wide to be one exact person", n["id"], s["id"])
+            assert s["gender"] in ("masc", "fem", "any")
+            assert s["dialect"] in ("egyptian", "gulf")
+            assert s["evidence"] in ("source", "estimate")
+            if s["evidence"] == "source":
+                assert s["sources"], (n["id"], s["id"])
+            assert all(src["url"].startswith("https://") and src["title"] for src in s["sources"])
+
+
+def test_sub_niches_carry_a_notice_and_check_date(no_db):
+    body = no_db.get("/api/sub-niches/meta").json()
+    assert body["checked"] == "2026-12-06"
+    assert body["notice"]["ar"] and body["notice"]["en"]

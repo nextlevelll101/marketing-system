@@ -23,12 +23,12 @@ window.DATA = {
     { "id": "education", "name": { "ar": "تعليم وكورسات", "en": "Education and courses" }, "live": false }
   ],
   "segments": [
-    { "id": "beginners", "name": { "ar": "مبتدئين في الجيم", "en": "Gym beginners" }, "gender": "masc", "dialect": "egyptian",
-      "life": { "ar": "18 لـ 30، أول مرة في الجيم", "en": "18 to 30, first time in a gym" }, "awareness": "discovering", "platform": "TikTok, Reels", "motivation": "looks" },
-    { "id": "busy", "name": { "ar": "مشغولين وعايزين نتيجة", "en": "Busy, want results" }, "gender": "masc", "dialect": "egyptian",
-      "life": { "ar": "28 لـ 45، شغل وبيت", "en": "28 to 45, work and family" }, "awareness": "comparing", "platform": "Reels, YouTube Shorts", "motivation": "time" },
-    { "id": "postpartum", "name": { "ar": "ستات بعد الولادة", "en": "Postpartum women" }, "gender": "fem", "dialect": "egyptian",
-      "life": { "ar": "25 لـ 40، بعد الولادة", "en": "25 to 40, after giving birth" }, "awareness": "discovering", "platform": "Reels", "motivation": "health" }
+    { "id": "beginners", "name": { "ar": "طلبة جامعة أول مرة في الجيم", "en": "Students new to the gym" }, "gender": "masc", "dialect": "egyptian",
+      "life": { "ar": "من 18 لحد 23 سنة، أول 3 شهور في جيم الجامعة أو الحي", "en": "18 to 23, first 3 months in a campus or local gym" }, "awareness": "discovering", "platform": "TikTok, Reels", "motivation": "looks" },
+    { "id": "busy", "name": { "ar": "موظفين قاعدين على مكتب وعايزين ينزلوا الكرش", "en": "Desk workers who want to lose the belly" }, "gender": "masc", "dialect": "egyptian",
+      "life": { "ar": "من 30 لحد 40 سنة، شغل 9 ساعات وعندهم ولاد", "en": "30 to 40, 9-hour workdays, with children" }, "awareness": "comparing", "platform": "Reels, YouTube Shorts", "motivation": "time" },
+    { "id": "postpartum", "name": { "ar": "أمهات بعد أول ولادة", "en": "Mothers after their first birth" }, "gender": "fem", "dialect": "egyptian",
+      "life": { "ar": "من 25 لحد 35 سنة، من 6 شهور لسنة بعد الولادة", "en": "25 to 35, 6 to 12 months after giving birth" }, "awareness": "discovering", "platform": "Reels", "motivation": "health" }
   ],
   "pillars": [
     { "id": "technique", "name": { "ar": "تكنيك التمارين", "en": "Exercise technique" }, "target": 35, "planned": 40 },

@@ -111,6 +111,25 @@ So every client also gets a **current goal** (one of: inquiries and leads, selli
 Build now (no account data needed): two new wizard steps, "الهدف" and "الحسابات المرجعية" (three lists, links only, up to 10 each, https and the platform read from the link), saved with the client; same steps in the prototype with sample data. Analysis of the accounts waits for the user's lists.
 Ethics and limits: public content only, no logins; no copying of scripts, captions or names into outputs (a test checks generated text against stored reference captions for long matching runs); copyrighted text is summarised into patterns, not stored in the product.
 
+### Plan (proposed 6 Dec 2026, waiting for the user's OK): every niche changes everything
+User: "Each of these specializations, you should alter all of the strategy, content, everything related to this type of audience."
+Today only Fitness has a pack, and some fitness logic sits in code (the motivations list, the goal list, `/packs/fitness` hard-coded in the wizard, nav and Pack screen).
+1. **Code becomes niche-agnostic.** Everything that differs by niche moves into the pack: pillars and shares, script formats, hook and CTA types, goals, audience dimensions (life stages, motivations, objections), default platforms, the dictionary, review rules, approval path, success metrics, and what to take from competitor and inspiration accounts. The wizard loads the chosen niche's pack at step 1 and every later step, the Pack screen (`/packs/:niche`), the plan and the studio read from it. A test fails if a screen names a niche in code.
+2. **Draft packs for four niches:** restaurants and cafes, real estate, e-commerce, education and courses. Each gets strategy and content parts written for Egyptian audiences. Review rules only where I can cite a source I have read (Consumer Protection Law 181/2018 and Data Protection Law 151/2020 apply to all; plus each sector's own rules and Meta/TikTok policies). Each pack ships as "draft", not selectable for real clients until the user reviews it and turns it on.
+3. **Medical stays pilot-only.** packs/medical/OUTLINE.md says no rules without an Egyptian lawyer; that gate stands. Its strategy and content parts can be drafted, its rules cannot.
+4. **Prototype:** sample data per niche, so switching niche in the demo shows a different strategy.
+Risks: Gate 1 chose Fitness first, so this widens scope (product-strategist review); rules for new sectors need research time and the user's review; packs without rules must say so on screen.
+Reviewers: product-strategist, niche-compliance-reviewer, arabic-content-reviewer, ui-ux-designer.
+
+### Sub-niches inside each niche (asked and built 6 Dec 2026)
+User: "add a niche inside each of these specializations ... based on your research ... pick all of the type of niche that haven't been applied yet, and show all of this to me after choosing any of these specializations." They then asked for each one to be an exact audience, not vague, and for the prototype to match the system with sample data.
+- [x] Research is in research/sub-niches.md. There are 33 sub-niches, each one exact person, with evidence marked "has a source" or "our estimate". The data is in packs/sub-niches.json.
+- [x] Backend: `/api/niches` carries `subniches`, and `/api/sub-niches/meta` carries the notice and check date. Tests check both languages, an age range of 15 years or less, and https sources.
+- [x] Wizard step 1: every niche card can be picked so its sub-niches can be viewed, but only a live niche lets you go on. Picking a sub-niche is optional. Picking one fills the first segment on step 2, and the POST includes `subniche`.
+- [x] Prototype: the same picker, fed from the generated prototype/sub-niches.js. check_parity fails on drift, and the deploy copies the file. The sample segments are now exact people too.
+- [x] Reviews: ui-ux-designer, niche-compliance-reviewer, arabic-content-reviewer and my own pass; all majors fixed (tasks/review.md). The user then asked for a card redesign and a fixed sidebar; both done.
+- Next: platform logos from Simple Icons (user sent the repo, 6 Dec).
+
 - [ ] Slice 1 agency accounts (needs the dev and test databases)
 
 Branch `stage-5-build`, cut from `stage-4-validation`. Each slice works end to end in the browser, is written test-first, and ends with the code-review skill plus 2 or 3 lens reviewers, with the report in tasks/review.md.

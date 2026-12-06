@@ -230,6 +230,8 @@ mark.flag-stop { background: var(--color-stop-bg); border-block-end-color: var(-
 /* Collapsible sidebar: a 64 px icon rail. Labels stay in the DOM (visually hidden) so links keep their names. */
 .app { transition: grid-template-columns var(--duration-base) var(--ease-standard); }
 .app[data-collapsed="true"] { grid-template-columns: 4rem 1fr; }
+/* The sidebar stays in place while the page scrolls (desktop; on phones it is a top strip). */
+@media (min-width: 861px) { .sidebar { position: sticky; inset-block-start: 0; block-size: 100vh; overflow-y: auto; } }
 .sidebar .brand { position: relative; }
 .sidebar-toggle { margin-inline-start: auto; display: grid; place-items: center; inline-size: 32px; block-size: 32px; border: 0; border-radius: var(--radius-1); background: transparent; color: var(--color-text-inverse-2); cursor: pointer; }
 .sidebar-toggle:hover { background: var(--color-surface-inverse-2); color: var(--color-text-inverse); }

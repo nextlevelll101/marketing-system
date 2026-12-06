@@ -1,5 +1,43 @@
 # Review reports
 
+## Sub-niches per niche, 6 Dec 2026
+
+Scope:
+- packs/sub-niches.json: 33 sub-niches, each one exact person;
+- /api/niches and /api/sub-niches/meta;
+- the picker in wizard step 1, with the prefill of step 2;
+- the prototype mirror (generated prototype/sub-niches.js, checked by check_parity);
+- the sticky sidebar and the card redesign the user asked for during the work.
+
+Reviewers: ui-ux-designer, niche-compliance-reviewer and arabic-content-reviewer, plus my own diff pass. Reviewers changed no files (git status compared before and after).
+
+Confirmed and fixed:
+- MAJOR (own pass): changing the sub-niche after going back left the old prefilled segment in place, and "General" did not clear it. Now tracked with `prefilledFrom`, and covered by a test.
+- MAJOR (ui): about six full cards made step 1 very long on phones. The problem, opening and sources now sit in `<details>`, and each card shows only who and the positioning line.
+- MAJOR (ui): the prototype's "not live" alert sat above the list, far from Next. Moved next to the buttons, as in React. `.wiz-alert` was added to prototype.css.
+- MAJOR (compliance and Arabic): over-40 promised "من غير إصابات", in Arabic only. Rewritten as gradual training, after a check-up, and the two languages now match.
+- MAJOR (compliance): hair-transplant leaned on before-and-after photos. Removed. Every medical sub-niche now carries `legal_review` and shows a "محتاج مراجعة قانونية" badge.
+- MAJOR (compliance): hybrid-coaching, maternity and chronic-care claimed sources that do not cover the claim. All three now read "مالقيناش مصدر".
+- MAJOR (compliance and Arabic): expert-courses promised a course sold in 90 days. Now a content plan only, with no source.
+- MAJOR (Arabic): the prefilled segment used an Arabic comma in English. Now `sub.sep` per language.
+- Minors fixed:
+  - kids-coding, red-sea and pilates lines rephrased without outcome promises;
+  - women-only claim limited to the Gulf;
+  - the notice now says the lines are not checked against rules or the law;
+  - "مشكلته" became "المشكلة";
+  - 11 Arabic wording fixes;
+  - the whole card is clickable with a focus ring;
+  - source link targets are at least 24 px, with a hidden "opens in a new tab";
+  - each radio is described by its tags, who and positioning line;
+  - niches that are not live yet have dashed cards;
+  - the "General" option is now a small light chip.
+- User feedback during the work: "تقدير مننا" was unclear, so the badge is now "مالقيناش مصدر".
+
+Not fixed (minor), with reasons:
+- No announcement when the sub-niche group appears. The group follows the cards directly. Revisit with the slice 3 accessibility pass.
+- The meta notice has no loading placeholder. It is one line, and the badges still say "مالقيناش مصدر" without it.
+- The pilates `.md` URL and the handmade tag-page URL are what the search returned. Replacing them needs the real article pages, which I have not read, so I did not guess.
+
 ## Goal and reference-accounts steps, 3 Dec 2026
 
 Scope: wizard steps 3 (goal for the whole strategy) and 6 (three lists of reference accounts), the prototype copy of both, and page classes copied from prototype.css. Reviewers: ui-ux-designer, arabic-content-reviewer, security-engineer. git status unchanged by reviewers.

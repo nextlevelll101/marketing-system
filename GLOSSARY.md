@@ -7,6 +7,7 @@ One line per term. English term, Arabic term, definition. Keep it current when a
 | Agency | إيجنسي | A company that makes social media content for several clients; the paying customer of ContentOS. |
 | Client workspace | مساحة العميل | Everything for one client of an agency: niche, pack version, segments, tone, ideas, scripts, approvals. |
 | Niche | تخصص | The client's field (Fitness, Medical, and later others). Set per client, never per agency. |
+| Sub-niche | تخصص فرعي | One exact person inside a niche: age range (15 years or less), gender, dialect, place, one problem and a positioning line. Picking one starts the first audience segment. Data in packs/sub-niches.json. |
 | Niche Pack | باكدج التخصص | Versioned data for one niche: pillars, script formats, field dictionary, review rules, approval path, success metrics, prompt templates. Each client pins a version. |
 | Content pillar | محاور المحتوى | A recurring theme of the niche with a suggested share of the month's content. |
 | Script format | شكل السكريبت | A proven template with three blocks: hook, body, CTA. Agencies can add their own. |

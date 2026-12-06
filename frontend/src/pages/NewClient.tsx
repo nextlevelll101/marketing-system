@@ -8,6 +8,7 @@ import { countTone } from '../tone/countTone'
 import { DataGate, PageHeader } from '../ui'
 import { EMPTY_GOAL, EMPTY_REFS, type Goal, type References } from '../clients/references'
 import { GoalStep, ReferencesStep } from './ClientInputs'
+import { ageRange, SubNichePicker } from './SubNiches'
 import { ToneCount } from './ToneCount'
 
 // Audience first, then the goal: every later step and every script must fit both.
@@ -84,6 +85,15 @@ export function NewClient() {
   const [step, setStep] = useState(1)
   const [name, setName] = useState('')
   const [niche, setNiche] = useState<string | null>(null)
+  const [subniche, setSubniche] = useState<string | null>(null)
+  // Which sub-niche the segment draft was filled from, so a changed pick refills it.
+  const [prefilledFrom, setPrefilledFrom] = useState<string | null>(null)
+  const nicheList = niches.status === 'ok' ? niches.data : []
+  const picked = nicheList.find((n) => n.id === niche)
+  const chooseNiche = (id: string) => {
+    if (id !== niche) setSubniche(null)
+    setNiche(id)
+  }
   const [segments, setSegments] = useState<Segment[]>([])
   const [draft, setDraft] = useState<Segment>(EMPTY_SEGMENT)
   const [platforms, setPlatforms] = useState<Record<string, boolean>>({ 'Instagram Reels': true, TikTok: true, 'YouTube Shorts': true })
@@ -112,6 +122,28 @@ export function NewClient() {
       setMessage('wiz.needName')
       return
     }
+    if (step === 1 && !picked?.live) {
+      setMessage('wiz.needLive')
+      return
+    }
+    // The sub-niche is one exact person: start the first audience segment from it.
+    const sub = picked?.subniches?.find((s) => s.id === subniche)
+    if (step === 1 && segments.length === 0 && (sub?.id ?? null) !== prefilledFrom) {
+      // Only overwrite a draft that is empty or that we filled ourselves.
+      if (sub && (!draft.name || prefilledFrom)) {
+        setDraft({
+          ...EMPTY_SEGMENT,
+          name: pick(sub.name),
+          life: `${ageRange(sub.age, t)}${t('sub.sep')} ${pick(sub.place)}`,
+          dialect: sub.dialect,
+          gender: sub.gender === 'fem' ? 'fem' : 'masc',
+        })
+        setPrefilledFrom(sub.id)
+      } else if (!sub && prefilledFrom) {
+        setDraft(EMPTY_SEGMENT)
+        setPrefilledFrom(null)
+      }
+    }
     if (step === 3 && !goal.type) {
       setMessage('wiz.needGoal')
       return
@@ -126,6 +158,7 @@ export function NewClient() {
       await apiPost('/clients', {
         name: name.trim(),
         niche,
+        subniche,
         segments,
         goal: { ...goal, detail: goal.detail.trim(), target: goal.target.trim() },
         references: refs,
@@ -173,8 +206,8 @@ export function NewClient() {
                       type="button"
                       className="card niche-card"
                       aria-pressed={niche === n.id}
-                      disabled={!n.live}
-                      onClick={() => setNiche(n.id)}
+                      data-live={n.live}
+                      onClick={() => chooseNiche(n.id)}
                     >
                       <b>{pick(n.name)}</b>
                       {n.live ? <span className="badge badge-ok">{t('wiz.live')}</span> : <span className="badge badge-soon">{t('wiz.soon')}</span>}
@@ -184,6 +217,7 @@ export function NewClient() {
                 </div>
               )}
             </DataGate>
+            {picked ? <SubNichePicker key={picked.id} nicheId={picked.id} items={picked.subniches ?? []} value={subniche} onChange={setSubniche} /> : null}
             {niche === 'fitness' ? <PackSummary /> : null}
           </>
         )}
@@ -191,6 +225,7 @@ export function NewClient() {
         {step === 2 && (
           <div className="stack">
             <p className="muted">{t('wiz.segmentsHelp')}</p>
+            {prefilledFrom && segments.length === 0 ? <p className="meta">{t('sub.prefilled')}</p> : null}
             <p className="meta">{t('wiz.audienceNote')}</p>
             {segments.length === 0 ? <p className="meta">{t('wiz.noSegments')}</p> : null}
             {segments.map((s, i) => (

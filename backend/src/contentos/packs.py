@@ -26,6 +26,22 @@ NICHES = [
 ]
 
 
+@lru_cache(maxsize=1)
+def _sub_niches() -> dict:
+    return json.loads((PACKS_DIR / "sub-niches.json").read_text(encoding="utf-8"))
+
+
+def niches_with_sub_niches() -> list[dict]:
+    """Each niche plus the narrower audiences inside it (packs/sub-niches.json)."""
+    subs = _sub_niches()["niches"]
+    return [{**n, "subniches": subs.get(n["id"], [])} for n in NICHES]
+
+
+def sub_niches_meta() -> dict:
+    data = _sub_niches()
+    return {k: data[k] for k in ("version", "checked", "markets", "notice")}
+
+
 @lru_cache(maxsize=len(PUBLISHED))
 def load_pack(niche: str) -> dict | None:
     if niche not in PUBLISHED:
