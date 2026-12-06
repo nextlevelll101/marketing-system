@@ -12,3 +12,6 @@ Thumbs.db
 __pycache__/
 *.pyc
 graphify-out/
+
+# Impeccable design skill (Apache 2.0, from github.com/pbakaus/impeccable); installed locally, not vendored
+.claude/skills/impeccable/
